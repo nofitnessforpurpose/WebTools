@@ -278,15 +278,23 @@ var isRam=!!(opts.isRam||opts.type==='ram'|| /rampack|ram\s*pack/.test(lowerName
 var isLinearName=lowerName.includes("linear")||lowerName.includes("lin");
 var isPaged=opts.isPaged!==undefined?!!opts.isPaged:
 ((totalSize>=32768&&!isLinearName)||lowerName.includes("paged")||lowerName.includes("pgc")||isRam);
-if(opts.isPaged===undefined&&payload&&payload.length>=0x00E0&&payload[0]===0x03){
+if(opts.isPaged===undefined&&payload&&payload.length>=0x00E0&&payload[0]===0x03&&!isLinearName){
 if(payload[0x00DD]===0x7E){
 isPaged=true;
 }else if((payload[0x00DD]===0xDF&&payload[0x00DE]===0x54)||
 (payload.length>=0x00E6&&payload[0x00E3]===0xBD&&payload[0x00E4]===0xFA&&payload[0x00E5]===0x98)){
 isPaged=false;
+}else {
+for(var k=0;k<=Math.min(payload.length-6,0x0400);k++){
+if(payload[k]===0xDF&&payload[k+1]===0xCF&&payload[k+2]===0x9C&&
+payload[k+3]===0xD1&&payload[k+4]===0x27&&payload[k+5]===0x53){
+isPaged=true;
+break;
 }
 }
-if(isPaged&&totalSize>=32768){
+}
+}
+if(isPaged){
 _counter=new PackCounterPaged(totalSize);
 }else {
 _counter=new PackCounterLinear(totalSize);

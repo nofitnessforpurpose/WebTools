@@ -34,13 +34,204 @@ toastTimer=setTimeout(function (){
 toastEl.classList.remove("show");
 },duration||2200);
 }
+var CPU_CLOCK_HZ=921600;
 var audioCtx=null;
 var buzzerOsc=null;
 var buzzerGain=null;
 var silentKeepAliveNode=null;
+var buzzerWorkletNode=null;
+var buzzerWorkletReady=false;
+var buzzerWorkletInitStarted=false;
+var buzzerWorkletBlobUrl=null;
+var useLegacySound=(typeof window!=="undefined"&&window.SIMORG1_LEGACY_SOUND===true);
+var sampleBucketSum=0;
+var sampleBucketTicks=0;
+var BUZZER_WORKLET_SOURCE=[
+"class PsionBuzzerProcessor extends AudioWorkletProcessor {",
+"  constructor() {",
+"    super();",
+"    this.cap = 16384;",
+"    this.buf = new Float32Array(this.cap);",
+"    this.r = 0;",
+"    this.w = 0;",
+"    this.avail = 0;",
+"    this.primed = false;",
+"    this.prebuffer = Math.round(sampleRate * 0.020);",
+"    this.maxBuf = Math.round(sampleRate * 0.100);",
+"    this.targetBuf = Math.round(sampleRate * 0.025);",
+"    this.prevX = 0;",
+"    this.prevY = 0;",
+"    this.gain = 0.15;",
+"    this.port.onmessage = (e) => {",
+"      var d = e.data;",
+"      if (!d) return;",
+"      if (d.type === 'flush') {",
+"        this.r = 0; this.w = 0; this.avail = 0;",
+"        this.primed = false; this.prevX = 0; this.prevY = 0;",
+"        return;",
+"      }",
+"      if (d.type === 'samples' && d.buffer) {",
+"        var src = new Float32Array(d.buffer);",
+"        for (var i = 0; i < src.length; i++) {",
+"          if (this.avail === this.cap) {",
+"            this.r = (this.r + 1) & (this.cap - 1);",
+"            this.avail--;",
+"          }",
+"          this.buf[this.w] = src[i];",
+"          this.w = (this.w + 1) & (this.cap - 1);",
+"          this.avail++;",
+"        }",
+"        if (this.avail > this.maxBuf) {",
+"          var drop = this.avail - this.targetBuf;",
+"          this.r = (this.r + drop) & (this.cap - 1);",
+"          this.avail -= drop;",
+"        }",
+"      }",
+"    };",
+"  }",
+"  process(inputs, outputs) {",
+"    var out = outputs[0] && outputs[0][0];",
+"    if (!out) return true;",
+"    if (!this.primed) {",
+"      if (this.avail >= this.prebuffer) {",
+"        this.primed = true;",
+"      } else {",
+"        out.fill(0);",
+"        return true;",
+"      }",
+"    }",
+"    var n = out.length;",
+"    var capMask = this.cap - 1;",
+"    for (var i = 0; i < n; i++) {",
+"      if (this.avail > 0) {",
+"        var x = this.buf[this.r];",
+"        this.r = (this.r + 1) & capMask;",
+"        this.avail--;",
+"        var y = x - this.prevX + 0.995 * this.prevY;",
+"        this.prevX = x;",
+"        this.prevY = y;",
+"        out[i] = y * this.gain;",
+"      } else {",
+"        this.primed = false;",
+"        this.prevX = 0;",
+"        this.prevY = 0;",
+"        out[i] = 0;",
+"      }",
+"    }",
+"    return true;",
+"  }",
+"}",
+"registerProcessor('psion-buzzer-processor', PsionBuzzerProcessor);"
+].join("\n");
+function flushAudioStream(){
+sampleBucketSum=0;
+sampleBucketTicks=0;
+if(buzzerWorkletNode){
+try{buzzerWorkletNode.port.postMessage({type:"flush"});}catch(_){}
+}
+}
+function handleAudioFrame(frame,isBackgroundTick){
+if(!frame){
+flushAudioStream();
+return;
+}
+if(!isSoundEnabled||!audioCtx||!buzzerWorkletReady||!buzzerWorkletNode){
+return;
+}
+if(isBackgroundTick&&typeof document!=="undefined"&&document.visibilityState==="hidden"){
+flushAudioStream();
+return;
+}
+var totalTicks=frame.totalTicks;
+if(totalTicks<=0)return;
+var ticksPerSample=CPU_CLOCK_HZ/audioCtx.sampleRate;
+var maxSamples=Math.ceil((totalTicks+sampleBucketTicks)/ticksPerSample)+1;
+var outSamples=new Float32Array(maxSamples);
+var outIdx=0;
+function emitSegment(segTicks,stateVal){
+var val=stateVal?1.0:-1.0;
+while(segTicks>0){
+var need=ticksPerSample-sampleBucketTicks;
+if(segTicks<need){
+sampleBucketSum+=val*segTicks;
+sampleBucketTicks+=segTicks;
+segTicks=0;
+}else {
+sampleBucketSum+=val*need;
+outSamples[outIdx++]=sampleBucketSum/ticksPerSample;
+sampleBucketSum=0;
+sampleBucketTicks=0;
+segTicks-=need;
+}
+}
+}
+var curTick=0;
+var curState=frame.startState;
+var events=frame.events;
+for(var i=0;i<events.length;i+=2){
+var evTick=events[i];
+var evState=events[i+1];
+if(evTick>curTick){
+emitSegment(evTick-curTick,curState);
+curTick=evTick;
+}
+curState=evState;
+}
+if(totalTicks>curTick){
+emitSegment(totalTicks-curTick,curState);
+}
+if(outIdx>0){
+var payload=(outIdx===outSamples.length)?outSamples:outSamples.subarray(0,outIdx).slice();
+try{
+buzzerWorkletNode.port.postMessage({type:"samples",buffer:payload.buffer},[payload.buffer]);
+}catch(_){}
+}
+}
+function enableLegacyBuzzerFallback(){
+useLegacySound=true;
+buzzerWorkletReady=false;
+psion.setOnAudioFrame(null);
+psion.setOnBuzzer(legacyOnBuzzer);
+}
+function initBuzzerWorklet(){
+if(useLegacySound||buzzerWorkletInitStarted||!audioCtx)return;
+if(typeof window==="undefined"||!window.AudioWorkletNode||!audioCtx.audioWorklet){
+enableLegacyBuzzerFallback();
+return;
+}
+buzzerWorkletInitStarted=true;
+try{
+if(!buzzerWorkletBlobUrl){
+var blob=new Blob([BUZZER_WORKLET_SOURCE],{type:"application/javascript"});
+buzzerWorkletBlobUrl=URL.createObjectURL(blob);
+}
+audioCtx.audioWorklet.addModule(buzzerWorkletBlobUrl).then(function (){
+if(useLegacySound||!audioCtx)return;
+buzzerWorkletNode=new AudioWorkletNode(audioCtx,"psion-buzzer-processor",{
+numberOfInputs:0,
+numberOfOutputs:1,
+outputChannelCount:[1]
+});
+buzzerWorkletNode.connect(audioCtx.destination);
+buzzerWorkletReady=true;
+psion.setOnBuzzer(null);
+psion.setOnAudioFrame(handleAudioFrame);
+}).catch(function (err){
+console.warn("AudioWorklet unavailable, falling back to legacy OscillatorNode:",err);
+enableLegacyBuzzerFallback();
+});
+}catch(err){
+console.warn("AudioWorklet setup failed, falling back to legacy OscillatorNode:",err);
+enableLegacyBuzzerFallback();
+}
+}
 function initAudioContext(){
+if(typeof window!=="undefined"&&window.SIMORG1_LEGACY_SOUND===true&&!useLegacySound){
+enableLegacyBuzzerFallback();
+}
 if(audioCtx){
 if(audioCtx.state==="suspended")audioCtx.resume();
+if(!useLegacySound&&!buzzerWorkletInitStarted)initBuzzerWorklet();
 return;
 }
 try{
@@ -56,6 +247,7 @@ silentGain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
 silentKeepAliveNode.connect(silentGain);
 silentGain.connect(audioCtx.destination);
 silentKeepAliveNode.start(0);
+initBuzzerWorklet();
 }catch(err){
 console.warn("Web Audio API initialization failed:",err);
 }
@@ -101,7 +293,7 @@ buzzerOsc=null;
 buzzerGain=null;
 }
 }
-psion.setOnBuzzer(function (state,freq){
+function legacyOnBuzzer(state,freq){
 if(state==="stop"){
 stopBuzzerTone();
 }else if(state==="click"){
@@ -109,11 +301,16 @@ playKeyClick();
 }else {
 startBuzzerTone(freq);
 }
-});
+}
+psion.setOnBuzzer(legacyOnBuzzer);
 if(switchSound){
 switchSound.checked=isSoundEnabled;
 switchSound.addEventListener("change",function (e){
 isSoundEnabled=!!e.target.checked;
+if(!isSoundEnabled){
+stopBuzzerTone();
+flushAudioStream();
+}
 initAudioContext();
 showToast(isSoundEnabled?"Sound enabled":"Sound muted");
 });

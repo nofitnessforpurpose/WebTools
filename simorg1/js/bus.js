@@ -22,6 +22,13 @@ var _buzzerLastToggleTick=0;
 var _buzzerPrevLatchState=-1;
 var _buzzerHalfPeriodTicks=0;
 var _totalBusTicks=0;
+var _buzzerLatchState=1;
+var _buzzerFrameStartTick=0;
+var _buzzerFrameInitialState=1;
+var _buzzerEvents=[];
+var _buzzerEmptyEvents=[];
+var _buzzerFrameOut={startState:1,totalTicks:0,events:_buzzerEmptyEvents};
+this.audioStreamEnabled=false;
 var _port2proc=0;
 var _port2actual=0;
 var _port2ddr=0;
@@ -177,7 +184,13 @@ this.switchOff();
 return 0;
 }
 var newLatchState=((address&0x0400)===0)?1:0;
-if(newLatchState!==_buzzerPrevLatchState){
+if(newLatchState!==_buzzerLatchState){
+if(_this.audioStreamEnabled){
+_buzzerEvents.push(_totalBusTicks-_buzzerFrameStartTick,newLatchState);
+}
+_buzzerLatchState=newLatchState;
+}
+if(!_this.audioStreamEnabled&&newLatchState!==_buzzerPrevLatchState){
 if(_buzzerPrevLatchState!==-1&&_totalBusTicks>_buzzerLastToggleTick){
 _buzzerHalfPeriodTicks=_totalBusTicks-_buzzerLastToggleTick;
 if(_buzzerHalfPeriodTicks>=20&&_buzzerHalfPeriodTicks<=5000){
@@ -190,6 +203,9 @@ try{_this.onBuzzer("start",detectedFreq);}catch(_){}
 }
 }
 }
+_buzzerPrevLatchState=newLatchState;
+_buzzerLastToggleTick=_totalBusTicks;
+}else if(newLatchState!==_buzzerPrevLatchState){
 _buzzerPrevLatchState=newLatchState;
 _buzzerLastToggleTick=_totalBusTicks;
 }
@@ -276,7 +292,7 @@ _port1actual=((_port1proc&_port1ddr)|(_port1actual&(~_port1ddr&0xff)))&0xff;
 var newBit2=_port1actual&0x04;
 if(newBit2!==prevBit2){
 _buzzerLastToggleTick=_totalBusTicks;
-if(newBit2!==0&&!_buzzerPlaying){
+if(!_this.audioStreamEnabled&&newBit2!==0&&!_buzzerPlaying){
 _buzzerPlaying=true;
 var freq=(_memory.read(0xDB)<<8)|_memory.read(0xDC);
 if(freq<100||freq>20000)freq=3600;
@@ -369,6 +385,8 @@ _isNmiCounterWakeup=false;
 _switched_off=true;
 _NMItoCtr=true;
 _vpp21_charged=false;
+_buzzerLatchState=1;
+_buzzerEvents.length=0;
 if(_buzzerPlaying){
 _buzzerPlaying=false;
 if(typeof _this.onBuzzer==="function"){
@@ -451,9 +469,20 @@ _sci_tx_count=0;
 _sci_rx_count=0;
 _sci_rx_queue.length=0;
 };
+this.beginAudioFrame=function (){
+_buzzerFrameStartTick=_totalBusTicks;
+_buzzerFrameInitialState=_buzzerLatchState;
+_buzzerEvents.length=0;
+};
+this.consumeAudioFrame=function (){
+_buzzerFrameOut.startState=_buzzerFrameInitialState;
+_buzzerFrameOut.totalTicks=_totalBusTicks-_buzzerFrameStartTick;
+_buzzerFrameOut.events=_buzzerEvents.length>0?_buzzerEvents:_buzzerEmptyEvents;
+return _buzzerFrameOut;
+};
 this.incFrame=function (n){
 _totalBusTicks+=n;
-if(_buzzerPlaying&&(_totalBusTicks-_buzzerLastToggleTick)>4000){
+if(!_this.audioStreamEnabled&&_buzzerPlaying&&(_totalBusTicks-_buzzerLastToggleTick)>4000){
 _buzzerPlaying=false;
 if(typeof _this.onBuzzer==="function"){
 try{_this.onBuzzer("stop");}catch(_){}
@@ -600,6 +629,8 @@ _timer1_csr=snapshot.readByte();
 _ticksSinceNMI=snapshot.readByte();
 _ticksSinceNMI=(_ticksSinceNMI<<8)+snapshot.readByte();
 _ticksSinceNMI=(_ticksSinceNMI<<8)+snapshot.readByte();
+_buzzerLatchState=1;
+_buzzerEvents.length=0;
 };
 _display.switchOff();
 }

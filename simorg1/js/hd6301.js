@@ -649,7 +649,7 @@ var ans=a-b2;
 setN((ans&0x80)!==0);
 setZ((ans&0xff)===0);
 setC((ans&0x100)!==0);
-setV(((a^b2)&(a^ans)&0x80)!==0);
+setV(((a^b)&(a^ans)&0x80)!==0);
 return ans&0xff;
 }
 function sub16(a,b){

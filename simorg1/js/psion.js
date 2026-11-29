@@ -38,6 +38,7 @@ var _nmiKeepAlive=true;
 var _keepAliveIntervalId=null;
 var _onSwitchOnOff=function (){};
 var _onBuzzer=null;
+var _onAudioFrame=null;
 this.autoSyncClock=false;
 function getMonotonicTime(){
 return (typeof performance!=='undefined'&&typeof performance.now==='function')
@@ -97,12 +98,16 @@ if(_onBuzzer){
 _hd6301.setOnBuzzer(_onBuzzer);
 _bus.onBuzzer=_onBuzzer;
 }
+_bus.audioStreamEnabled=!!_onAudioFrame;
 _needRefresh=true;
 _isReady=false;
 _hasEverRun=false;
 _bus.onSwitchOnOff=function (state,isNmiWakeup){
 if(!state&&_onBuzzer){
 try{_onBuzzer("stop");}catch(_){}
+}
+if(!state&&_onAudioFrame){
+try{_onAudioFrame(null,false);}catch(_){}
 }
 if(state){
 _hasEverRun=true;
@@ -129,6 +134,10 @@ this.setOnBuzzer=function (fnc){
 _onBuzzer=fnc;
 if(_hd6301)_hd6301.setOnBuzzer(_onBuzzer);
 if(_bus)_bus.onBuzzer=_onBuzzer;
+};
+this.setOnAudioFrame=function (fnc){
+_onAudioFrame=fnc||null;
+if(_bus)_bus.audioStreamEnabled=!!_onAudioFrame;
 };
 this.handleKeyUp=function (ke){
 if((ke.key==="Escape"||ke.code==="Escape")&&(getMonotonicTime()-_lastPowerOnTime)<150){
@@ -314,8 +323,13 @@ ticksToExecute=Math.min(ticksToExecute,46000);
 _firstFrameTime=t-((_ticksPerformed+ticksToExecute)/_frequency*1000);
 }
 if(ticksToExecute>0){
+if(_onAudioFrame)_bus.beginAudioFrame();
 _hd6301.execute(ticksToExecute);
 _ticksPerformed+=ticksToExecute;
+if(_onAudioFrame){
+var audioFrame=_bus.consumeAudioFrame();
+try{_onAudioFrame(audioFrame,!!isBackgroundTick);}catch(_){}
+}
 if(!_bus.isSwitchedOff()&&_hd6301.isSleeping()){
 var pc=_hd6301.getRegisters().PC;
 if(pc>=0xf064&&pc<=0xf068){
@@ -398,6 +412,9 @@ _lastFrameTime=-1;
 _ticksPerformed=0;
 _needRefresh=true;
 _hasEverRun=true;
+if(_onAudioFrame){
+try{_onAudioFrame(null,false);}catch(_){}
+}
 if(_display)_display.refresh(true);
 if(_onSwitchOnOff&&_bus)_onSwitchOnOff(!_bus.isSwitchedOff());
 };
