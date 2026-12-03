@@ -57,8 +57,8 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 
 To load software or data packs:
 - **Upload / Drag-and-Drop**: Open the **Data packs** tab in the controls drawer (bottom-right menu button or double-tap the sliding cover) to upload `.opk` files, or drag files directly onto Slot 1 / Slot 2 on the device.
-- **Format Blank Packs**: Create blank packs directly in Slot 1 or Slot 2 and download them as `.opk` files.
-- **Optional Self-Hosting**: If you host your own pack images under `packs/` matching the drop down filenames, selecting them from the Slot 1 / Slot 2 drop downs will fetch them automatically at runtime.
+- **Format Blank Packs**: Create blank packs directly in Slot A: or Slot B: and download them as `.opk` files.
+- **Optional Self-Hosting**: If you host your own pack images under `packs/` matching the drop down filenames, selecting them from the Slot A: / Slot B: drop downs will fetch them automatically at runtime.
 
 ### Hints 
   - Create new packs using the menu feature
@@ -83,8 +83,11 @@ Note - does not include pre-packaged data packs.
 
 ## NOTE - BETA Software 
 
+*   Original classic by **Jaap Scherphuis** https://www.jaapsch.net/psion/jape/jape.htm
+*   Icons by **Lucide**
 *   Implemented by **Antigravity**
-*   Imagined by NFfP
+*   Re-imagined by NFfP
+
 
 <BR>
 
@@ -94,9 +97,12 @@ See <a target="_blank" rel="noopener noreferrer" href="https://www.organiser2.co
 <BR>
 
 ## Please note:  
-All information is For Indication only.
+All information is For Indication only. For informational, educational, and non-commercial use only. 
+All registered trademarks, product names and brand names belong to their respective registrants.
 No association, affiliation, recommendation, suitability, fitness for purpose should be assumed or is implied.
 Registered trademarks are owned by their respective registrants.
+
+
 
 
 
