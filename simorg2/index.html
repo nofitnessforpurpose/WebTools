@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Minimal, mobile-friendly Psion Organiser II simulator"><title>Organiser II - Simulator3</title><link rel="stylesheet" href="styles/style.css?v=5"></head><body><main id="viewport"><div class="device-stage"><div id="device-frame" class="device-frame" title="Organiser II (Double-tap sliding cover for controls)">
+<img src="images/XP.png" alt="Psion Organiser II" class="device-base-image" draggable="false"><div id="lcd-container" class="lcd-container">
+<canvas id="lcd-canvas" class="lcd-canvas" width="1012" height="260"></canvas></div>
+<img id="display-head-overlay" class="display-head-overlay" src="images/heads/head_2xp.png" alt="Display Head" draggable="false">
+<img id="keyboard-image-overlay" class="keyboard-image-overlay" src="images/keyboards/keyb_norm.png" alt="Keyboard Overlay" draggable="false"><div id="keyboard-overlay" class="keyboard-overlay"></div><div id="pack-drop-overlay" class="pack-drop-overlay" aria-hidden="true"><div id="drop-zone-d" class="drop-zone drop-zone-d" title="Slot D (Top Slot) Drop Target"><div class="drop-zone-header">
+<span class="drop-zone-tag">Top Slot D:</span>
+<span class="drop-zone-status" id="drop-status-d">Ready</span></div><div class="drop-zone-body">
+<svg class="drop-icon drop-icon-accept" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" y1="15" x2="12" y2="3"></line>
+</svg>
+<svg class="drop-icon drop-icon-prohibited" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+</svg>
+<span class="drop-zone-hint" id="drop-hint-d">Drop .OPK for Top Slot</span></div></div><div id="drop-zone-b" class="drop-zone drop-zone-b" title="Slot B Drop Target"><div class="drop-zone-header">
+<span class="drop-zone-tag">Pack B:</span>
+<span class="drop-zone-status" id="drop-status-b">Ready</span></div><div class="drop-zone-body">
+<svg class="drop-icon drop-icon-accept" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" y1="15" x2="12" y2="3"></line>
+</svg>
+<svg class="drop-icon drop-icon-prohibited" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+</svg>
+<span class="drop-zone-hint" id="drop-hint-b">Drop .OPK to Insert</span></div></div><div id="drop-zone-c" class="drop-zone drop-zone-c" title="Slot C Drop Target"><div class="drop-zone-header">
+<span class="drop-zone-tag">Pack C:</span>
+<span class="drop-zone-status" id="drop-status-c">Ready</span></div><div class="drop-zone-body">
+<svg class="drop-icon drop-icon-accept" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" y1="15" x2="12" y2="3"></line>
+</svg>
+<svg class="drop-icon drop-icon-prohibited" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+</svg>
+<span class="drop-zone-hint" id="drop-hint-c">Drop .OPK to Insert</span></div></div></div><div id="device-cover" class="device-cover is-open" title="Tap or drag to slide cover">
+<img src="images/cover.png" alt="Sliding Protective Cover" class="cover-image" draggable="false"><div class="cover-grip-hint"></div></div></div></div></main>
+<button id="btn-hamburger" class="btn-hamburger" aria-label="Open Device Controls" title="Open Controls (or Double-Tap Sliding Cover)">
+<span class="hamburger-line"></span>
+<span class="hamburger-line"></span>
+<span class="hamburger-line"></span>
+</button><div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div><div id="drawer-backdrop" class="drawer-backdrop"></div><aside id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Device Controls"><div class="drawer-handle"></div><div class="drawer-header"><div class="drawer-title-group">
+<span class="drawer-title">Organiser II</span>
+<span id="header-model-pill" class="model-pill-badge">XP • Rom 3.6</span></div>
+<button id="btn-close-drawer" class="btn-close-drawer" aria-label="Close Controls">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+</button></div><nav class="drawer-tabs" role="tablist" aria-label="Control Sections">
+<button class="tab-btn is-active" data-tab="system" role="tab" aria-selected="true">System</button>
+<button class="tab-btn" data-tab="packs" role="tab" aria-selected="false">Data Packs</button>
+<button class="tab-btn" data-tab="snapshots" role="tab" aria-selected="false">Snapshots</button>
+<button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+<button class="tab-btn" data-tab="about" role="tab" aria-selected="false">About</button></nav><div class="drawer-body"><section id="tab-system" class="tab-pane is-active"><div class="control-card"><div class="card-heading">
+<span>Model &amp; ROM Architecture</span>
+<span class="help-tooltip-trigger is-below" tabindex="0" role="button" aria-label="About Model & ROM Architecture" title="Choose the Psion Organiser II hardware family and OS ROM version.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Model &amp; ROM Architecture</strong><br>
+Selects the emulated hardware family (CM, XP, LZ, LZ64, POS) and OS ROM image. Applying a new model performs a cold reset of RAM and CPU state.
+</span>
+</span></div><div class="form-row"><div class="form-group">
+<label class="form-label" for="select-model-type">Family</label><select id="select-model-type" class="select-control" title="Select Psion Organiser II hardware family (CM, XP, LZ, LZ64, POS)"></select></div><div class="form-group">
+<label class="form-label" for="select-model-variant">ROM Version</label><select id="select-model-variant" class="select-control" title="Select OS ROM version and language variant"></select></div></div>
+<button id="btn-apply-model" class="btn btn-primary" title="Apply selected hardware model and ROM, resetting the simulator">Switch Model &amp; Reset</button></div><div class="control-card"><div class="card-heading">
+<span>Hardware Controls</span>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Hardware Controls" title="Power, pause/resume CPU execution, cold reset, and clock sync.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Hardware Controls</strong><br>
+Wake or power on the Organiser, pause/resume the HD6303 CPU, perform a full cold reset, or synchronize the hardware real-time clock to your device time.
+</span>
+</span></div><div class="form-row" style="flex-wrap: wrap;">
+<button id="btn-power-on" class="btn btn-secondary btn-sm" style="flex: 1;" title="Press ON/CLEAR to wake or power on the Organiser">Power ON / Wake</button>
+<button id="btn-pause-resume" class="btn btn-secondary btn-sm" style="flex: 1;" title="Pause or resume HD6303 CPU emulation">Pause</button>
+<button id="btn-reset-cpu" class="btn btn-danger btn-sm" style="flex: 1;" title="Clear RAM and reboot the emulated Psion Organiser II">Cold Reset</button></div><div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+<label class="checkbox-row" for="chk-sync-clock-on-power" title="Automatically synchronize the Psion clock registers ($20C5..$20CA) to your host computer's local time whenever the Psion is powered on.">
+<input type="checkbox" id="chk-sync-clock-on-power">
+<span>Sync clock from system time on power on</span>
+</label><div class="checkbox-help-row">
+<label class="checkbox-row" for="chk-nmi-keep-alive" title="NMI keep alive: Maintains accurate system time when the app is unfocused at the expense of computational load. Plays a continuous silent WAV waveform so the browser cannot stop background housekeeping, issuing a quiet click every 2048 seconds to simulate the hardware NMI wakeup pulse to the piezo sounder.">
+<input type="checkbox" id="chk-nmi-keep-alive" checked>
+<span>NMI keep alive</span>
+</label>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About NMI keep alive" title="NMI keep alive: Maintains accurate system time when unfocused at the expense of computational load by playing a silent WAV waveform with a quiet piezo click every 2048 seconds.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>NMI Keep Alive</strong><br>
+Maintains accurate system time when the app is not focused at the expense of computational load. Because a browser cannot stop an active audio waveform, playing a silent WAV allows continuous background housekeeping. Every 2048&nbsp;seconds, a quiet click is issued to simulate the NMI counter-overflow wakeup (a side effect of which was a brief pulse to the piezo sounder).
+</span>
+</span></div>
+<button id="btn-set-clock" class="btn btn-secondary btn-sm" style="width: 100%;">Sync Clock</button></div></div><div class="control-card"><div class="card-heading">
+<span>LCD Contrast</span>
+<span id="contrast-val" class="slider-val">5</span></div><div class="slider-container">
+<button id="btn-contrast-dn" class="btn btn-secondary btn-sm" style="padding: 4px 8px;">−</button>
+<input type="range" id="contrast-slider" class="range-slider" min="0" max="10" step="1" value="5">
+<button id="btn-contrast-up" class="btn btn-secondary btn-sm" style="padding: 4px 8px;">+</button></div></div><div class="control-card" id="card-web-serial"><div class="card-heading">
+<span style="display: inline-flex; align-items: center; gap: 6px;">
+<span>RS-232 Comms Link (Web Serial)</span>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About RS-232 Comms Link" title="Hardware HD6303X SCI serial port bridge via Web Serial or manual RX/TX testing.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>RS-232 Comms Link</strong><br>
+Bridges the emulated HD6303X SCI serial port (<code>$0010–$0013</code>) to a physical USB-Serial / RS-232 adapter via Web Serial (Chrome/Edge), or lets you inject RX text and inspect TX output offline.
+</span>
+</span>
+</span>
+<span id="serial-status-badge" class="serial-badge is-disconnected">Disconnected</span></div><div class="serial-telemetry-bar" id="serial-telemetry-bar">
+<span id="serial-sci-mode" title="HD6303 SCI Register Configuration ($0010-$0013, $001B-$001C)">SCI: 9600 8N1 (Idle)</span>
+<span id="serial-counters" title="Transmitted / Received Bytes via SCI Registers">TX: 0 B • RX: 0 B</span></div><div class="form-row"><div class="form-group" style="flex: 1;">
+<label class="form-label" for="select-serial-baud">Host Baud Rate</label><select id="select-serial-baud" class="select-control"><option value="auto" selected>Auto (Match Psion SCI)</option><option value="9600">9600 baud</option><option value="4800">4800 baud</option><option value="2400">2400 baud</option><option value="1200">1200 baud</option><option value="600">600 baud</option><option value="300">300 baud</option><option value="150">150 baud</option><option value="110">110 baud</option><option value="75">75 baud</option><option value="50">50 baud</option><option value="19200">19200 baud</option></select></div><div class="form-group" style="flex: 1; justify-content: flex-end;">
+<label class="form-label">&nbsp;</label>
+<button id="btn-serial-connect" class="btn btn-primary" style="width: 100%;">Connect Serial Port</button></div></div><div class="form-row" style="gap: 6px;">
+<input type="text" id="input-serial-send" placeholder="Send text to Psion RX ($0012)..." class="input-control" style="flex: 1; font-size: 12px; padding: 6px 10px;"><select id="select-serial-eol" class="select-control" style="width: 74px; padding: 6px 6px; font-size: 11px;" title="Line ending for Quick Send"><option value="cr" selected>+CR</option><option value="crlf">+CRLF</option><option value="none">Raw</option></select>
+<button id="btn-serial-send" class="btn btn-secondary btn-sm" style="padding: 6px 10px;">Send RX</button></div><div id="serial-tx-log-wrap" class="serial-tx-log-wrap" style="display: none;"><div class="serial-tx-log-hdr">
+<span>SCI TX Output ($0013)</span>
+<button id="btn-serial-clear-log" class="btn btn-secondary btn-sm" style="padding: 2px 6px; font-size: 10px;">Clear</button></div>
+<pre id="serial-tx-log" class="serial-tx-log"></pre>
+</div></div></section><section id="tab-packs" class="tab-pane"><div class="control-card"><div class="card-heading">
+<span>Active Drive Slots</span>
+<span class="help-tooltip-trigger is-below" tabindex="0" role="button" aria-label="About Active Drive Slots" title="Manage Datapaks/Rampaks/Flashpaks in Slots B & C and read-only Top Slot D.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Active Drive Slots</strong><br>
+<strong>Slot B</strong> and <strong>Slot C</strong> accept Datapaks, Rampaks, and Flashpaks. <strong>Slot D (Top)</strong> holds bootable top-slot packs such as <code>comms42.opk</code> (read-only). Use <em>Download</em> to export modified packs as <code>.opk</code>.
+</span>
+</span></div><div class="pack-bay-container"><div class="pack-slot-card"><div class="slot-info">
+<span class="slot-label">Slot B:</span>
+<span id="slot-b-name" class="slot-pack-name">Empty Slot</span></div><div class="slot-actions">
+<button id="btn-eject-b" class="btn btn-danger btn-sm" style="display: none;" title="Remove pack from Slot B">Eject</button>
+<button id="btn-save-b" class="btn btn-secondary btn-sm" style="display: none;" title="Export Slot B pack contents as an .OPK file">Download</button></div></div><div class="pack-slot-card"><div class="slot-info">
+<span class="slot-label">Slot C:</span>
+<span id="slot-c-name" class="slot-pack-name">Empty Slot</span></div><div class="slot-actions">
+<button id="btn-eject-c" class="btn btn-danger btn-sm" style="display: none;" title="Remove pack from Slot C">Eject</button>
+<button id="btn-save-c" class="btn btn-secondary btn-sm" style="display: none;" title="Export Slot C pack contents as an .OPK file">Download</button></div></div><div class="pack-slot-card"><div class="slot-info">
+<span class="slot-label">Slot D (Top):</span>
+<span id="slot-d-name" class="slot-pack-name">Empty Slot</span></div><div class="slot-actions">
+<button id="btn-eject-d" class="btn btn-danger btn-sm" style="display: none;" title="Remove pack from Top Slot D">Eject</button>
+<button id="btn-save-d" class="btn btn-secondary btn-sm" style="display: none;" title="Export Top Slot D pack contents as an .OPK file">Download</button></div></div></div></div><div class="control-card"><div class="card-heading">
+<span>Insert Software Pack</span>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Insert Software Pack" title="Insert a pack from the library into Slot B, C, or D.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Insert Software Pack</strong><br>
+Choose a pack from the library and insert it into Slot B, C, or D. When running from <code>file://</code>, use <em>Locate Packs Folder…</em> (desktop) or <em>Select .OPK Files…</em> (mobile) to cache local packs; cached packs are marked <code>✓</code>.
+</span>
+</span></div><div class="form-group">
+<label class="form-label" for="select-builtin-pack">Pack Library</label><select id="select-builtin-pack" class="select-control" title="Select a software pack to insert (✓ = located/cached when running locally)"></select></div><div id="locate-packs-row" class="locate-packs-row" style="display: none;">
+<span id="locate-packs-status" class="locate-packs-status">Running locally — locate your packs folder to load packs</span>
+<button id="btn-locate-packs" type="button" class="btn btn-secondary btn-sm" title="Pick your local packs folder (or .OPK files on mobile) to cache them in browser storage">Locate Packs Folder…</button>
+<input type="file" id="input-locate-packs" webkitdirectory multiple accept=".opk,application/octet-stream" style="display: none;"></div><div class="form-row">
+<button id="btn-insert-slot-b" class="btn btn-primary" style="flex: 1;" title="Insert selected pack into Slot B">Insert in Slot B</button>
+<button id="btn-insert-slot-c" class="btn btn-secondary" style="flex: 1;" title="Insert selected pack into Slot C">Insert in Slot C</button>
+<button id="btn-insert-slot-d" class="btn btn-secondary" style="flex: 1;" title="Insert selected pack into Top Slot D (read-only)">Insert in Slot D</button></div></div><div class="control-card"><div class="card-heading">
+<span>Format Blank Pack</span>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Format Blank Pack" title="Create a new blank Datapak, Rampak, or Flashpak in Slot B or C.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Format Blank Pack</strong><br>
+Creates a fresh blank pack in Slot B or C. Choose <strong>Datapak (EPROM)</strong>, <strong>Rampak</strong>, or <strong>Flashpak</strong>, select capacity (8K–256K), and optionally enter a custom name.
+</span>
+</span></div><div class="form-row"><div class="form-group">
+<label class="form-label" for="select-blank-type">Type</label><select id="select-blank-type" class="select-control" title="Select pack memory technology: Datapak (EPROM), Rampak, or Flashpak"><option value="0">Datapak (EPROM)</option><option value="1">Rampak</option><option value="2">Flashpak</option></select></div><div class="form-group">
+<label class="form-label" for="select-blank-size">Size</label><select id="select-blank-size" class="select-control" title="Select blank pack capacity from 8K to 256K"><option value="8">8K</option><option value="16">16K</option><option value="32" selected>32K</option><option value="64">64K</option><option value="128">128K</option><option value="256">256K</option></select></div><div class="form-group">
+<label class="form-label" for="input-blank-name">Name</label>
+<input type="text" id="input-blank-name" placeholder="Pack Name" class="input-control" title="Optional label for the new blank pack"></div></div><div class="form-row">
+<button id="btn-create-blank-b" class="btn btn-secondary btn-sm" style="flex: 1;" title="Format a new blank pack in Slot B">Format in Slot B</button>
+<button id="btn-create-blank-c" class="btn btn-secondary btn-sm" style="flex: 1;" title="Format a new blank pack in Slot C">Format in Slot C</button></div></div><div class="control-card"><div class="card-heading">
+<span>Load OPK File</span>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Load OPK File" title="Load a custom .OPK pack from your device or an HTTP/HTTPS URL.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Load OPK File</strong><br>
+Choose a local <code>.opk</code> file from your device <em>or</em> enter an <code>http://</code>/<code>https://</code> URL (CORS-enabled), then click <em>Load to Slot B/C/D</em>. You can also drag &amp; drop an <code>.opk</code> file directly onto the simulator.
+</span>
+</span></div><div class="form-row"><div class="form-group" style="flex: 2;">
+<input type="file" id="input-opk-file" accept=".opk,application/octet-stream" class="input-control" style="font-size: 11px;" title="Choose a local .OPK file from your device"></div><div class="form-group" style="flex: 1;">
+<input type="text" id="input-opk-name" placeholder="Pack Title" class="input-control" title="Optional display title for the loaded pack"></div></div><div class="form-row"><div class="form-group" style="flex: 1;">
+<input type="url" id="input-opk-url" placeholder="Or OPK URL (https://... or packs/name.opk)" class="input-control" style="font-size: 12px;" title="Enter an HTTP/HTTPS URL or relative path to fetch an .OPK pack"></div></div><div class="form-row">
+<button id="btn-load-opk-b" class="btn btn-secondary btn-sm" style="flex: 1;" title="Load the selected file or URL into Slot B">Load to Slot B</button>
+<button id="btn-load-opk-c" class="btn btn-secondary btn-sm" style="flex: 1;" title="Load the selected file or URL into Slot C">Load to Slot C</button>
+<button id="btn-load-opk-d" class="btn btn-secondary btn-sm" style="flex: 1;" title="Load the selected file or URL into Top Slot D (read-only)">Load to Slot D</button></div></div></section><section id="tab-snapshots" class="tab-pane"><div class="control-card"><div class="card-heading">Built-in Snapshots</div><div class="form-group">
+<label class="form-label" for="select-snapshot">Choose Snapshot</label><select id="select-snapshot" class="select-control"></select></div><div class="form-row">
+<button id="btn-run-snapshot" class="btn btn-primary" style="flex: 1;">Run Snapshot</button>
+<button id="btn-download-snapshot" class="btn btn-secondary" style="flex: 1;">Download .SNA</button></div></div><div class="control-card"><div class="card-heading">Capture Current State</div><div class="form-group">
+<label class="form-label" for="input-snap-name">Snapshot Title</label>
+<input type="text" id="input-snap-name" placeholder="my_snapshot" class="input-control"></div>
+<button id="btn-save-current-snapshot" class="btn btn-secondary">Take Snapshot & Download</button></div><div class="control-card"><div class="card-heading">Import SNA File</div><div class="form-group">
+<input type="file" id="input-snap-file" accept=".sna,application/octet-stream" class="input-control" style="font-size: 11px;"></div>
+<button id="btn-import-snap-file" class="btn btn-secondary">Load and Run SNA</button></div></section><section id="tab-settings" class="tab-pane"><div class="control-card"><div class="card-heading">Preferences</div><div class="switch-row"><div style="display: flex; flex-direction: column;">
+<span class="switch-label">Haptic Vibration on Keys</span>
+<span id="haptic-support-hint" style="font-size: 10px; color: var(--text-muted); margin-top: 1px;"></span></div>
+<label class="switch">
+<input type="checkbox" id="switch-haptic" checked>
+<span class="switch-slider"></span>
+</label></div><div id="group-haptic-options" class="click-options-group" style="margin-top: 6px;"><div class="form-row" style="margin-bottom: 0;"><div class="form-group" style="flex: 1; margin-bottom: 0;">
+<label class="form-label" for="slider-haptic-duration" style="font-size: 11px;">
+Vibration Duration (<span id="haptic-val">35ms</span>)
+</label><div class="slider-container" style="gap: 6px; margin-top: 4px;">
+<input type="range" id="slider-haptic-duration" class="range-slider" min="15" max="80" step="5" value="35"></div></div></div></div><div class="switch-row" style="margin-top: 6px;">
+<span class="switch-label">Buzzer Sound (BZ$BELL / BEEP / Alarm)</span>
+<label class="switch">
+<input type="checkbox" id="switch-buzzer" checked>
+<span class="switch-slider"></span>
+</label></div><div id="group-buzzer-options" class="click-options-group"><div class="form-row" style="margin-bottom: 0;"><div class="form-group" style="flex: 1; margin-bottom: 0;">
+<label class="form-label" for="slider-buzzer-volume" style="font-size: 11px;">Buzzer Volume (<span id="buzzer-volume-val">50%</span>)</label><div class="slider-container" style="gap: 6px; margin-top: 4px;">
+<input type="range" id="slider-buzzer-volume" class="range-slider" min="5" max="100" step="5" value="50"></div></div></div></div><div class="switch-row" style="margin-top: 6px;">
+<span class="switch-label">Auto-Open Cover on Keypress</span>
+<label class="switch">
+<input type="checkbox" id="switch-autocover" checked>
+<span class="switch-slider"></span>
+</label></div>
+<button id="btn-toggle-fullscreen" class="btn btn-secondary btn-sm" style="margin-top: 8px;">Toggle Fullscreen</button></div><div class="control-card"><div class="card-heading">Offline Asset Cache (IndexedDB)</div>
+<p class="about-text" style="font-size: 11px; margin-bottom: 8px;">
+Store ROMs and OPK software packs directly in your browser's IndexedDB so they run offline without relying on large bundled code.
+</p><div style="font-size: 11px; margin-bottom: 8px; color: var(--text-muted);" id="asset-cache-status">
+Cached items: Checking...
+</div><div style="display: flex; gap: 6px; flex-wrap: wrap;">
+<button id="btn-cache-all-assets" class="btn btn-primary btn-sm">Cache All ROMs & Packs</button>
+<button id="btn-clear-asset-cache" class="btn btn-secondary btn-sm">Clear Cache</button></div></div><div class="control-card"><div class="card-heading">Keyboard Shortcuts</div><table class="shortcuts-table">
+<thead><tr><th>Desktop Key</th><th>Organiser Function</th></tr>
+</thead>
+<tbody><tr><td><span class="kbd-badge">Esc</span></td><td>ON / CLEAR</td></tr><tr><td><span class="kbd-badge">Enter</span></td><td>EXE</td></tr><tr><td><span class="kbd-badge">F1</span></td><td>MODE</td></tr><tr><td><span class="kbd-badge">Arrow Keys</span></td><td>Cursor Up / Down / Left / Right</td></tr><tr><td><span class="kbd-badge">Backspace</span> / <span class="kbd-badge">Del</span></td><td>DELETE</td></tr><tr><td><span class="kbd-badge">Shift</span></td><td>SHIFT</td></tr><tr><td><span class="kbd-badge">Space</span></td><td>SPACE</td></tr>
+</tbody></table></div></section><section id="tab-about" class="tab-pane"><div class="control-card"><div class="card-heading">About Simorg3</div>
+<p class="about-text">
+<strong>Simorg3</strong><br>
+Version 03.00.00
+</p>
+<p class="about-text" style="margin-top: 10px;">
+(c) Simorg3 NFfP. All rights reserved<br>
+For informational, educational, and non-commercial use only.<br>
+All registered trademarks, product names and brand names belong to their respective registrants.
+</p>
+<p class="about-text" style="margin-top: 10px;">
+Original by Jaap Scherphuis (<a href="https://www.jaapsch.net/psion/jape/jape.htm" target="_blank" rel="noopener">www.jaapsch.net/psion/jape/jape.htm</a>)<br>
+Implemented with precision by Antigravity.<br>
+Reimagined by NFfP.
+</p>
+<p class="about-text" style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">
+No external CDN • 100% self-contained • Touch-first UX • Double-tap sliding cover to toggle menu
+</p></div></section></div></aside>
+<script src="js/assetstore.js"></script>
+<script src="js/embedded_assets.js"></script>
+<script src="js/binaryfile.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/display.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/pack.js"></script>
+<script src="js/bus.js"></script>
+<script src="js/hd6303.js"></script>
+<script src="js/snapshot.js"></script>
+<script src="js/psion.js"></script>
+<script src="js/app.js"></script>
+</body></html>
