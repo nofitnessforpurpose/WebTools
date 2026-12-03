@@ -25,7 +25,7 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 ## Features  
 - **Cycle-Accurate Hitachi HD6303 Emulation**: Mode 6 multiplexed bus clocked at 921.6 kHz.  
 - ** Dot-Matrix STN LCD**: Authentic character generator fonts.  
-- **Dual Linear Data pack Bays (Slot 1 & Slot 2)**:  
+- **Dual Linear and paged data pack Bays (Slot A: & Slot B )**: Supports Top Slot read only packs  
 - Drag-and-drop or upload `.opk` Data pack images, and download modified packs back to disk.  
 - **RS-232 Comms Link (Web Serial)**: Connect a physical serial port via the browser Web Serial API.  
 - **Machine State Snapshots**: Save and restore full state.  
