@@ -100,7 +100,6 @@ See <a target="_blank" rel="noopener noreferrer" href="https://www.organiser2.co
 All information is For Indication only. For informational, educational, and non-commercial use only. 
 All registered trademarks, product names and brand names belong to their respective registrants.
 No association, affiliation, recommendation, suitability, fitness for purpose should be assumed or is implied.
-Registered trademarks are owned by their respective registrants.
 
 
 
