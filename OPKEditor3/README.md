@@ -57,6 +57,21 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 *   Implemented by **Antigravity**
 *   Re-imagined by NFfP
 
+<BR>
+
+## Questions / Discussion
+See <a target="_blank" rel="noopener noreferrer" href="https://www.organiser2.com/"> Organiser 2 </a> forum, though see note below first.
+
+<BR>
+
+## Please note:  
+All information is For Indication only. For informational, educational, and non-commercial use only. 
+All registered trademarks, product names and brand names belong to their respective registrants.
+No association, affiliation, recommendation, suitability, fitness for purpose should be assumed or is implied.
+Registered trademarks are owned by their respective registrants.
+
+
+
 
 
 
