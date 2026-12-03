@@ -50,8 +50,8 @@ function dointerrupt(m){pushw(PC());pushw(X());pushb(A());pushb(B());pushb(P());
 this.execute=function(ticksToExecute){while(ticksToExecute>0){var ticks=0;if(_bus.isSwitchedOff()&&!_bus.isOnPressed()){var ticksToNMI=Math.max(1,(921600-35)-_bus.getTicksSinceNMI());var fastTicks=Math.min(ticksToExecute,ticksToNMI);if(fastTicks>0){_bus.incStandbyTicks(fastTicks);ticksToExecute-=fastTicks;if(_bus.isNMIdue()){if(!_bus.isSwitchedOff()){ticks+=dointerrupt(0xfffc);_sleep=false;}}
 continue;}}
 if(_bus.isNMIdue()){ticks+=dointerrupt(0xfffc);_sleep=false;}
-if(_bus.isOCIdue()&&!Iset()){ticks+=dointerrupt(0xfff4);_sleep=false;}
-else if(_bus.isSCIdue()&&!Iset()){ticks+=dointerrupt(0xfff0);_sleep=false;}
+if(!Iset()&&_bus.isOCIdue()){ticks+=dointerrupt(0xfff4);_sleep=false;}
+else if(!Iset()&&_bus.isSCIdue()){ticks+=dointerrupt(0xfff0);_sleep=false;}
 if((SP()>0&&SP()<0x00e0)||(SP()>=0x100&&SP()<0x400)||SP()>0x8000){console.log("Stack error!  SP="+SP());break;}
 var inst=_sleep||_bus.isSwitchedOff()?1:nxtpcb();ticks++;switch(inst){case 0:{ticks+=dointerrupt(0xffee);break;}
 case 1:{break;}
