@@ -38,7 +38,8 @@ Serial Tools
 | OPK Editor 2  | <a href="https://github.com/nofitnessforpurpose/WebTools/tree/main/OPKEditor2">The first enhancement created from JAAP's classic data pack OPK Editor tool</a> | &#x2714; | N/A |
 | <a href="https://nofitnessforpurpose.github.io/WebTools/COMMSPARAMS/">COMMSPARAMS</a> | <a href="https://github.com/nofitnessforpurpose/WebTools/tree/main/COMMSPARAMS"> COMMS Link LSET Command Utility<a/> | T.B.C  | N/A |
 | - | - |
-| <a href="https://nofitnessforpurpose.github.io/WebTools/simorg1/">Simorg1</a> | <a href="https://github.com/nofitnessforpurpose/WebTools/tree/main/simorg1">Organiser Simulator</a>| &#x2714; | T.B.C |
+| <a href="https://nofitnessforpurpose.github.io/WebTools/simorg1/">Simorg1</a> | <a href="https://github.com/nofitnessforpurpose/WebTools/tree/main/simorg1">Organiser I Simulator</a>| &#x2714; | T.B.C |
+| <a href="https://nofitnessforpurpose.github.io/WebTools/simorg2/">Simorg2</a> | <a href="https://github.com/nofitnessforpurpose/WebTools/tree/main/simorg2">Organiser II Simulator</a>| &#x2714; | T.B.C |
 
 <BR>
 
