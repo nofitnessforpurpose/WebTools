@@ -96,6 +96,8 @@ Exported .OP1's for Organiser 1 follow the classic format.
 <BR><BR>
 - Organiser II physical pack creation uses classic COMMS Link and your preferred pack transfer tool.  
 <BR>
+- CM Devices may not support all data pack types.  
+<BR>
 <BR>
 
 ## Technical Details  
