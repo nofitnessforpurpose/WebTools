@@ -1,0 +1,1265 @@
+/* ==========================================================================
+   Org-Forth - Code Editor & Syntax Highlighting CSS
+   ========================================================================== */
+
+.editor-wrapper {
+    display: flex;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--editor-bg);
+}
+
+/* Line Numbers, Breakpoints & Folding Gutter */
+.editor-gutter {
+    width: 82px;
+    flex-shrink: 0;
+    position: relative;
+    background-color: var(--editor-gutter-bg);
+    color: var(--editor-gutter-text);
+    padding: 0;
+    text-align: right;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    user-select: none;
+    border-right: 1px solid var(--border-color);
+    overflow: hidden;
+    contain: layout style paint;
+}
+
+.editor-gutter-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 0 4px;
+    box-sizing: border-box;
+    will-change: transform;
+}
+
+.gutter-line {
+    height: 20.8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.gutter-lineno {
+    flex: 1;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.gutter-fold-btn {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--editor-gutter-text);
+    font-size: 9px;
+    line-height: 16px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 3px;
+    flex-shrink: 0;
+    transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.gutter-fold-btn:hover {
+    background-color: var(--icon-hover-bg);
+    color: var(--accent-color);
+}
+
+.gutter-fold-btn.is-collapsed {
+    color: var(--accent-color);
+}
+
+.gutter-fold-spacer {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.editor-wrapper.fold-gutter-hover-only .gutter-fold-btn.is-expanded {
+    opacity: 0.28;
+}
+
+.editor-wrapper.fold-gutter-hover-only .editor-gutter:hover .gutter-fold-btn.is-expanded,
+.editor-wrapper.fold-gutter-hover-only .gutter-line.is-in-hover-span .gutter-fold-btn.is-expanded {
+    opacity: 0.85;
+}
+
+.editor-wrapper.fold-gutter-hover-only .gutter-fold-btn.is-expanded:hover {
+    opacity: 1;
+}
+
+/* Editor Input Container */
+.editor-main-container {
+    flex: 1;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--editor-bg);
+}
+
+.editor-textarea,
+.editor-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 10px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre;
+    tab-size: 4;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+}
+
+.editor-textarea {
+    z-index: 3;
+    color: transparent;
+    background: transparent;
+    caret-color: var(--editor-cursor-color);
+    resize: none;
+    overflow: auto;
+}
+
+.editor-highlight {
+    z-index: 2;
+    color: var(--editor-text-color);
+    background: transparent;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 0;
+    contain: layout style paint;
+}
+
+.editor-highlight-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+    white-space: pre;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Forth Syntax Highlight Tokens */
+.tok-comment {
+    color: var(--forth-comment);
+    font-style: italic;
+}
+
+.tok-def {
+    color: var(--forth-definition);
+    font-weight: bold;
+}
+
+.tok-control {
+    color: var(--forth-control);
+    font-weight: bold;
+}
+
+.tok-primitive {
+    color: var(--forth-primitive);
+    font-weight: bold;
+}
+
+.tok-stack {
+    color: var(--forth-stack);
+}
+
+.tok-literal {
+    color: var(--forth-literal);
+}
+
+.tok-string {
+    color: var(--forth-string);
+}
+
+.tok-hw {
+    color: var(--forth-hw);
+    font-weight: bold;
+}
+
+.tok-asm {
+    color: var(--forth-control);
+    font-weight: bold;
+}
+
+.tok-region {
+    color: var(--forth-definition);
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Fold Placeholder Badges Overlay */
+.editor-fold-badges {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre;
+    tab-size: 4;
+    box-sizing: border-box;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+    contain: layout style paint;
+}
+
+.editor-fold-badges-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.fold-badge-row {
+    position: absolute;
+    left: 10px;
+    height: 20.8px;
+    line-height: 20.8px;
+    white-space: pre;
+}
+
+.fold-badge-ghost {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.fold-placeholder-badge {
+    display: inline-block;
+    pointer-events: auto;
+    cursor: pointer;
+    margin-left: 8px;
+    padding: 0 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 16px;
+    vertical-align: baseline;
+    background-color: rgba(0, 122, 204, 0.18);
+    border: 1px solid rgba(0, 122, 204, 0.45);
+    color: var(--accent-hover);
+    user-select: none;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.fold-placeholder-badge:hover {
+    background-color: rgba(0, 122, 204, 0.34);
+    border-color: var(--accent-hover);
+}
+
+/* Floating Hover Peek Tooltip */
+.fold-peek-tooltip {
+    position: fixed;
+    z-index: 6000;
+    min-width: 300px;
+    max-width: 620px;
+    max-height: 320px;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--modal-bg);
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    font-size: 12px;
+}
+
+.fold-peek-header {
+    background-color: var(--modal-header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-hover);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fold-peek-body {
+    padding: 8px 10px;
+    overflow: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre;
+    color: var(--editor-text-color);
+    background-color: var(--editor-bg);
+}
+
+.fold-peek-line {
+    display: flex;
+    gap: 10px;
+}
+
+.fold-peek-lineno {
+    color: var(--editor-gutter-text);
+    min-width: 28px;
+    text-align: right;
+    user-select: none;
+}
+
+.fold-peek-more {
+    margin-top: 4px;
+    color: var(--editor-gutter-text);
+    font-style: italic;
+}
+
+/* Inline Editor Find Bar */
+.editor-find-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background-color: var(--modal-header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.editor-find-input {
+    width: 240px;
+    padding: 4px 8px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-text-color);
+    border-radius: 4px;
+    font-size: 12px;
+    outline: none;
+}
+
+.editor-find-input:focus {
+    border-color: var(--accent-color);
+}
+
+.editor-find-status {
+    font-size: 11px;
+    color: var(--editor-gutter-text);
+    min-width: 72px;
+}
+
+.editor-find-btn {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.editor-find-btn:hover {
+    background-color: var(--icon-hover-bg);
+}
+
+/* ==========================================================================
+   Structural Drop Lines & Interactive Hover Spans
+   ========================================================================== */
+.editor-scope-guides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    box-sizing: border-box;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.scope-guides-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.scope-span-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 122, 204, 0.08);
+    border-top: 1px solid rgba(0, 122, 204, 0.22);
+    border-bottom: 1px solid rgba(0, 122, 204, 0.22);
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.scope-drop-line {
+    position: absolute;
+    width: 0;
+    border-left-width: 1px;
+    border-left-style: solid;
+    opacity: 0.35;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: opacity 0.12s ease, border-left-width 0.12s ease;
+    --drop-color: var(--accent-color);
+    border-left-color: var(--drop-color);
+}
+
+.scope-drop-line.is-active {
+    opacity: 0.95;
+    border-left-width: 2px;
+}
+
+.scope-drop-line.style-solid {
+    border-left-style: solid;
+}
+
+.scope-drop-line.style-dashed {
+    border-left-style: dashed;
+}
+
+.scope-drop-line.style-dotted {
+    border-left-style: dotted;
+}
+
+.scope-drop-line.style-bracket {
+    border-left-style: solid;
+}
+
+.scope-drop-line.style-bracket::before,
+.scope-drop-line.style-bracket::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    width: 6px;
+    height: 0;
+    border-top: 1px solid var(--drop-color);
+}
+
+.scope-drop-line.style-bracket.is-active::before,
+.scope-drop-line.style-bracket.is-active::after {
+    left: -2px;
+    border-top-width: 2px;
+}
+
+.scope-drop-line.style-bracket::before {
+    top: 0;
+}
+
+.scope-drop-line.style-bracket::after {
+    bottom: 0;
+}
+
+/* Drop Line Color Modes */
+.scope-drop-line.color-accent {
+    --drop-color: var(--accent-color);
+}
+
+.scope-drop-line.color-subtle {
+    --drop-color: var(--editor-gutter-text);
+}
+
+.scope-drop-line.color-block-type.type-definition {
+    --drop-color: var(--forth-definition);
+}
+
+.scope-drop-line.color-block-type.type-control {
+    --drop-color: var(--forth-control);
+}
+
+.scope-drop-line.color-block-type.type-asm {
+    --drop-color: var(--forth-hw);
+}
+
+.scope-drop-line.color-block-type.type-region {
+    --drop-color: var(--accent-hover);
+}
+
+.scope-drop-line.color-block-type.type-comment {
+    --drop-color: var(--forth-comment);
+}
+
+.scope-drop-line.color-block-type.type-indent {
+    --drop-color: var(--accent-color);
+}
+
+/* Gutter Interactive Hover Span & Drop Line Rail */
+.gutter-line.is-in-hover-span {
+    background-color: rgba(0, 122, 204, 0.14);
+    color: var(--text-color);
+}
+
+.gutter-fold-spacer.has-drop-rail {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 20.8px;
+}
+
+.gutter-drop-segment {
+    position: relative;
+    width: 16px;
+    height: 20.8px;
+    display: inline-block;
+    --gutter-drop-color: var(--accent-color);
+}
+
+.gutter-drop-segment.is-interactive {
+    cursor: pointer;
+}
+
+.gutter-drop-segment::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1px solid var(--gutter-drop-color);
+    opacity: 0.45;
+}
+
+.gutter-drop-segment.is-active-span::before {
+    border-left-width: 2px;
+    left: 7px;
+    opacity: 1;
+}
+
+.gutter-drop-segment.style-dashed::before {
+    border-left-style: dashed;
+}
+
+.gutter-drop-segment.style-dotted::before {
+    border-left-style: dotted;
+}
+
+.gutter-drop-segment.is-span-end::before {
+    bottom: 50%;
+}
+
+.gutter-drop-segment.is-span-end::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 6px;
+    height: 0;
+    border-top: 1px solid var(--gutter-drop-color);
+    opacity: 0.45;
+}
+
+.gutter-drop-segment.is-span-end.is-active-span::after {
+    border-top-width: 2px;
+    opacity: 1;
+}
+
+.gutter-drop-segment.color-subtle {
+    --gutter-drop-color: var(--editor-gutter-text);
+}
+
+.gutter-drop-segment.color-block-type.type-definition {
+    --gutter-drop-color: var(--forth-definition);
+}
+
+.gutter-drop-segment.color-block-type.type-control {
+    --gutter-drop-color: var(--forth-control);
+}
+
+.gutter-drop-segment.color-block-type.type-asm {
+    --gutter-drop-color: var(--forth-hw);
+}
+
+.gutter-drop-segment.color-block-type.type-region {
+    --gutter-drop-color: var(--accent-hover);
+}
+
+.gutter-drop-segment.color-block-type.type-comment {
+    --gutter-drop-color: var(--forth-comment);
+}
+
+/* ==========================================================================
+   Code View Single-Stepping, Breakpoints, Animation & Inspector Styles
+   ========================================================================== */
+
+.editor-split-workspace {
+    display: flex;
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.editor-debug-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background-color: var(--modal-header-bg);
+    border-bottom: 1px solid var(--border-color);
+    user-select: none;
+    flex-wrap: wrap;
+    min-height: 36px;
+    box-sizing: border-box;
+}
+
+.dbg-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dbg-right-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+}
+
+.dbg-sep {
+    width: 1px;
+    height: 18px;
+    background-color: var(--border-color);
+    margin: 0 2px;
+}
+
+.dbg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    line-height: 1.3;
+}
+
+.dbg-btn:hover:not(:disabled) {
+    background-color: var(--icon-hover-bg);
+    border-color: var(--accent-color);
+}
+
+.dbg-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.dbg-btn.run {
+    background-color: rgba(35, 134, 54, 0.22);
+    border-color: rgba(46, 160, 67, 0.55);
+    color: #4ec9b0;
+}
+
+.dbg-btn.run:hover:not(:disabled) {
+    background-color: rgba(46, 160, 67, 0.35);
+    border-color: #4ec9b0;
+}
+
+.dbg-btn.animate {
+    background-color: rgba(229, 192, 123, 0.14);
+    border-color: rgba(229, 192, 123, 0.42);
+    color: #e5c07b;
+}
+
+.dbg-btn.animate.active,
+.dbg-btn.animate:hover:not(:disabled) {
+    background-color: rgba(229, 192, 123, 0.3);
+    border-color: #e5c07b;
+    color: #ffd984;
+}
+
+.dbg-btn.step {
+    background-color: rgba(88, 166, 255, 0.12);
+    border-color: rgba(88, 166, 255, 0.36);
+    color: #58a6ff;
+}
+
+.dbg-btn.step:hover:not(:disabled) {
+    background-color: rgba(88, 166, 255, 0.25);
+    border-color: #58a6ff;
+}
+
+.dbg-btn.danger {
+    background-color: rgba(224, 108, 117, 0.14);
+    border-color: rgba(224, 108, 117, 0.4);
+    color: #e06c75;
+}
+
+.dbg-btn.danger:hover:not(:disabled) {
+    background-color: rgba(224, 108, 117, 0.28);
+    border-color: #e06c75;
+}
+
+.dbg-btn.active {
+    background-color: rgba(0, 122, 204, 0.24);
+    border-color: var(--accent-color);
+    color: var(--accent-hover);
+}
+
+.dbg-speed-select {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-size: 11px;
+    cursor: pointer;
+    outline: none;
+}
+
+.dbg-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    background-color: var(--editor-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dbg-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #666;
+    flex-shrink: 0;
+}
+
+.dbg-status-dot.state-paused {
+    background-color: #e5c07b;
+    box-shadow: 0 0 6px #e5c07b;
+}
+
+.dbg-status-dot.state-breakpoint {
+    background-color: #e06c75;
+    box-shadow: 0 0 7px #e06c75;
+}
+
+.dbg-status-dot.state-animating {
+    background-color: #58a6ff;
+    box-shadow: 0 0 6px #58a6ff;
+}
+
+.dbg-status-dot.state-running {
+    background-color: #4ec9b0;
+    box-shadow: 0 0 6px #4ec9b0;
+}
+
+/* Gutter Breakpoints & Execution Pointer */
+.gutter-bp-btn {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    line-height: 1;
+    color: transparent;
+    border-radius: 50%;
+    transition: color 0.1s ease, transform 0.1s ease;
+}
+
+.gutter-line:hover .gutter-bp-btn:not(.is-active):not(.is-exec-line) {
+    color: rgba(224, 108, 117, 0.45);
+}
+
+.gutter-bp-btn.is-active {
+    color: #e06c75;
+    text-shadow: 0 0 5px rgba(224, 108, 117, 0.65);
+}
+
+.gutter-bp-btn.is-exec-line {
+    color: #e5c07b;
+    text-shadow: 0 0 6px rgba(229, 192, 123, 0.85);
+}
+
+.gutter-bp-btn.is-active.is-exec-line {
+    color: #ff6b6b;
+    text-shadow: 0 0 8px rgba(255, 107, 107, 0.95);
+}
+
+.gutter-line.is-debug-active-line {
+    background-color: rgba(229, 192, 123, 0.22);
+    color: #ffd984;
+    font-weight: bold;
+}
+
+.gutter-line.has-breakpoint {
+    background-color: rgba(224, 108, 117, 0.14);
+}
+
+/* Active Execution Line & Token Highlight Overlay */
+.editor-debug-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    box-sizing: border-box;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.debug-overlay-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.debug-breakpoint-line-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-color: rgba(224, 108, 117, 0.08);
+    border-left: 2px solid rgba(224, 108, 117, 0.65);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.debug-active-line-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-color: rgba(229, 192, 123, 0.16);
+    border-top: 1px solid rgba(229, 192, 123, 0.45);
+    border-bottom: 1px solid rgba(229, 192, 123, 0.45);
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: top 0.06s ease;
+}
+
+.debug-active-line-band.is-breakpoint {
+    background-color: rgba(224, 108, 117, 0.20);
+    border-top-color: rgba(224, 108, 117, 0.65);
+    border-bottom-color: rgba(224, 108, 117, 0.65);
+}
+
+.debug-active-token-box {
+    position: absolute;
+    background-color: rgba(229, 192, 123, 0.32);
+    border: 1px solid #e5c07b;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(229, 192, 123, 0.35);
+    box-sizing: border-box;
+    pointer-events: none;
+    transition: top 0.06s ease, left 0.06s ease, width 0.06s ease;
+}
+
+.debug-active-token-box.is-breakpoint {
+    background-color: rgba(224, 108, 117, 0.36);
+    border-color: #ff6b6b;
+    box-shadow: 0 0 9px rgba(224, 108, 117, 0.5);
+}
+
+.debug-active-step-pill {
+    position: absolute;
+    right: 14px;
+    padding: 0 7px;
+    height: 18px;
+    line-height: 18px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9px;
+    background-color: rgba(24, 28, 32, 0.9);
+    border: 1px solid rgba(229, 192, 123, 0.55);
+    color: #e5c07b;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Docked & Floating Stacks & Variables Inspector Panel
+   ========================================================================== */
+
+.debug-inspector-panel {
+    width: 315px;
+    min-width: 260px;
+    max-width: 440px;
+    flex-shrink: 0;
+    background-color: var(--sidebar-bg);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.debug-inspector-panel.collapsed {
+    display: none !important;
+}
+
+.debug-inspector-mount {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+.floating-inspector-window {
+    position: fixed;
+    z-index: 3450;
+    width: 340px;
+    min-width: 280px;
+    max-width: 92vw;
+    height: 540px;
+    max-height: 86vh;
+    background-color: var(--modal-bg, #181d24);
+    border: 1px solid #58a6ff;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    resize: both;
+}
+
+.floating-inspector-window.minimized {
+    height: auto !important;
+    resize: none;
+}
+
+.floating-inspector-window.minimized .floating-inspector-body {
+    display: none !important;
+}
+
+.floating-inspector-body {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--sidebar-bg);
+}
+
+.floating-section-window {
+    width: 320px;
+    height: 240px;
+    min-width: 240px;
+    min-height: 140px;
+}
+
+.floating-section-body {
+    overflow-y: auto;
+}
+
+.floating-section-body .inspector-section {
+    flex: 1;
+    border-bottom: none;
+    min-height: 0;
+}
+
+.floating-section-body .inspector-section-body {
+    flex: 1;
+    max-height: none !important;
+    overflow-y: auto;
+}
+
+.floating-section-body .stack-visual-well {
+    flex: 1;
+    max-height: none !important;
+}
+
+.inspector-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background-color: var(--sidebar-header-bg);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--sidebar-header-text);
+    user-select: none;
+}
+
+.inspector-section {
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.inspector-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background-color: rgba(255, 255, 255, 0.03);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-hover);
+    user-select: none;
+}
+
+.inspector-section-body {
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inspector-empty {
+    padding: 8px 6px;
+    font-size: 11px;
+    color: var(--editor-gutter-text);
+    font-style: italic;
+    text-align: center;
+}
+
+/* Visual Vertical Stack Container (TOS at top, items descend as pushed) */
+.stack-visual-well {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background-color: var(--editor-bg);
+    border: 1px solid var(--border-color);
+    border-bottom: 3px solid var(--accent-color);
+    border-radius: 4px 4px 2px 2px;
+    padding: 5px;
+    max-height: 185px;
+    overflow-y: auto;
+}
+
+.stack-direction-hint {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--editor-gutter-text);
+    padding: 0 2px 2px 2px;
+}
+
+.stack-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 7px;
+    border-radius: 3px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11.5px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stack-item-card.is-tos {
+    background-color: rgba(229, 192, 123, 0.14);
+    border-color: rgba(229, 192, 123, 0.55);
+}
+
+.stack-slot-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    min-width: 34px;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--editor-gutter-text);
+}
+
+.stack-item-card.is-tos .stack-slot-badge {
+    background-color: rgba(229, 192, 123, 0.28);
+    color: #ffd984;
+}
+
+.stack-val-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.stack-val-dec {
+    font-weight: 700;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.stack-item-card.is-tos .stack-val-dec {
+    color: #e5c07b;
+}
+
+.stack-val-hex {
+    font-size: 11px;
+    color: #58a6ff;
+    cursor: pointer;
+}
+
+.stack-val-char {
+    font-size: 10px;
+    color: #98c379;
+    padding: 0 3px;
+    background: rgba(152, 195, 121, 0.12);
+    border-radius: 2px;
+}
+
+.stack-item-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.inspector-mini-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--editor-gutter-text);
+    cursor: pointer;
+    padding: 1px 4px;
+    font-size: 10px;
+    border-radius: 3px;
+    line-height: 1.2;
+}
+
+.inspector-mini-btn:hover {
+    background-color: var(--icon-hover-bg);
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+/* Variables & Constants Table */
+.var-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 3px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11.5px;
+}
+
+.var-item-row.unallocated {
+    opacity: 0.68;
+}
+
+.var-name-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--forth-definition);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.var-name-btn:hover {
+    text-decoration: underline;
+    color: var(--accent-hover);
+}
+
+.var-kind-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.var-kind-badge.kind-variable {
+    background-color: rgba(78, 201, 176, 0.18);
+    color: #4ec9b0;
+}
+
+.var-kind-badge.kind-constant,
+.var-kind-badge.kind-2constant {
+    background-color: rgba(198, 120, 221, 0.18);
+    color: #c678dd;
+}
+
+.var-addr-tag {
+    font-size: 10px;
+    color: var(--editor-gutter-text);
+}
+
+.var-inline-input {
+    width: 74px;
+    padding: 1px 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+    background-color: var(--editor-bg);
+    color: var(--text-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 3px;
+    outline: none;
+}
+
+.find-match-box {
+    position: absolute;
+    background-color: rgba(229, 192, 123, 0.25);
+    border: 1px solid rgba(229, 192, 123, 0.6);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.find-match-box.is-current {
+    background-color: rgba(249, 130, 108, 0.38);
+    border-color: #f9826c;
+    box-shadow: 0 0 4px rgba(249, 130, 108, 0.55);
+}

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Org-Forth - Organiser I Forth IDE & Data pack Manager</title>
+
+    <!-- Lucide Icons -->
+    <script src="vendor/lucide.min.js"></script>
+
+    <!-- Stylesheets based on OPK Editor Architecture -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Top Menu Bar -->
+        <header id="toolbar">
+            <div class="brand-badge">
+                <span>Org-Forth</span>
+                <span class="pill">2026</span>
+            </div>
+
+            <!-- File Dropdown -->
+            <div class="dropdown">
+                <button class="tool-btn dropbtn" id="btn-file-menu">
+                    <i data-lucide="menu"></i> File <i data-lucide="chevron-down" style="font-size: 0.8em;"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="#" id="menu-new-pack"><i data-lucide="package-plus"></i> New Data pack... <span
+                            class="shortcut">Ctrl+N</span></a>
+                    <a href="#" id="menu-open-pack"><i data-lucide="folder-open"></i> Open Pack (.op1, .opk, .bin,
+                        .hex)...
+                        <span class="shortcut">Ctrl+O</span></a>
+                    <a href="#" id="menu-open-source"><i data-lucide="file-code"></i> Open Forth Source (.fth)...</a>
+                    <a href="#" id="menu-add-modules"><i data-lucide="file-plus"></i> Add Forth Module(s) (.fth)...</a>
+                    <a href="#" id="menu-open-bundle"><i data-lucide="folder-git-2"></i> Open Project Bundle
+                        (.orgforth.json)...</a>
+                    <hr>
+                    <a href="#" id="menu-save-pack-op1"><i data-lucide="save"></i> <span id="menu-save-op1-label">Save
+                            Organiser I Pack (.op1)</span> <span class="shortcut"
+                            id="menu-save-op1-shortcut">Ctrl+S</span></a>
+                    <a href="#" id="menu-save-pack-opk"><i data-lucide="save"></i> <span id="menu-save-opk-label">Save
+                            Organiser II Pack (.opk)</span> <span class="shortcut" id="menu-save-opk-shortcut"
+                            style="display:none;">Ctrl+S</span></a>
+                    <a href="#" id="menu-save-pack-bin"><i data-lucide="binary"></i> Export Raw Binary (.bin)</a>
+                    <a href="#" id="menu-save-pack-hex"><i data-lucide="file-text"></i> Export Classic Intel HEX
+                        (.hex)</a>
+                    <a href="#" id="menu-save-pack-hex-mapped"><i data-lucide="cpu"></i> Export Data pack Mapped Intel
+                        HEX
+                        (.hex)</a>
+                    <hr>
+                    <a href="#" id="menu-save-source"><i data-lucide="download"></i> Save Active Module (.fth)</a>
+                    <a href="#" id="menu-export-combined"><i data-lucide="files"></i> Export Combined Source (.fth)</a>
+                    <a href="#" id="menu-save-bundle"><i data-lucide="archive"></i> Save Project Bundle
+                        (.orgforth.json)</a>
+                </div>
+            </div>
+
+            <!-- View Dropdown -->
+            <div class="dropdown">
+                <button class="tool-btn dropbtn" id="btn-view-menu">
+                    <i data-lucide="eye"></i> View <i data-lucide="chevron-down" style="font-size: 0.8em;"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="#" onclick="window.app.switchTab('editor')"><i data-lucide="code"></i> Forth Source
+                        Editor</a>
+                    <a href="#" onclick="window.app.switchTab('repl')"><i data-lucide="terminal"></i> Interactive Forth
+                        REPL</a>
+                    <a href="#" onclick="window.app.switchTab('memory')"><i data-lucide="map"></i> Data pack Memory Map
+                        &
+                        Hex</a>
+                    <a href="#" onclick="window.app.switchTab('preview')"><i data-lucide="smartphone"></i> <span
+                            id="menu-view-preview-label">Organiser I
+                            LCD Preview</span></a>
+                    <hr>
+                    <a href="#" id="menu-fold-all"><i data-lucide="minimize-2"></i> Fold All <span
+                            class="shortcut">Ctrl+Shift+[</span></a>
+                    <a href="#" id="menu-unfold-all"><i data-lucide="maximize-2"></i> Unfold All <span
+                            class="shortcut">Ctrl+Shift+]</span></a>
+                    <a href="#" id="menu-fold-level-1"><i data-lucide="chevrons-up"></i> Fold Level 1</a>
+                    <a href="#" id="menu-fold-level-2"><i data-lucide="chevrons-down"></i> Fold Level 2</a>
+                    <a href="#" id="menu-editor-find"><i data-lucide="search"></i> Find in Source... <span
+                            class="shortcut">Ctrl+F</span></a>
+                    <hr>
+                    <a href="#" id="menu-view-options"><i data-lucide="sliders"></i> Options...</a>
+                </div>
+            </div>
+
+            <!-- Build & Run Dropdown -->
+            <div class="dropdown">
+                <button class="tool-btn dropbtn" id="btn-build-menu">
+                    <i data-lucide="play"></i> Build & Run <i data-lucide="chevron-down" style="font-size: 0.8em;"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="#" id="menu-build-pack"><i data-lucide="monitor-cog"></i> Compile to Data pack <span
+                            class="shortcut">F7</span></a>
+                    <a href="#" id="menu-run-vm"><i data-lucide="play-circle"></i> Run in Forth VM <span
+                            class="shortcut">F5</span></a>
+                    <a href="#" id="menu-animate-vm"><i data-lucide="sparkles"></i> Animate Code Stepping <span
+                            class="shortcut">F6</span></a>
+                    <a href="#" id="menu-step-into"><i data-lucide="corner-right-down"></i> Step Into (Token/Word) <span
+                            class="shortcut">F11</span></a>
+                    <a href="#" id="menu-step-over"><i data-lucide="redo"></i> Step Over <span
+                            class="shortcut">F10</span></a>
+                    <a href="#" id="menu-toggle-bp"><i data-lucide="circle-dot"></i> Toggle Line Breakpoint <span
+                            class="shortcut">F9</span></a>
+                    <a href="#" onclick="window.app.switchTab('preview')"><i data-lucide="monitor"></i> Test on Virtual
+                        LCD</a>
+                    <hr>
+                    <a href="#" id="menu-launch-simorg1"><i data-lucide="external-link"></i> Launch in Simorg1
+                        Emulator</a>
+                    <a href="#" id="menu-launch-simulator3"><i data-lucide="external-link"></i> Launch in Simulator3
+                        (Org II)</a>
+                </div>
+            </div>
+
+            <!-- Pack Dropdown -->
+            <div class="dropdown">
+                <button class="tool-btn dropbtn" id="btn-pack-menu">
+                    <i data-lucide="box"></i> Data pack <i data-lucide="chevron-down" style="font-size: 0.8em;"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="#" id="menu-pack-uv-erase"><i data-lucide="sun"></i> Physical UV Erase ($FF Wipe)...</a>
+                    <a href="#" id="menu-pack-properties"><i data-lucide="info"></i> Data pack Physical
+                        Properties...</a>
+                </div>
+            </div>
+
+            <!-- Templates Dropdown -->
+            <div class="dropdown">
+                <button class="tool-btn dropbtn" id="btn-templates-menu">
+                    <i data-lucide="book-template"></i> Templates & Libraries <i data-lucide="chevron-down"
+                        style="font-size: 0.8em;"></i>
+                </button>
+                <div class="dropdown-content" style="max-height: 480px; overflow-y: auto; min-width: 300px;">
+                    <a href="#" id="menu-open-gallery"
+                        style="background: rgba(78, 201, 176, 0.15); border-bottom: 1px solid var(--border-color); font-weight: 600;">
+                        <i data-lucide="layout-grid" style="color: #4ec9b0;"></i> <strong>Browse Templates &amp;
+                            Libraries...</strong>
+                    </a>
+
+                    <div class="dropdown-header">Classic Organiser I Demos</div>
+                    <a href="#" data-template="hello"><i data-lucide="hand"></i> 01. Hello World (LCD &amp; Chime)</a>
+                    <a href="#" data-template="audio_suite"><i data-lucide="music"></i> 02. Sound, Music &amp; Alarms
+                        Suite</a>
+                    <a href="#" data-template="string_scroll"><i data-lucide="type"></i> 03. 16-Char String Scroller</a>
+                    <a href="#" data-template="record_view"><i data-lucide="book-open"></i> 04. Interactive Record
+                        Viewer
+                        (FIND)</a>
+                    <a href="#" data-template="menu_app"><i data-lucide="layout-grid"></i> 07. Menu Application
+                        (SETUP/RUN/OFF)</a>
+                    <a href="#" data-template="multi_menu"><i data-lucide="list"></i> 08. Multi-Item Sub-Menu (10
+                        Items)</a>
+
+                    <div class="dropdown-header">Classic Organiser II Demos (CM/XP/LZ/POS)</div>
+                    <a href="#" data-template="org2_hello"><i data-lucide="cpu"></i> 11. Org II: Model &amp; Memory
+                        Inspector</a>
+                    <a href="#" data-template="org2_swi_suite"><i data-lucide="terminal"></i> 12. Org II: SWI System
+                        Services</a>
+                    <a href="#" data-template="org2_acmenu_asm"><i data-lucide="code-2"></i> 13. Org II: ACMENU.BIN
+                        &amp; HD6303 ASM</a>
+                    <a href="#" data-template="org2_lz_dashboard"><i data-lucide="monitor"></i> 14. Org II LZ: 4-Line
+                        (20x4) Dashboard</a>
+
+                    <div class="dropdown-header">Standard Pack Libraries (DICT)</div>
+                    <a href="#" data-template="lib_sound"><i data-lucide="volume-2"></i> Sound &amp; Music
+                        (sound.fth)</a>
+                    <a href="#" data-template="lib_finance"><i data-lucide="coins"></i> Financial &amp; Actuarial
+                        (finance.fth)</a>
+                    <a href="#" data-template="lib_math32"><i data-lucide="calculator"></i> 32-Bit Math &amp; Numerics
+                        (math32.fth)</a>
+                    <a href="#" data-template="lib_science"><i data-lucide="atom"></i> Science &amp; Constants
+                        (science.fth)</a>
+                    <a href="#" data-template="lib_utility"><i data-lucide="wrench"></i> System Utilities
+                        (utility.fth)</a>
+                    <a href="#" data-template="lib_assembly"><i data-lucide="cpu"></i> HD6301 Machine Code
+                        (assembly.fth)</a>
+                </div>
+            </div>
+
+            <!-- Spacer -->
+            <div style="flex: 1;"></div>
+
+            <!-- Theme Toggle & Help -->
+            <button class="tool-btn" id="btn-theme-toggle" title="Toggle Theme (Dark / Light / Antigravity)">
+                <i data-lucide="palette"></i> Theme
+            </button>
+
+            <div class="dropdown">
+                <button class="tool-btn dropbtn" id="btn-help-menu">
+                    <i data-lucide="help-circle"></i> Help <i data-lucide="chevron-down" style="font-size: 0.8em;"></i>
+                </button>
+                <div class="dropdown-content" style="left: auto; right: 0;">
+                    <a href="#" id="menu-help-dict"><i data-lucide="book-open"></i> Forth-79-Style Vocabulary Reference</a>
+                    <a href="#" id="menu-help-compiler"><i data-lucide="cpu"></i> Compiler &amp; Directives Guide...</a>
+                    <a href="#" id="menu-help-spec"><i data-lucide="file-text"></i> Architecture & Design Spec...</a>
+                    <a href="#" id="menu-help-download"><i data-lucide="download"></i> Downloading Packs to
+                        Hardware...</a>
+                    <a href="#" id="menu-help-about"><i data-lucide="info"></i> About Org-Forth</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Icon Strip (Modelled on OPK Editor) -->
+        <div id="icon-toolbar">
+            <button class="icon-action-btn" id="btn-action-new" title="New Data pack"><i data-lucide="package-plus"></i>
+                New Pack</button>
+            <button class="icon-action-btn" id="btn-action-open" title="Open Pack Image"><i
+                    data-lucide="folder-open"></i> Open</button>
+            <button class="icon-action-btn" id="btn-action-save" title="Save Data pack"><i data-lucide="save"></i>
+                <span id="btn-action-save-label">Save (.op1)</span></button>
+            <div class="tool-separator"></div>
+            <button class="icon-action-btn primary" id="btn-action-compile" title="Compile Forth Source to Data pack"><i
+                    data-lucide="monitor-cog"></i> Compile</button>
+            <button class="icon-action-btn success" id="btn-action-run" title="Execute Forth Source in VM"><i
+                    data-lucide="play"></i> Run Forth</button>
+            <div class="tool-separator"></div>
+            <button class="icon-action-btn" id="btn-action-mem" title="View Memory Map"><i data-lucide="map"></i> Memory
+                Map</button>
+            <button class="icon-action-btn" id="btn-action-term" title="Interactive Forth REPL"><i
+                    data-lucide="terminal"></i> Terminal</button>
+            <button class="icon-action-btn" id="btn-action-sim" title="Organiser I LCD Preview"><i
+                    data-lucide="smartphone"></i> LCD Preview</button>
+            <div class="tool-separator"></div>
+            <button class="icon-action-btn" id="btn-action-gallery" title="Example & Library Gallery"><i
+                    data-lucide="library"></i> Library Gallery</button>
+        </div>
+
+        <!-- Main Workspace Area -->
+        <main id="main-content">
+            <!-- Left Sidebar -->
+            <aside id="sidebar">
+                <div class="sidebar-header">
+                    <i data-lucide="layers" style="width: 14px; margin-right: 6px;"></i> Project & Pack Explorer
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Data pack Layout</span>
+                        <button class="tree-popout-btn" id="sidebar-popout-all"
+                            title="Pop out all Data pack layout windows"
+                            style="background: none; border: none; color: var(--icon-color); cursor: pointer; padding: 2px; display: inline-flex;">
+                            <i data-lucide="copy-plus" style="width: 12px; height: 12px;"></i>
+                        </button>
+                    </div>
+                    <div id="sidebar-pack-tree-nodes">
+                        <div class="tree-node active" data-view="memory" data-region="overview">
+                            <i data-lucide="package"></i>
+                            <span id="sidebar-pack-name">FORTH_BOOT</span>
+                            <span class="tree-badge">16 KB</span>
+                        </div>
+                        <div class="tree-node" data-view="memory" data-region="header" style="padding-left: 24px;">
+                            <i data-lucide="shield-check"></i>
+                            <span>Pack Header ($00)</span>
+                            <button class="tree-popout-btn" data-popout-region="header" title="Open in separate window">
+                                <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+                            </button>
+                        </div>
+                        <div class="tree-node" data-view="memory" data-region="bootloader" style="padding-left: 24px;">
+                            <i data-lucide="file-badge"></i>
+                            <span>Bootloader ($4006)</span>
+                            <button class="tree-popout-btn" data-popout-region="bootloader"
+                                title="Open in separate window">
+                                <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+                            </button>
+                        </div>
+                        <div class="tree-node" data-view="memory" data-region="engine" style="padding-left: 24px;">
+                            <i data-lucide="cpu"></i>
+                            <span>Forth Engine ($41FD)</span>
+                            <button class="tree-popout-btn" data-popout-region="engine" title="Open in separate window">
+                                <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+                            </button>
+                        </div>
+                        <div class="tree-node" data-view="memory" data-region="tokens" style="padding-left: 24px;">
+                            <i data-lucide="binary"></i>
+                            <span>Dictionary Tokens</span>
+                            <button class="tree-popout-btn" data-popout-region="tokens" title="Open in separate window">
+                                <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+                            </button>
+                        </div>
+                        <div class="tree-node" data-view="memory" data-region="menu" style="padding-left: 24px;">
+                            <i data-lucide="layout-grid"></i>
+                            <span>OS Menu Table ($0833)</span>
+                            <button class="tree-popout-btn" data-popout-region="menu" title="Open in separate window">
+                                <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-title"
+                        style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Source Files</span>
+                        <span class="sidebar-title-actions">
+                            <button class="tree-popout-btn" id="btn-module-new" title="New Forth Module"
+                                style="display:inline-flex;">
+                                <i data-lucide="plus" style="width: 12px; height: 12px;"></i>
+                            </button>
+                            <button class="tree-popout-btn" id="btn-module-add" title="Add .fth Module(s) from Disk"
+                                style="display:inline-flex;">
+                                <i data-lucide="file-plus" style="width: 12px; height: 12px;"></i>
+                            </button>
+                            <button class="tree-popout-btn" id="btn-bundle-open"
+                                title="Open Project Bundle (.orgforth.json)" style="display:inline-flex;">
+                                <i data-lucide="folder-open" style="width: 12px; height: 12px;"></i>
+                            </button>
+                            <button class="tree-popout-btn" id="btn-bundle-save"
+                                title="Save Project Bundle (.orgforth.json)" style="display:inline-flex;">
+                                <i data-lucide="save" style="width: 12px; height: 12px;"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div id="sidebar-source-files-list">
+                        <div class="tree-node active" data-view="editor">
+                            <i data-lucide="file-code"></i>
+                            <span id="current-file-name">main.fth</span>
+                            <span class="tree-badge">Forth</span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-title" style="margin-top: 16px;">Quick Views</div>
+                    <div class="tree-node" data-view="repl">
+                        <i data-lucide="terminal"></i>
+                        <span>Interactive REPL</span>
+                    </div>
+                    <div class="tree-node" data-view="preview">
+                        <i data-lucide="smartphone"></i>
+                        <span id="sidebar-preview-label">Organiser I Screen</span>
+                        <button class="tree-popout-btn" id="sidebar-popout-organiser"
+                            title="Toggle Floating / In-Tab Virtual Organiser">
+                            <i data-lucide="external-link" style="width: 11px; height: 11px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Splitter Resizer -->
+            <div id="sidebar-resizer"></div>
+
+            <!-- Right Stage Area -->
+            <section id="editor-area">
+                <!-- Navigation Tabs -->
+                <div id="tabs-bar" role="tablist" aria-label="Workspace Views">
+                    <div class="tab active" data-tab="editor" role="tab" aria-selected="true" tabindex="0">
+                        <i data-lucide="code" style="width: 14px;"></i> Forth Editor
+                    </div>
+                    <div class="tab" data-tab="repl" role="tab" aria-selected="false" tabindex="0">
+                        <i data-lucide="terminal" style="width: 14px;"></i> Interactive REPL
+                    </div>
+                    <div class="tab" data-tab="memory" role="tab" aria-selected="false" tabindex="0">
+                        <i data-lucide="map" style="width: 14px;"></i> Data pack Memory Map & Hex
+                    </div>
+                    <div class="tab" data-tab="preview" role="tab" aria-selected="false" tabindex="0">
+                        <i data-lucide="smartphone" style="width: 14px;"></i> <span id="tab-preview-label">Organiser I
+                            Preview</span>
+                    </div>
+                </div>
+
+                <!-- Stage Panels -->
+                <div id="stage-panels">
+                    <!-- Panel 1: Code Editor -->
+                    <div class="stage-panel active" id="panel-editor">
+                        <!-- Code View Single-Step & Debugger Bar -->
+                        <div class="editor-debug-bar" id="editor-debug-bar">
+                            <div class="dbg-btn-group">
+                                <button type="button" class="dbg-btn run" id="btn-dbg-run"
+                                    title="Run / Continue at full speed without code stepping animation (F5)">
+                                    <span class="dbg-icon">&#9654;</span> <span id="lbl-dbg-run">Run</span>
+                                </button>
+                                <button type="button" class="dbg-btn animate" id="btn-dbg-animate"
+                                    title="Toggle Animated Single-Stepping in Code View (F6)">
+                                    <span class="dbg-icon">&#10024;</span> Animate
+                                </button>
+                                <select id="dbg-animate-speed" class="dbg-speed-select"
+                                    title="Animated Code-Stepping Delay">
+                                    <option value="450">Slow (450ms)</option>
+                                    <option value="180" selected>Med (180ms)</option>
+                                    <option value="80">Fast (80ms)</option>
+                                    <option value="30">Turbo (30ms)</option>
+                                </select>
+                                <button type="button" class="dbg-btn" id="btn-dbg-pause" title="Pause Execution">
+                                    <span class="dbg-icon">&#10074;&#10074;</span> Pause
+                                </button>
+                            </div>
+                            <div class="dbg-sep"></div>
+                            <div class="dbg-btn-group">
+                                <button type="button" class="dbg-btn step" id="btn-dbg-step-into"
+                                    title="Step Into: Execute next Forth token/word and enter colon definitions (F11)">
+                                    <span class="dbg-icon">&#8631;</span> Step Into
+                                </button>
+                                <button type="button" class="dbg-btn step" id="btn-dbg-step-over"
+                                    title="Step Over: Execute next token or step over colon word call (F10)">
+                                    <span class="dbg-icon">&#10556;</span> Step Over
+                                </button>
+                                <button type="button" class="dbg-btn step" id="btn-dbg-step-out"
+                                    title="Step Out: Finish current colon word and pause at caller (Shift+F11)">
+                                    <span class="dbg-icon">&#10548;</span> Step Out
+                                </button>
+                                <button type="button" class="dbg-btn danger" id="btn-dbg-reset"
+                                    title="Stop / Cold Reset Forth Engine &amp; Virtual Organiser (Shift+F5)">
+                                    <span class="dbg-icon">&#9632;</span> Reset
+                                </button>
+                            </div>
+                            <div class="dbg-sep"></div>
+                            <div class="dbg-status-pill" id="dbg-status-pill" title="Current Debugger &amp; VM State">
+                                <span class="dbg-status-dot" id="dbg-status-dot"></span>
+                                <span id="dbg-status-text">Idle &bull; Click gutter to set breakpoints</span>
+                            </div>
+                            <div class="dbg-right-group">
+                                <button type="button" class="dbg-btn subtle" id="btn-dbg-clear-bps"
+                                    title="Clear all line breakpoints" style="display: none;">
+                                    <span style="color: #e06c75;">&#9679;</span> <span id="dbg-bp-count">0</span> BPs
+                                    &times;
+                                </button>
+                                <button type="button" class="dbg-btn sync-org" id="btn-dbg-float-org"
+                                    title="Open / Focus Floating Virtual Organiser alongside Code View">
+                                    <i data-lucide="smartphone" style="width: 12px; height: 12px;"></i> Organiser
+                                </button>
+                                <button type="button" class="dbg-btn active" id="btn-dbg-toggle-inspector"
+                                    title="Show / Hide Stacks &amp; Variables Inspector Panel">
+                                    <i data-lucide="columns" style="width: 12px; height: 12px;"></i> Inspector
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="editor-find-bar" id="editor-find-bar" style="display: none;">
+                            <i data-lucide="search" style="width: 14px; color: var(--icon-color);"></i>
+                            <input type="text" id="editor-find-input" class="editor-find-input"
+                                placeholder="Find in Forth source..." autocomplete="off">
+                            <span id="editor-find-status" class="editor-find-status">0 matches</span>
+                            <button type="button" id="editor-find-prev" class="editor-find-btn"
+                                title="Previous match (Shift+Enter)">&#9650;</button>
+                            <button type="button" id="editor-find-next" class="editor-find-btn"
+                                title="Next match (Enter)">&#9660;</button>
+                            <button type="button" id="editor-find-close" class="editor-find-btn"
+                                title="Close (Esc)">&times;</button>
+                        </div>
+
+                        <div class="editor-split-workspace" id="editor-split-workspace">
+                            <div class="editor-wrapper" id="code-editor-wrapper">
+                                <div class="editor-gutter" id="code-editor-gutter"></div>
+                                <div class="editor-main-container" id="code-editor-main">
+                                    <div class="editor-scope-guides" id="code-editor-scope-guides"></div>
+                                    <div class="editor-debug-overlay" id="code-editor-debug-overlay"></div>
+                                    <div class="editor-highlight" id="code-editor-highlight"></div>
+                                    <div class="editor-fold-badges" id="code-editor-fold-badges"></div>
+                                    <textarea class="editor-textarea" id="code-editor-input" spellcheck="false"
+                                        autocomplete="off"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Docked Right-Hand Stacks & Variables Inspector Panel -->
+                            <aside class="debug-inspector-panel" id="debug-inspector-panel">
+                                <div id="debug-inspector-mount" class="debug-inspector-mount"></div>
+                            </aside>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: REPL Terminal -->
+                    <div class="stage-panel" id="panel-repl">
+                        <!-- Populated by ReplConsole -->
+                    </div>
+
+                    <!-- Panel 3: Data pack Memory Map & Hex -->
+                    <div class="stage-panel" id="panel-memory">
+                        <!-- Populated by MemoryMapView -->
+                    </div>
+
+                    <!-- Panel 4: Virtual Organiser I Preview -->
+                    <div class="stage-panel" id="panel-preview">
+                        <!-- Populated by SimRunner -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Status Bar -->
+        <footer id="status-bar">
+            <div class="status-item" id="status-message">Ready</div>
+            <div class="status-item" id="status-pack-info">FORTH_BOOT (16KB)</div>
+            <div class="status-item" id="status-checksum">CRC16: 0x0000</div>
+            <div class="status-item right" id="status-cursor">Ln 1, Col 1</div>
+        </footer>
+
+        <!-- Hidden File Inputs -->
+        <input type="file" id="file-input-pack" class="hidden-input" accept=".op1,.bin,.hex,.opk">
+        <input type="file" id="file-input-source" class="hidden-input" accept=".fth,.4th,.txt">
+        <input type="file" id="file-input-modules" class="hidden-input" accept=".fth,.4th,.txt" multiple>
+        <input type="file" id="file-input-bundle" class="hidden-input" accept=".orgforth.json,.json">
+    </div>
+
+    <!-- Application Modules -->
+    <script src="js/checksum_utils.js"></script>
+    <script src="js/forth_tokenizer.js"></script>
+    <script src="js/forth_preprocessor.js"></script>
+    <script src="js/pack_exporters.js"></script>
+    <script src="js/bootloader_verifier.js"></script>
+    <script src="js/engine_verifier.js"></script>
+    <script src="js/lcd_display.js"></script>
+    <script src="js/forth_engine.js"></script>
+    <script src="js/forth_compiler_6301.js"></script>
+    <script src="js/forth_compiler_org2.js"></script>
+    <script src="js/pack_model.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/memory_map.js"></script>
+    <script src="js/sim_runner.js"></script>
+    <script src="js/repl_console.js"></script>
+    <script src="js/forth_folding.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

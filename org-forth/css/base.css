@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Org-Forth - Organiser I Forth IDE
+   Base Styles & Themes (Modelled on OPK Editor Architecture)
+   ========================================================================== */
+
+:root {
+    /* Dark Theme (Default) */
+    --bg-color: #1e1e1e;
+    --text-color: #d4d4d4;
+    --toolbar-bg: #2d2d2d;
+    --toolbar-border-color: #3e3e3e;
+    --border-color: #3e3e3e;
+    --sidebar-bg: #252526;
+    --sidebar-header-bg: #2d2d2d;
+    --sidebar-header-text: #bbbbbb;
+    --sidebar-item-text: #d4d4d4;
+    --list-hover-bg: #2a2d2e;
+    --list-selected-bg: #37373d;
+    --list-selected-text: #ffffff;
+    --input-bg: #3c3c3c;
+    --input-border: #555555;
+    --input-text-color: #d4d4d4;
+    --status-bar-bg: #007acc;
+    --status-bar-text: #ffffff;
+    --icon-color: #cccccc;
+    --icon-hover-bg: #3e3e3e;
+    --icon-hover-text: #ffffff;
+    --modal-bg: #252526;
+    --modal-header-bg: #2d2d2d;
+    --modal-border-color: #3e3e3e;
+
+    /* Editor Colors */
+    --editor-bg: #1e1e1e;
+    --editor-text-color: #d4d4d4;
+    --editor-cursor-color: #007acc;
+    --editor-gutter-bg: #1e1e1e;
+    --editor-gutter-text: #858585;
+    --editor-line-highlight: #282828;
+
+    /* Tabs */
+    --tab-bg: #2d2d2d;
+    --tab-active-bg: #1e1e1e;
+    --tab-active-text: #ffffff;
+    --tab-border: #3e3e3e;
+
+    /* Forth Syntax Highlighting */
+    --forth-comment: #6a9955;
+    --forth-definition: #4ec9b0;
+    --forth-control: #c586c0;
+    --forth-primitive: #569cd6;
+    --forth-stack: #ce9178;
+    --forth-literal: #b5cea8;
+    --forth-string: #d69d85;
+    --forth-hw: #e5c07b;
+
+    /* Accent & State */
+    --accent-color: #007acc;
+    --accent-hover: #0098ff;
+    --badge-bg: #0e639c;
+    --badge-text: #ffffff;
+    --success-color: #4ec9b0;
+    --warning-color: #cca700;
+    --danger-color: #f14c4c;
+}
+
+[data-theme="light"] {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --toolbar-bg: #f3f3f3;
+    --toolbar-border-color: #cccccc;
+    --border-color: #cccccc;
+    --sidebar-bg: #f3f3f3;
+    --sidebar-header-bg: #e0e0e0;
+    --sidebar-header-text: #333333;
+    --sidebar-item-text: #333333;
+    --list-hover-bg: #e8e8e8;
+    --list-selected-bg: #007acc;
+    --list-selected-text: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #cccccc;
+    --input-text-color: #333333;
+    --status-bar-bg: #007acc;
+    --status-bar-text: #ffffff;
+    --icon-color: #555555;
+    --icon-hover-bg: #e0e0e0;
+    --icon-hover-text: #000000;
+    --modal-bg: #ffffff;
+    --modal-header-bg: #f3f3f3;
+    --modal-border-color: #cccccc;
+
+    --editor-bg: #ffffff;
+    --editor-text-color: #333333;
+    --editor-cursor-color: #007acc;
+    --editor-gutter-bg: #f5f5f5;
+    --editor-gutter-text: #888888;
+    --editor-line-highlight: #f0f0f0;
+
+    --tab-bg: #e8e8e8;
+    --tab-active-bg: #ffffff;
+    --tab-active-text: #000000;
+    --tab-border: #cccccc;
+
+    --forth-comment: #008000;
+    --forth-definition: #267f99;
+    --forth-control: #af00db;
+    --forth-primitive: #0000ff;
+    --forth-stack: #795e26;
+    --forth-literal: #098658;
+    --forth-string: #a31515;
+    --forth-hw: #b05a00;
+}
+
+[data-theme="antigravity"] {
+    --bg-color: #0d1117;
+    --text-color: #c9d1d9;
+    --toolbar-bg: #161b22;
+    --toolbar-border-color: #30363d;
+    --border-color: #30363d;
+    --sidebar-bg: #0d1117;
+    --sidebar-header-bg: #161b22;
+    --sidebar-header-text: #58a6ff;
+    --sidebar-item-text: #c9d1d9;
+    --list-hover-bg: #1f2428;
+    --list-selected-bg: #1f6feb;
+    --list-selected-text: #ffffff;
+    --input-bg: #0d1117;
+    --input-border: #30363d;
+    --input-text-color: #c9d1d9;
+    --status-bar-bg: #238636;
+    --status-bar-text: #ffffff;
+    --icon-color: #8b949e;
+    --icon-hover-bg: #30363d;
+    --icon-hover-text: #58a6ff;
+    --modal-bg: #161b22;
+    --modal-header-bg: #0d1117;
+    --modal-border-color: #30363d;
+
+    --editor-bg: #0d1117;
+    --editor-text-color: #c9d1d9;
+    --editor-cursor-color: #58a6ff;
+    --editor-gutter-bg: #161b22;
+    --editor-gutter-text: #6e7681;
+    --editor-line-highlight: #1f2428;
+
+    --tab-bg: #161b22;
+    --tab-active-bg: #0d1117;
+    --tab-active-text: #58a6ff;
+    --tab-border: #30363d;
+
+    --forth-comment: #8b949e;
+    --forth-definition: #7ee787;
+    --forth-control: #d2a8ff;
+    --forth-primitive: #79c0ff;
+    --forth-stack: #ffa657;
+    --forth-literal: #a5d6ff;
+    --forth-string: #ff7b72;
+    --forth-hw: #f0883e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+button {
+    font-family: inherit;
+}
