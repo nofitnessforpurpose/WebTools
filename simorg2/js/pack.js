@@ -36,8 +36,8 @@ function PackControllerRam()
 {this.getHardwareID=function(){return 0x0101;}
 this.controlPort=function(pins,databus){if((pins&(PackPin.SOE_B|PackPin.SMR|PackPin.SCLK))==PackPin.SMR){return CommandType.IDByte1;}else if((pins&(PackPin.SOE_B|PackPin.SMR|PackPin.SCLK))==(PackPin.SMR|PackPin.SCLK)){return CommandType.IDByte2;}else if((pins&PackPin.SOE_B)==0){return CommandType.Read;}else if((pins&(PackPin.SOE_B|PackPin.SMR))==PackPin.SOE_B){return CommandType.Write;}
 return CommandType.Other;}}
-function PackControllerFlash()
-{this.getHardwareID=function(){return 0xB489;}
+function PackControllerFlash(sz1)
+{var _hardwareID=(sz1>=262144)?0xBD89:0xB489;this.getHardwareID=function(){return _hardwareID;}
 var Mode={Read:0,Verify:1,Write:2,Erase:3,}
 var _mode=Mode.Read;this.controlPort=function(pins,databus){if((pins&PackPin.SVPP)!=0){if(_mode==Mode.Write){_mode=Mode.Read;if(_debug)console.log("write command")
 return CommandType.Write;}else if((databus&0xff)==0x40){_mode=Mode.Write;if(_debug)console.log("switch to write mode")}else if((databus&0xff)==0x00){_mode=Mode.Read;if(_debug)console.log("read command, high voltage")
@@ -74,7 +74,7 @@ var t=8*dataOrig[7];sz1=t*1024;if(sz1<sz2){_inputData=null;_hasError=true;_contr
 _data=new Uint8Array(new ArrayBuffer(sz1));for(var i=6;i<dataOrig.length;i++)_data[i-6]=dataOrig[i];for(var i=dataOrig.length-6;i<sz1;i++)_data[i]=255;_changed=false;var type=PackTypes.EPROM;var paged=t>=32;var segmented=t>=128;if(_data[0]!=251){var r=_data[0];paged=(r&0x04)!=0;if((r&0x02)==0)type=PackTypes.RAM;if((r&0x40)==0)type=PackTypes.FLASH;segmented=_data[1]>=16;}
 prepareHardware(type,segmented,paged,sz1,false);}
 function prepareHardware(type,segmented,paged,sz1,blank){var counter=null;if(segmented){if(!paged)console.warn("Segmented packs should be paged!");counter=new PackCounterSegmented(sz1);}else if(paged){counter=new PackCounterPaged(sz1);}else{counter=new PackCounterLinear(sz1);}
-var controller=null;if(type==PackTypes.RAM){controller=new PackControllerRam();}else if(type==PackTypes.EPROM){controller=new PackControllerEprom();}else if(type==PackTypes.FLASH){controller=new PackControllerFlash();if(blank)loadFlashDriver();}else if(type==PackTypes.TOPSLOT||type==PackTypes.ROM){controller=new PackControllerRom();}
+var controller=null;if(type==PackTypes.RAM){controller=new PackControllerRam();}else if(type==PackTypes.EPROM){controller=new PackControllerEprom();}else if(type==PackTypes.FLASH){controller=new PackControllerFlash(sz1);if(blank)loadFlashDriver();}else if(type==PackTypes.TOPSLOT||type==PackTypes.ROM){controller=new PackControllerRom();}
 if(controller==null||counter==null){_inputData=null;alert("Pack type not yet supported");return;}
 _controller=controller;_counter=counter;_isReady=true;}
 function loadFlashDriver(){if(typeof FlashDriver==="undefined"||!FlashDriver.isReady()){console.warn("Flashdriver file is not ready yet");return;}
