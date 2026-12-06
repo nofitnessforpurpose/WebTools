@@ -5,7 +5,7 @@ This repository contains a number of web browser tools, comprising classic devic
 <BR>
 <div align="center">
   <div style="display: flex; align-items: flex-start;">
-  <img src="https://github.com/nofitnessforpurpose/WebTools/blob/main/images/2026-10-09%20-%20Workflow-OPK%20Editor%2003.00.25%20-%2001.jpg" width="600px" alt="NFfP WebTools Graphic Summary - Image copyright (c) 09 October 2026 nofitnessforpurpose All Rights Reserved">
+  <img src="https://github.com/nofitnessforpurpose/WebTools/blob/main/images/2026-12-06%20-%20Workflow%2003.png?raw=true" width="600px" alt="NFfP WebTools Graphic Summary - Image copyright (c) 06 December 2026 nofitnessforpurpose All Rights Reserved">
   </div>
 </div>
 <BR>
