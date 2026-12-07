@@ -1,45 +1,150 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Minimal, mobile-friendly Psion Organiser II simulator"><title>Organiser II - Simulator3</title><link rel="stylesheet" href="styles/style.css?v=5"></head><body><main id="viewport"><div class="device-stage"><div id="device-frame" class="device-frame" title="Organiser II (Double-tap sliding cover for controls)">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Minimal, mobile-friendly Psion Organiser II simulator"><title>Organiser II - Simorg2</title><link rel="stylesheet" href="styles/style.css?v=5">
+<script src="js/theme.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+<symbol id="icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path>
+<path d="M12 22V12"></path>
+<polyline points="3.29 7 12 12 20.71 7"></polyline>
+<path d="m7.5 4.27 9 5.15"></path>
+</symbol>
+<symbol id="icon-drop-accept" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" y1="15" x2="12" y2="3"></line>
+</symbol>
+<symbol id="icon-drop-prohibited" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+</symbol>
+</svg><main id="viewport"><div class="device-stage"><div id="device-frame" class="device-frame" title="Organiser II (Double-tap sliding cover for controls)">
 <img src="images/XP.png" alt="Psion Organiser II" class="device-base-image" draggable="false"><div id="lcd-container" class="lcd-container">
 <canvas id="lcd-canvas" class="lcd-canvas" width="1012" height="260"></canvas></div>
 <img id="display-head-overlay" class="display-head-overlay" src="images/heads/head_2xp.png" alt="Display Head" draggable="false">
 <img id="keyboard-image-overlay" class="keyboard-image-overlay" src="images/keyboards/keyb_norm.png" alt="Keyboard Overlay" draggable="false"><div id="keyboard-overlay" class="keyboard-overlay"></div><div id="pack-drop-overlay" class="pack-drop-overlay" aria-hidden="true"><div id="drop-zone-d" class="drop-zone drop-zone-d" title="Slot D (Top Slot) Drop Target"><div class="drop-zone-header">
 <span class="drop-zone-tag">Top Slot D:</span>
 <span class="drop-zone-status" id="drop-status-d">Ready</span></div><div class="drop-zone-body">
-<svg class="drop-icon drop-icon-accept" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-<polyline points="7 10 12 15 17 10"></polyline>
-<line x1="12" y1="15" x2="12" y2="3"></line>
-</svg>
-<svg class="drop-icon drop-icon-prohibited" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="10"></circle>
-<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-</svg>
+<svg class="drop-icon drop-icon-accept" width="24" height="24"><use href="#icon-drop-accept"></use></svg>
+<svg class="drop-icon drop-icon-prohibited" width="24" height="24"><use href="#icon-drop-prohibited"></use></svg>
 <span class="drop-zone-hint" id="drop-hint-d">Drop .OPK for Top Slot</span></div></div><div id="drop-zone-b" class="drop-zone drop-zone-b" title="Slot B Drop Target"><div class="drop-zone-header">
 <span class="drop-zone-tag">Pack B:</span>
 <span class="drop-zone-status" id="drop-status-b">Ready</span></div><div class="drop-zone-body">
-<svg class="drop-icon drop-icon-accept" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-<polyline points="7 10 12 15 17 10"></polyline>
-<line x1="12" y1="15" x2="12" y2="3"></line>
-</svg>
-<svg class="drop-icon drop-icon-prohibited" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="10"></circle>
-<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-</svg>
+<svg class="drop-icon drop-icon-accept" width="28" height="28"><use href="#icon-drop-accept"></use></svg>
+<svg class="drop-icon drop-icon-prohibited" width="30" height="30"><use href="#icon-drop-prohibited"></use></svg>
 <span class="drop-zone-hint" id="drop-hint-b">Drop .OPK to Insert</span></div></div><div id="drop-zone-c" class="drop-zone drop-zone-c" title="Slot C Drop Target"><div class="drop-zone-header">
 <span class="drop-zone-tag">Pack C:</span>
 <span class="drop-zone-status" id="drop-status-c">Ready</span></div><div class="drop-zone-body">
-<svg class="drop-icon drop-icon-accept" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-<polyline points="7 10 12 15 17 10"></polyline>
-<line x1="12" y1="15" x2="12" y2="3"></line>
-</svg>
-<svg class="drop-icon drop-icon-prohibited" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="12" cy="12" r="10"></circle>
-<line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-</svg>
+<svg class="drop-icon drop-icon-accept" width="28" height="28"><use href="#icon-drop-accept"></use></svg>
+<svg class="drop-icon drop-icon-prohibited" width="30" height="30"><use href="#icon-drop-prohibited"></use></svg>
 <span class="drop-zone-hint" id="drop-hint-c">Drop .OPK to Insert</span></div></div></div><div id="device-cover" class="device-cover is-open" title="Tap or drag to slide cover">
-<img src="images/cover.png" alt="Sliding Protective Cover" class="cover-image" draggable="false"><div class="cover-grip-hint"></div></div></div></div></main>
+<img src="images/cover.png" alt="Sliding Protective Cover" class="cover-image" draggable="false"><div class="cover-grip-hint"></div></div></div></div></main><div id="pack-dock-window" class="pack-dock-window" role="region" aria-label="Data Packs Status" style="display: none;"><div id="pack-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Data Packs</span>
+<button id="btn-pack-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="4 14 10 14 10 20"></polyline>
+<polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line>
+<line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+<svg class="icon-maximize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="15 3 21 3 21 9"></polyline>
+<polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line>
+<line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+</button></div><div class="pack-dock-body"><div id="pack-dock-item-0" class="pack-dock-item drive-b is-empty" title="Slot B: Empty">
+<span class="pack-dock-icon" aria-hidden="true">
+<svg width="16" height="16"><use href="#icon-package"></use></svg>
+</span><div class="pack-dock-text">
+<span class="pack-dock-slot">Slot B</span>
+<span id="pack-dock-name-0" class="pack-dock-filename">Empty</span><div id="pack-dock-meta-0" class="pack-dock-meta"></div></div></div><div id="pack-dock-item-1" class="pack-dock-item drive-c is-empty" title="Slot C: Empty">
+<span class="pack-dock-icon" aria-hidden="true">
+<svg width="16" height="16"><use href="#icon-package"></use></svg>
+</span><div class="pack-dock-text">
+<span class="pack-dock-slot">Slot C</span>
+<span id="pack-dock-name-1" class="pack-dock-filename">Empty</span><div id="pack-dock-meta-1" class="pack-dock-meta"></div></div></div><div id="pack-dock-item-2" class="pack-dock-item drive-d is-empty" title="Slot D (Top): Empty">
+<span class="pack-dock-icon" aria-hidden="true">
+<svg width="16" height="16"><use href="#icon-package"></use></svg>
+</span><div class="pack-dock-text">
+<span class="pack-dock-slot">Slot D</span>
+<span id="pack-dock-name-2" class="pack-dock-filename">Empty</span><div id="pack-dock-meta-2" class="pack-dock-meta"></div></div></div></div></div><div id="cpu-dock-window" class="pack-dock-window telemetry-dock-window" role="region" aria-label="CPU Load" style="display: none;"><div id="cpu-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">CPU Load</span>
+<button id="btn-cpu-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+<svg class="icon-maximize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+</button></div><div class="pack-dock-body"><div class="telemetry-cpu-row">
+<span id="cpu-dock-pct" class="telemetry-cpu-pct">0%</span>
+<span id="cpu-dock-state" class="telemetry-badge">Standby</span></div><div class="telemetry-bar-track" aria-hidden="true"><div id="cpu-dock-bar" class="telemetry-bar-fill" style="width: 0%;"></div><div id="cpu-dock-peak" class="telemetry-bar-peak" style="left: 0%;"></div></div>
+<canvas id="cpu-dock-history" class="telemetry-cpu-history" width="164" height="32" aria-label="CPU Load History"></canvas></div></div><div id="slot-led-dock-window" class="pack-dock-window telemetry-dock-window" role="region" aria-label="Slot Activity" style="display: none;"><div id="slot-led-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Slot Activity</span>
+<button id="btn-slot-led-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+<svg class="icon-maximize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+</button></div><div class="pack-dock-body"><div class="slot-led-row" title="Slot B Read/Write Activity">
+<span class="slot-led-name">Slot B</span>
+<span class="slot-led-group"><span id="slot-led-r-0" class="slot-led is-read"></span><span class="slot-led-tag">R</span></span>
+<span class="slot-led-group"><span id="slot-led-w-0" class="slot-led is-write"></span><span class="slot-led-tag">W</span></span></div><div class="slot-led-row" title="Slot C Read/Write Activity">
+<span class="slot-led-name">Slot C</span>
+<span class="slot-led-group"><span id="slot-led-r-1" class="slot-led is-read"></span><span class="slot-led-tag">R</span></span>
+<span class="slot-led-group"><span id="slot-led-w-1" class="slot-led is-write"></span><span class="slot-led-tag">W</span></span></div><div class="slot-led-row" title="Slot D (Top) Read/Write Activity">
+<span class="slot-led-name">Slot D</span>
+<span class="slot-led-group"><span id="slot-led-r-2" class="slot-led is-read"></span><span class="slot-led-tag">R</span></span>
+<span class="slot-led-group"><span id="slot-led-w-2" class="slot-led is-write"></span><span class="slot-led-tag">W</span></span></div></div></div><div id="mem-dock-window" class="pack-dock-window telemetry-dock-window" role="region" aria-label="Free Memory" style="display: none;"><div id="mem-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Free Memory</span>
+<button id="btn-mem-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+<svg class="icon-maximize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+</button></div><div class="pack-dock-body"><div class="mem-dock-row">
+<span class="mem-dock-label">Workspace</span>
+<span id="mem-dock-ws" class="mem-dock-val">--</span></div><div class="mem-dock-row">
+<span class="mem-dock-label">A: Drive</span>
+<span id="mem-dock-adrive" class="mem-dock-val">--</span></div><div id="mem-dock-adrive-sub" class="mem-dock-sub">--</div></div></div><div id="pinout-dock-window" class="pack-dock-window telemetry-dock-window pinout-dock-window" role="region" aria-label="Slot Connector Lines" style="display: none;"><div id="pinout-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Slot Lines</span><div class="pinout-slot-selector" role="group" aria-label="Select Slot">
+<button type="button" class="pinout-slot-btn is-active" data-slot="0" aria-pressed="true" title="View Slot B Connector">B</button>
+<button type="button" class="pinout-slot-btn" data-slot="1" aria-pressed="false" title="View Slot C Connector">C</button>
+<button type="button" class="pinout-slot-btn" data-slot="2" aria-pressed="false" title="View Slot D (Top) Connector">D</button></div>
+<button id="btn-pinout-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+<svg class="icon-maximize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+</button></div><div class="pack-dock-body"><div class="pinout-grid" aria-label="Organiser 16-pin connector view"><div id="pinout-pin-1" class="pinout-pin is-low" title="Pin 1: SD1 (Data Bit 1)"><span class="pin-num">1</span><span class="pin-dot"></span><span class="pin-lbl">SD1</span></div><div id="pinout-pin-3" class="pinout-pin is-low" title="Pin 3: SD3 (Data Bit 3)"><span class="pin-num">3</span><span class="pin-dot"></span><span class="pin-lbl">SD3</span></div><div id="pinout-pin-5" class="pinout-pin is-low" title="Pin 5: SD5 (Data Bit 5)"><span class="pin-num">5</span><span class="pin-dot"></span><span class="pin-lbl">SD5</span></div><div id="pinout-pin-7" class="pinout-pin is-low" title="Pin 7: SD7 (Data Bit 7)"><span class="pin-num">7</span><span class="pin-dot"></span><span class="pin-lbl">SD7</span></div><div id="pinout-pin-9" class="pinout-pin is-low" title="Pin 9: SMR (Master Reset)"><span class="pin-num">9</span><span class="pin-dot"></span><span class="pin-lbl">SMR</span></div><div id="pinout-pin-11" class="pinout-pin is-low" title="Pin 11: SOE_B (Output Enable, Active Low)"><span class="pin-num">11</span><span class="pin-dot"></span><span class="pin-lbl">SOE_B</span></div><div id="pinout-pin-13" class="pinout-pin is-low" title="Pin 13: GND (0V Ground)"><span class="pin-num">13</span><span class="pin-dot"></span><span class="pin-lbl">GND</span></div><div id="pinout-pin-15" class="pinout-pin is-low" title="Pin 15: SVCC (+5V Pack Supply)"><span class="pin-num">15</span><span class="pin-dot"></span><span class="pin-lbl">SVCC</span></div><div id="pinout-pin-2" class="pinout-pin is-low" title="Pin 2: SD0 (Data Bit 0)"><span class="pin-num">2</span><span class="pin-dot"></span><span class="pin-lbl">SD0</span></div><div id="pinout-pin-4" class="pinout-pin is-low" title="Pin 4: SD2 (Data Bit 2)"><span class="pin-num">4</span><span class="pin-dot"></span><span class="pin-lbl">SD2</span></div><div id="pinout-pin-6" class="pinout-pin is-low" title="Pin 6: SD4 (Data Bit 4)"><span class="pin-num">6</span><span class="pin-dot"></span><span class="pin-lbl">SD4</span></div><div id="pinout-pin-8" class="pinout-pin is-low" title="Pin 8: SD6 (Data Bit 6)"><span class="pin-num">8</span><span class="pin-dot"></span><span class="pin-lbl">SD6</span></div><div id="pinout-pin-10" class="pinout-pin is-low" title="Pin 10: SCLK (Serial Clock)"><span class="pin-num">10</span><span class="pin-dot"></span><span class="pin-lbl">SCLK</span></div><div id="pinout-pin-12" class="pinout-pin is-high" title="Pin 12: SS_B (Slot Select, Active Low)"><span class="pin-num">12</span><span class="pin-dot"></span><span class="pin-lbl">SS_B</span></div><div id="pinout-pin-14" class="pinout-pin is-low" title="Pin 14: SPGM_B (Program / Page Clock, Active Low)"><span class="pin-num">14</span><span class="pin-dot"></span><span class="pin-lbl">SPGM_B</span></div><div id="pinout-pin-16" class="pinout-pin is-low" title="Pin 16: SVPP (21V Programming Voltage)"><span class="pin-num">16</span><span class="pin-dot"></span><span class="pin-lbl">SVPP</span></div></div></div></div><div id="cgram-dock-window" class="pack-dock-window telemetry-dock-window cgram-dock-window" role="region" aria-label="CGRAM and Cursor State" style="display: none;"><div id="cgram-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">CGRAM &amp; Cursor</span>
+<button id="btn-cgram-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+<svg class="icon-maximize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+</svg>
+</button></div><div class="pack-dock-body"><div class="cgram-cursor-row">
+<span class="cgram-cursor-label">Cursor</span>
+<span id="cgram-cursor-mode" class="telemetry-badge">Off</span>
+<span id="cgram-cursor-pos" class="cgram-cursor-pos">--</span></div><div class="cgram-grid" aria-label="CGRAM Characters 0 to 7"><div class="cgram-cell" title="CGRAM 0"><canvas id="cgram-char-0" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">0</span></div><div class="cgram-cell" title="CGRAM 1"><canvas id="cgram-char-1" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">1</span></div><div class="cgram-cell" title="CGRAM 2"><canvas id="cgram-char-2" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">2</span></div><div class="cgram-cell" title="CGRAM 3"><canvas id="cgram-char-3" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">3</span></div><div class="cgram-cell" title="CGRAM 4"><canvas id="cgram-char-4" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">4</span></div><div class="cgram-cell" title="CGRAM 5"><canvas id="cgram-char-5" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">5</span></div><div class="cgram-cell" title="CGRAM 6"><canvas id="cgram-char-6" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">6</span></div><div class="cgram-cell" title="CGRAM 7"><canvas id="cgram-char-7" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">7</span></div></div></div></div>
 <button id="btn-hamburger" class="btn-hamburger" aria-label="Open Device Controls" title="Open Controls (or Double-Tap Sliding Cover)">
 <span class="hamburger-line"></span>
 <span class="hamburger-line"></span>
@@ -137,7 +242,12 @@ Bridges the emulated HD6303X SCI serial port (<code>$0010–$0013</code>) to a p
 <span class="slot-label">Slot D (Top):</span>
 <span id="slot-d-name" class="slot-pack-name">Empty Slot</span></div><div class="slot-actions">
 <button id="btn-eject-d" class="btn btn-danger btn-sm" style="display: none;" title="Remove pack from Top Slot D">Eject</button>
-<button id="btn-save-d" class="btn btn-secondary btn-sm" style="display: none;" title="Export Top Slot D pack contents as an .OPK file">Download</button></div></div></div></div><div class="control-card"><div class="card-heading">
+<button id="btn-save-d" class="btn btn-secondary btn-sm" style="display: none;" title="Export Top Slot D pack contents as an .OPK file">Download</button></div></div></div><div id="row-pack-dock-switch" class="switch-row" style="margin-top: 10px;">
+<span class="switch-label">Show Floating Pack Dock (Desktop)</span>
+<label class="switch">
+<input type="checkbox" id="switch-pack-dock" checked>
+<span class="switch-slider"></span>
+</label></div></div><div class="control-card"><div class="card-heading">
 <span>Insert Software Pack</span>
 <span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Insert Software Pack" title="Insert a pack from the library into Slot B, C, or D.">?
 <span class="help-tooltip-popover" role="tooltip">
@@ -207,25 +317,56 @@ Vibration Duration (<span id="haptic-val">35ms</span>)
 <label class="switch">
 <input type="checkbox" id="switch-autocover" checked>
 <span class="switch-slider"></span>
-</label></div>
-<button id="btn-toggle-fullscreen" class="btn btn-secondary btn-sm" style="margin-top: 8px;">Toggle Fullscreen</button></div><div class="control-card"><div class="card-heading">Offline Asset Cache (IndexedDB)</div>
+</label></div><div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+<button id="btn-cycle-theme" class="btn btn-secondary btn-sm btn-icon-text" type="button" title="Cycle background theme (Auto / Light / Dark)">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+<circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+<circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+<circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+</svg>
+<span id="theme-btn-label">Theme: Auto</span>
+</button>
+<button id="btn-toggle-fullscreen" class="btn btn-secondary btn-sm" type="button">Toggle Fullscreen</button></div></div><div class="control-card" id="card-telemetry-widgets"><div class="card-heading">Desktop Telemetry Widgets</div><div id="row-cpu-dock-switch" class="switch-row">
+<span class="switch-label">CPU Load Widget (0–100%)</span>
+<label class="switch">
+<input type="checkbox" id="switch-cpu-dock">
+<span class="switch-slider"></span>
+</label></div><div id="row-slot-led-dock-switch" class="switch-row">
+<span class="switch-label">Slot Activity LEDs Widget (R/W)</span>
+<label class="switch">
+<input type="checkbox" id="switch-slot-led-dock">
+<span class="switch-slider"></span>
+</label></div><div id="row-mem-dock-switch" class="switch-row">
+<span class="switch-label">Free Memory Widget (RAM &amp; A:)</span>
+<label class="switch">
+<input type="checkbox" id="switch-mem-dock">
+<span class="switch-slider"></span>
+</label></div><div id="row-pinout-dock-switch" class="switch-row">
+<span class="switch-label">Slot Connector Lines Widget (16-Pin)</span>
+<label class="switch">
+<input type="checkbox" id="switch-pinout-dock">
+<span class="switch-slider"></span>
+</label></div><div id="row-cgram-dock-switch" class="switch-row">
+<span class="switch-label">CGRAM &amp; Cursor Widget</span>
+<label class="switch">
+<input type="checkbox" id="switch-cgram-dock">
+<span class="switch-slider"></span>
+</label></div></div><div class="control-card"><div class="card-heading">Offline Asset Cache (IndexedDB)</div>
 <p class="about-text" style="font-size: 11px; margin-bottom: 8px;">
 Store ROMs and OPK software packs directly in your browser's IndexedDB so they run offline without relying on large bundled code.
 </p><div style="font-size: 11px; margin-bottom: 8px; color: var(--text-muted);" id="asset-cache-status">
 Cached items: Checking...
 </div><div style="display: flex; gap: 6px; flex-wrap: wrap;">
 <button id="btn-cache-all-assets" class="btn btn-primary btn-sm">Cache All ROMs & Packs</button>
-<button id="btn-clear-asset-cache" class="btn btn-secondary btn-sm">Clear Cache</button></div></div><div class="control-card"><div class="card-heading">Keyboard Shortcuts</div><table class="shortcuts-table">
-<thead><tr><th>Desktop Key</th><th>Organiser Function</th></tr>
-</thead>
-<tbody><tr><td><span class="kbd-badge">Esc</span></td><td>ON / CLEAR</td></tr><tr><td><span class="kbd-badge">Enter</span></td><td>EXE</td></tr><tr><td><span class="kbd-badge">F1</span></td><td>MODE</td></tr><tr><td><span class="kbd-badge">Arrow Keys</span></td><td>Cursor Up / Down / Left / Right</td></tr><tr><td><span class="kbd-badge">Backspace</span> / <span class="kbd-badge">Del</span></td><td>DELETE</td></tr><tr><td><span class="kbd-badge">Shift</span></td><td>SHIFT</td></tr><tr><td><span class="kbd-badge">Space</span></td><td>SPACE</td></tr>
-</tbody></table></div></section><section id="tab-about" class="tab-pane"><div class="control-card"><div class="card-heading">About Simorg3</div>
+<button id="btn-clear-asset-cache" class="btn btn-secondary btn-sm">Clear Cache</button></div></div></section><section id="tab-about" class="tab-pane"><div class="control-card"><div class="card-heading">About Simorg2</div>
 <p class="about-text">
-<strong>Simorg3</strong><br>
-Version 03.00.00
+<strong>Simorg2</strong><br>
+Version 01.00.00
 </p>
 <p class="about-text" style="margin-top: 10px;">
-(c) Simorg3 NFfP. All rights reserved<br>
+(c) Simorg2 NFfP. All rights reserved<br>
 For informational, educational, and non-commercial use only.<br>
 All registered trademarks, product names and brand names belong to their respective registrants.
 </p>
@@ -236,9 +377,12 @@ Reimagined by NFfP.
 </p>
 <p class="about-text" style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">
 No external CDN • 100% self-contained • Touch-first UX • Double-tap sliding cover to toggle menu
-</p></div></section></div></aside>
+</p></div><div class="control-card"><div class="card-heading">Keyboard Shortcuts</div><table class="shortcuts-table">
+<thead><tr><th>Desktop Key</th><th>Organiser Function</th></tr>
+</thead>
+<tbody><tr><td><span class="kbd-badge">Esc</span></td><td>ON / CLEAR</td></tr><tr><td><span class="kbd-badge">Enter</span></td><td>EXE</td></tr><tr><td><span class="kbd-badge">F1</span></td><td>MODE</td></tr><tr><td><span class="kbd-badge">Arrow Keys</span></td><td>Cursor Up / Down / Left / Right</td></tr><tr><td><span class="kbd-badge">Backspace</span> / <span class="kbd-badge">Del</span></td><td>DELETE</td></tr><tr><td><span class="kbd-badge">Shift</span></td><td>SHIFT</td></tr><tr><td><span class="kbd-badge">Space</span></td><td>SPACE</td></tr>
+</tbody></table></div></section></div></aside>
 <script src="js/assetstore.js"></script>
-<script src="js/embedded_assets.js"></script>
 <script src="js/binaryfile.js"></script>
 <script src="js/memory.js"></script>
 <script src="js/display.js"></script>
@@ -248,5 +392,10 @@ No external CDN • 100% self-contained • Touch-first UX • Double-tap slidin
 <script src="js/hd6303.js"></script>
 <script src="js/snapshot.js"></script>
 <script src="js/psion.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/dock-widget.js"></script>
+<script src="js/pack-dock.js"></script>
+<script src="js/telemetry-docks.js"></script>
+<script src="js/manifest.js"></script>
 <script src="js/app.js"></script>
 </body></html>

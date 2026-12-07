@@ -1,0 +1,7 @@
+'use strict';(function(global){function warnStorageError(action,key,err){if(typeof console!=='undefined'&&console.warn){console.warn('SimorgStorage '+action+' failed for "'+key+'":',err);}}
+function getSavedString(key,fallback){try{var val=global.localStorage.getItem(key);return val!==null?val:fallback;}catch(err){warnStorageError('read',key,err);return fallback;}}
+function getSavedInt(key,fallback,min,max){try{var raw=global.localStorage.getItem(key);if(raw===null)return fallback;var num=parseInt(raw,10);if(isNaN(num))return fallback;if(typeof min==='number'&&num<min)return fallback;if(typeof max==='number'&&num>max)return fallback;return num;}catch(err){warnStorageError('readInt',key,err);return fallback;}}
+function getSavedJson(key,fallback){try{var raw=global.localStorage.getItem(key);if(raw===null||raw==='')return fallback;return JSON.parse(raw);}catch(err){warnStorageError('readJson',key,err);return fallback;}}
+function saveSetting(key,val){try{if(val===null||val===undefined){global.localStorage.removeItem(key);}else{global.localStorage.setItem(key,String(val));}
+return true;}catch(err){warnStorageError('write',key,err);return false;}}
+global.SimorgStorage={getSavedString:getSavedString,getSavedInt:getSavedInt,getSavedJson:getSavedJson,saveSetting:saveSetting};})(typeof window!=='undefined'?window:globalThis);
