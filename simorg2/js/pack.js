@@ -12,7 +12,7 @@ if((pins&PackPin.SCLK)!=(_address&1)){_address=(_address&0xffff00)|(((_address&0
 if((pins&(PackPin.SVPP|PackPin.SPGM_B|PackPin.SMR))==0&&(_prevPins&PackPin.SPGM_B)!=0){_address+=0x100;_address%=_length;}
 _prevPins=pins;}}
 function PackCounterSegmented(ln){var _address=0;var _length=ln;var _prevPins=0;this.length=function(){return _length;}
-this.reset=function(){_address=0;}
+this.reset=function(){_address=0;_prevPins=0;}
 this.address=function(){return _address;}
 this.controlPort=function(pins,databus){if((pins&PackPin.SMR)!=0){_address-=_address&0x3FFF;}
 if((pins&PackPin.SCLK)!=(_address&1)){_address=(_address&0xffff00)|(((_address&0xff)+1)&0xff);}
@@ -68,6 +68,7 @@ if(used===0&&pos>=total)used=total;if(used>total)used=total;var usedPct=total>0?
 this.writeByte=function(address,value){if(!_data||address>=_data.length){console.log("Pack Write error");}else{if(_debug)console.log("write "+_name+"["+address+"] <- "+value);if(_data[address]!=value){_changed=true;_autoSaveDirty=true;}
 _data[address]=value;}}
 this.hasAutoSaveDirty=function(){return _autoSaveDirty;};this.markAutoSaveSaved=function(){_autoSaveDirty=false;};this.reset=function(){_counter.reset();}
+this.masterReset=function(){_counter.controlPort(PackPin.SMR|PackPin.SVPP,0);}
 this.writeControlPort=function(control,databus){var tmp=_counter.address();_counter.controlPort(control,databus);var t=_controller.controlPort(control,databus);if(_debug)console.log("Pack control "+control+" "+logpins(control)+" addr:"+tmp+"->"+_counter.address());if(t==CommandType.IDByte1||t==CommandType.IDByte2){var hardwareIDbytes=_controller.getHardwareID();if(hardwareIDbytes>=0){_outputDataBus=(t==CommandType.IDByte1?hardwareIDbytes:(hardwareIDbytes>>8))&0xff;}else{t=CommandType.Read;}}
 if(t==CommandType.Read){_outputDataBus=this.readByte(_counter.address());}else if(t==CommandType.Write){this.writeByte(_counter.address(),databus);return true;}
 return false;}
