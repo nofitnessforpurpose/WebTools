@@ -113,10 +113,23 @@
 <line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
 </svg>
 </button></div><div class="pack-dock-body"><div class="mem-dock-row">
-<span class="mem-dock-label">Workspace</span>
+<span class="mem-dock-label"><span class="mem-bd-dot mem-bar-free"></span> Free RAM</span>
 <span id="mem-dock-ws" class="mem-dock-val">--</span></div><div class="mem-dock-row">
-<span class="mem-dock-label">A: Drive</span>
-<span id="mem-dock-adrive" class="mem-dock-val">--</span></div><div id="mem-dock-adrive-sub" class="mem-dock-sub">--</div></div></div><div id="pinout-dock-window" class="pack-dock-window telemetry-dock-window pinout-dock-window" role="region" aria-label="Slot Connector Lines" style="display: none;"><div id="pinout-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="mem-dock-label"><span class="mem-bd-dot mem-bar-a"></span> Pack A:</span>
+<span id="mem-dock-adrive" class="mem-dock-val">--</span></div><div class="mem-dock-row">
+<span class="mem-dock-label"><span class="mem-bd-dot mem-bar-diary"></span> Diary</span>
+<span id="mem-dock-diary" class="mem-dock-val">--</span></div><div id="mem-dock-adrive-sub" class="mem-dock-sub">--</div><div class="mem-usage-bar" aria-hidden="true" title="Pool breakdown: Pack A:, Diary, Other, Stack+G, and Free RAM"><div id="mem-bar-a" class="mem-bar-seg mem-bar-a" style="width: 0%;"></div><div id="mem-bar-diary" class="mem-bar-seg mem-bar-diary" style="width: 0%;"></div><div id="mem-bar-heap" class="mem-bar-seg mem-bar-other" style="width: 0%;"></div><div id="mem-bar-stack" class="mem-bar-seg mem-bar-stack" style="width: 0%;"></div></div><div class="mem-breakdown"><div class="mem-bd-item">
+<span class="mem-bd-dot mem-bar-other"></span>
+<span class="mem-bd-label">Other</span>
+<span id="mem-dock-heap" class="mem-bd-val">--</span></div><div class="mem-bd-item">
+<span class="mem-bd-dot mem-bar-stack"></span>
+<span class="mem-bd-label">Stack+G</span>
+<span id="mem-dock-stack" class="mem-bd-val">--</span></div><div class="mem-bd-item">
+<span class="mem-bd-label">Pool</span>
+<span id="mem-dock-pool" class="mem-bd-val">--</span></div><div id="mem-dock-low-row" class="mem-bd-item" style="display: none;">
+<span class="mem-bd-label">Low $0400</span>
+<span id="mem-dock-low" class="mem-bd-val">--</span></div></div>
+<canvas id="mem-dock-history" class="telemetry-cpu-history mem-dock-history" width="164" height="32" aria-label="RAM Usage History"></canvas></div></div><div id="pinout-dock-window" class="pack-dock-window telemetry-dock-window pinout-dock-window" role="region" aria-label="Slot Connector Lines" style="display: none;"><div id="pinout-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
 <span class="pack-dock-title">Slot Lines</span><div class="pinout-slot-selector" role="group" aria-label="Select Slot">
 <button type="button" class="pinout-slot-btn is-active" data-slot="0" aria-pressed="true" title="View Slot B Connector">B</button>
 <button type="button" class="pinout-slot-btn" data-slot="1" aria-pressed="false" title="View Slot C Connector">C</button>
@@ -144,7 +157,7 @@
 </button></div><div class="pack-dock-body"><div class="cgram-cursor-row">
 <span class="cgram-cursor-label">Cursor</span>
 <span id="cgram-cursor-mode" class="telemetry-badge">Off</span>
-<span id="cgram-cursor-pos" class="cgram-cursor-pos">--</span></div><div class="cgram-grid" aria-label="CGRAM Characters 0 to 7"><div class="cgram-cell" title="CGRAM 0"><canvas id="cgram-char-0" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">0</span></div><div class="cgram-cell" title="CGRAM 1"><canvas id="cgram-char-1" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">1</span></div><div class="cgram-cell" title="CGRAM 2"><canvas id="cgram-char-2" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">2</span></div><div class="cgram-cell" title="CGRAM 3"><canvas id="cgram-char-3" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">3</span></div><div class="cgram-cell" title="CGRAM 4"><canvas id="cgram-char-4" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">4</span></div><div class="cgram-cell" title="CGRAM 5"><canvas id="cgram-char-5" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">5</span></div><div class="cgram-cell" title="CGRAM 6"><canvas id="cgram-char-6" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">6</span></div><div class="cgram-cell" title="CGRAM 7"><canvas id="cgram-char-7" class="cgram-canvas" width="15" height="24"></canvas><span class="cgram-idx">7</span></div></div></div></div>
+<span id="cgram-cursor-pos" class="cgram-cursor-pos">--</span></div><div class="cgram-grid" aria-label="CGRAM Characters 0 to 7"><div class="cgram-cell" title="CGRAM 0"><canvas id="cgram-char-0" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">0</span></div><div class="cgram-cell" title="CGRAM 1"><canvas id="cgram-char-1" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">1</span></div><div class="cgram-cell" title="CGRAM 2"><canvas id="cgram-char-2" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">2</span></div><div class="cgram-cell" title="CGRAM 3"><canvas id="cgram-char-3" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">3</span></div><div class="cgram-cell" title="CGRAM 4"><canvas id="cgram-char-4" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">4</span></div><div class="cgram-cell" title="CGRAM 5"><canvas id="cgram-char-5" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">5</span></div><div class="cgram-cell" title="CGRAM 6"><canvas id="cgram-char-6" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">6</span></div><div class="cgram-cell" title="CGRAM 7"><canvas id="cgram-char-7" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">7</span></div></div></div></div>
 <button id="btn-hamburger" class="btn-hamburger" aria-label="Open Device Controls" title="Open Controls (or Double-Tap Sliding Cover)">
 <span class="hamburger-line"></span>
 <span class="hamburger-line"></span>
@@ -266,11 +279,11 @@ Choose a pack from the library and insert it into Slot B, C, or D. When running 
 <span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Format Blank Pack" title="Create a new blank Datapak, Rampak, or Flashpak in Slot B or C.">?
 <span class="help-tooltip-popover" role="tooltip">
 <strong>Format Blank Pack</strong><br>
-Creates a fresh blank pack in Slot B or C. Choose <strong>Datapak (EPROM)</strong>, <strong>Rampak</strong>, or <strong>Flashpak</strong>, select capacity (8K–256K), and optionally enter a custom name.
+Creates a fresh blank pack in Slot B or C. Choose <strong>Datapak (EPROM)</strong> (8K–128K), <strong>Rampak</strong> (8K–1024K), or <strong>Flashpak</strong> (128K–1024K), and optionally enter a custom name.
 </span>
 </span></div><div class="form-row"><div class="form-group">
 <label class="form-label" for="select-blank-type">Type</label><select id="select-blank-type" class="select-control" title="Select pack memory technology: Datapak (EPROM), Rampak, or Flashpak"><option value="0">Datapak (EPROM)</option><option value="1">Rampak</option><option value="2">Flashpak</option></select></div><div class="form-group">
-<label class="form-label" for="select-blank-size">Size</label><select id="select-blank-size" class="select-control" title="Select blank pack capacity from 8K to 256K"><option value="8">8K</option><option value="16">16K</option><option value="32" selected>32K</option><option value="64">64K</option><option value="128">128K</option><option value="256">256K</option><option value="512">512K</option><option value="1024">1024K</option></select></div><div class="form-group">
+<label class="form-label" for="select-blank-size">Size</label><select id="select-blank-size" class="select-control" title="Select blank pack capacity (EPROM 8K–128K; Rampak 8K–1024K; Flashpak 128K–1024K)"><option value="8">8K</option><option value="16">16K</option><option value="32" selected>32K</option><option value="64">64K</option><option value="128">128K</option><option value="256">256K</option><option value="512">512K</option><option value="1024">1024K</option></select></div><div class="form-group">
 <label class="form-label" for="input-blank-name">Name</label>
 <input type="text" id="input-blank-name" placeholder="Pack Name" class="input-control" title="Optional label for the new blank pack"></div></div><div class="form-row">
 <button id="btn-create-blank-b" class="btn btn-secondary btn-sm" style="flex: 1;" title="Format a new blank pack in Slot B">Format in Slot B</button>

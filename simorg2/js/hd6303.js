@@ -44,15 +44,15 @@ function resetForBoot(){setPC(peekw(0xfffe));setSP(0);setD(0);setX(0);setP(255);
 this.onSwitchOnOff=function(){if(_bus.isSwitchedOff()){_sleep=true;}else{resetForBoot();}}
 this.isSleeping=function(){return _sleep;}
 this.consumeCpuStats=function(){var active=_telemetryActiveTicks;var total=_telemetryTotalTicks;_telemetryActiveTicks=0;_telemetryTotalTicks=0;return {activeTicks:active,totalTicks:total};};var _onAlarm=null;this.setOnAlarm=function(callback){_onAlarm=callback;}
-this.prepareStandby=function(){pushw(PC());pokew(0x2067,SP());pokew(0x2056,0x80af);pokew(0x005c,0x0800);}
+this.prepareStandby=function(){if(!this.hasValidStack()||SP()===0)return;if(peekw(0x2056)<0x8000)return;pushw(PC());pokew(0x2067,SP());pokew(0x005c,0x0800);}
 this.wake=function(){_sleep=false;}
 function dointerrupt(m){pushw(PC());pushw(X());pushb(A());pushb(B());pushb(P());setI(true);setPC(peekw(m));return 11;}
-this.execute=function(ticksToExecute){while(ticksToExecute>0){var ticks=0;if(_bus.isSwitchedOff()&&!_bus.isOnPressed()){var ticksToNMI=Math.max(1,(921600-35)-_bus.getTicksSinceNMI());var fastTicks=Math.min(ticksToExecute,ticksToNMI);if(fastTicks>0){_bus.incStandbyTicks(fastTicks);_telemetryTotalTicks+=fastTicks;ticksToExecute-=fastTicks;if(_bus.isNMIdue()){if(!_bus.isSwitchedOff()){ticks+=dointerrupt(0xfffc);_sleep=false;if(ticksToExecute>46000)ticksToExecute=46000;}}
+this.execute=function(ticksToExecute){var executedTicks=0;while(ticksToExecute>0){var ticks=0;if(_bus.isSwitchedOff()&&!_bus.isOnPressed()){var ticksToNMI=Math.max(1,(921600-35)-_bus.getTicksSinceNMI());var fastTicks=Math.min(ticksToExecute,ticksToNMI);if(fastTicks>0){_bus.incStandbyTicks(fastTicks);_telemetryTotalTicks+=fastTicks;ticksToExecute-=fastTicks;executedTicks+=fastTicks;if(_bus.isNMIdue()){if(!_bus.isSwitchedOff()){ticks+=dointerrupt(0xfffc);executedTicks+=ticks;_sleep=false;if(ticksToExecute>46000)ticksToExecute=46000;}}
 continue;}}
 if(_bus.isNMIdue()){ticks+=dointerrupt(0xfffc);_sleep=false;}
 if(!Iset()&&_bus.isOCIdue()){ticks+=dointerrupt(0xfff4);_sleep=false;}
 else if(!Iset()&&_bus.isSCIdue()){ticks+=dointerrupt(0xfff0);_sleep=false;}
-if((SP()>0&&SP()<0x00e0)||(SP()>=0x100&&SP()<0x400)||SP()>0x8000){console.log("Stack error!  SP="+SP());break;}
+if((SP()>0&&SP()<0x00e0)||(SP()>=0x100&&SP()<0x400)||SP()>0x8000){console.log("Stack error!  SP="+SP());_bus.switchOff();break;}
 var wasIdle=_sleep||_bus.isSwitchedOff();var inst=wasIdle?1:nxtpcb();ticks++;switch(inst){case 0:{ticks+=dointerrupt(0xffee);break;}
 case 1:{break;}
 case 4:{setD(lsr(D()));break;}
@@ -301,7 +301,8 @@ case 253:{var m=nxtpcw();pokew(m,ld16(D()));ticks+=4;break;}
 case 254:{var m=peekw(nxtpcw());setX(ld16(m));ticks+=4;break;}
 case 255:{var m=nxtpcw();pokew(m,ld16(X()));ticks+=4;break;}
 default:{console.log("error!  instr="+inst+"  PC="+PC());_bus.switchOff();break;}}
-_bus.incFrame(ticks);_telemetryTotalTicks+=ticks;if(!wasIdle)_telemetryActiveTicks+=ticks;ticksToExecute-=ticks;}}
+_bus.incFrame(ticks);_telemetryTotalTicks+=ticks;if(!wasIdle)_telemetryActiveTicks+=ticks;ticksToExecute-=ticks;executedTicks+=ticks;}
+return executedTicks;}
 function ld8(a)
 {setN((a&0x80)!=0);setZ(a==0);setV(false);return a;}
 function ld16(a)
@@ -352,4 +353,4 @@ function add16(a,b)
 function asl16(ans)
 {var c=(ans&0x8000)!=0;var ans2=(ans<<1)&0xffff;var n=(ans2&0x8000)!=0;setN(n);setZ(ans2==0);setC(c);setV(n!=c);return ans2;}
 this.getSnapshotData=function(arr){var arr2=[A(),B(),P(),X()>>8,X()&0xff,PC()>>8,PC()&0xff,SP()>>8,SP()&0xff,_sleep?1:0];var ln=arr.length;for(var i=0;i<arr2.length;i++)arr[ln++]=arr2[i];}
-this.applySnapshotData=function(snapshot){setA(snapshot.readByte());setB(snapshot.readByte());setP(snapshot.readByte());setX(snapshot.readWord());setPC(snapshot.readWord());setSP(snapshot.readWord());_sleep=snapshot.readByte()!=0;}}
+this.hasValidStack=function(){var sp=SP();return !((sp>0&&sp<0x00e0)||(sp>=0x100&&sp<0x400)||sp>0x8000);};this.applySnapshotData=function(snapshot){setA(snapshot.readByte());setB(snapshot.readByte());setP(snapshot.readByte());setX(snapshot.readWord());setPC(snapshot.readWord());setSP(snapshot.readWord());_sleep=snapshot.readByte()!=0;}}

@@ -47,7 +47,7 @@ this.setPack=function(pack,slot)
 this.isSwitchedOff=function(){return _switched_off;}
 this.getTicksSinceNMI=function(){return _ticksSinceNMI;}
 this.switchOff=function(){var wasNmiWakeup=_isNmiCounterWakeup;_isNmiCounterWakeup=false;_switched_off=true;_NMItoCtr=true;_sca_alarmhigh=false;_buzzerLatchState=0;_buzzerEvents.length=0;_display.switchOff();this.onSwitchOnOff(false,wasNmiWakeup);}
-this.switchOn=function(isNmiWakeup){_isNmiCounterWakeup=!!isNmiWakeup;_switched_off=false;if(!_isNmiCounterWakeup){_display.switchOn();}else if(_display&&typeof _display.triggerNmiFlash==="function"){_display.triggerNmiFlash(50);}
+this.switchOn=function(isNmiWakeup){_isNmiCounterWakeup=!!isNmiWakeup;_switched_off=false;_NMItoCtr=true;_memory.resetBank();if(!_isNmiCounterWakeup){_display.switchOn();}else if(_display&&typeof _display.triggerNmiFlash==="function"){_display.triggerNmiFlash(50);}
 this.onSwitchOnOff(true,_isNmiCounterWakeup);}
 this.wakeFromNmiToActive=function(){var wasNmi=_isNmiCounterWakeup;_isNmiCounterWakeup=false;if(_display&&!_display.isOn()){_display.turnOn(true);}
 if(wasNmi){this.onSwitchOnOff(true,false);}}

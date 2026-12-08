@@ -4,11 +4,11 @@ this.write=function(address,b){if(address<_processorRamHigh&&address>=_processor
 this.nextBank=function(){_currentBankIndex+=0x4000;if(_currentBankIndex>=_data.length){_currentBankIndex=0x4000;}}
 this.resetBank=function(){_currentBankIndex=0x4000;}
 this.getSizeKb=function(){return _size;}
-this.getExtraBankStats=function(){if(_size<=32)return null;var extraTotal=_data.length-0x8000;var used=0;var hasData=false;for(var i=0x8000;i<_data.length;i++){if(_data[i]!==0x00&&_data[i]!==0xff){hasData=true;break;}}
-if(!hasData){return {total:extraTotal,used:0,free:extraTotal,formatted:false};}
-var pos=0x8000+10;while(pos<_data.length){var len=_data[pos];if(len===0xff){used=pos-0x8000+1;break;}
-if(len===0x02&&pos+3<_data.length){var longLen=(_data[pos+2]<<8)|_data[pos+3];pos+=4+longLen;}else if(len===0x00){pos+=1;}else{pos+=2+len;}}
-if(used===0&&pos>=_data.length)used=extraTotal;if(used>extraTotal)used=extraTotal;return {total:extraTotal,used:used,free:extraTotal-used,formatted:true};}
+this.getExtraBankStats=function(){if(_size<=32)return null;var extraTotal=_data.length-0x8000;var used=0;var activeBytes=0;var deletedBytes=0;var overheadBytes=0;var hasData=false;for(var i=0x8000;i<_data.length;i++){if(_data[i]!==0x00&&_data[i]!==0xff){hasData=true;break;}}
+if(!hasData){return {total:extraTotal,used:0,free:extraTotal,activeBytes:0,deletedBytes:0,overheadBytes:0,formatted:false};}
+overheadBytes=10;var pos=0x8000+10;while(pos<_data.length){var len=_data[pos];if(len===0xff){overheadBytes+=1;used=pos-0x8000+1;break;}
+if(len===0x02&&pos+3<_data.length){var longType=_data[pos+1];var longLen=(_data[pos+2]<<8)|_data[pos+3];var longTotal=4+longLen;if((longType&0x80)!==0)activeBytes+=longTotal;else deletedBytes+=longTotal;pos+=longTotal;}else if(len===0x00){overheadBytes+=1;pos+=1;}else{var recType=(pos+1<_data.length)?_data[pos+1]:0xff;var recTotal=2+len;if((recType&0x80)!==0)activeBytes+=recTotal;else deletedBytes+=recTotal;pos+=recTotal;}}
+if(used===0&&pos>=_data.length)used=extraTotal;if(used>extraTotal)used=extraTotal;return {total:extraTotal,used:used,free:extraTotal-used,activeBytes:activeBytes,deletedBytes:deletedBytes,overheadBytes:overheadBytes,formatted:true};}
 this.getSnapshotData=function(arr){var ln=arr.length;arr[ln++]=_data.length/1024;arr[ln++]=_currentBankIndex>>8;arr[ln++]=_currentBankIndex&0xff;arr[ln++]=_lowAddress>>8;arr[ln++]=_lowAddress&0xff;arr[ln++]=_highAddress>>8;arr[ln++]=_highAddress&0xff;for(var i=_processorRamLow;i<_processorRamHigh;i++)arr[ln++]=_data[i];for(var i=_lowAddress;i<_data.length;i++)arr[ln++]=_data[i];}
 this.applySnapshotData=function(snapshot){var s=snapshot.readByte();if(!s||s<8||s>256){console.warn("Invalid RAM size in snapshot:",s);return;}
 _data=new Uint8Array(new ArrayBuffer(s*1024));_currentBankIndex=snapshot.readWord();_lowAddress=snapshot.readWord();_highAddress=snapshot.readWord();for(var i=_processorRamLow;i<_processorRamHigh;i++)_data[i]=snapshot.readByte();for(var i=_lowAddress;i<_data.length;i++)_data[i]=snapshot.readByte();}}
