@@ -1,0 +1,15 @@
+'use strict';(function(global){var KEY_DOWN_MS=70;var KEY_GAP_MS=75;var CASE_TOGGLE_GAP_MS=100;function makeKeyEvent(key,shiftKey){return {code:'SimTyper_'+String(key),key:key,shiftKey:Boolean(shiftKey),preventDefault:function(){}};}
+function sendKey(getPsion,key,shiftKey,gapMs,scheduleFn,isActiveFn,onDone){if(typeof isActiveFn==='function'&&!isActiveFn())return;var psion=typeof getPsion==='function'?getPsion():getPsion;if(!psion||typeof psion.handleKeyDown!=='function'||typeof psion.handleKeyUp!=='function'){if(typeof onDone==='function')onDone(new Error('Organiser unavailable'));return;}
+var sched=scheduleFn||setTimeout;var ev=makeKeyEvent(key,shiftKey);psion.handleKeyDown(ev);sched(function(){if(typeof isActiveFn==='function'&&!isActiveFn())return;psion.handleKeyUp(ev);sched(function(){if(typeof isActiveFn==='function'&&!isActiveFn())return;if(typeof onDone==='function')onDone(null);},gapMs||KEY_GAP_MS);},KEY_DOWN_MS);}
+function typeString(opts){var o=opts||{};var chars=String(o.text||'').replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('');var caseState=o.caseState||{assumedLower:false};var idx=0;function nextChar(){if(typeof o.isActive==='function'&&!o.isActive())return;if(idx>=chars.length){if(typeof o.onDone==='function')o.onDone(null,chars.length);return;}
+var ch=chars[idx];var isUpper=ch>='A'&&ch<='Z';var isLower=ch>='a'&&ch<='z';if(isUpper||isLower){var wantLower=isLower;if(caseState.assumedLower!==wantLower){caseState.assumedLower=wantLower;sendKey(o.getPsion,'ArrowUp',true,CASE_TOGGLE_GAP_MS,o.schedule,o.isActive,function(err){if(err){if(typeof o.onDone==='function')o.onDone(err,idx);return;}
+nextChar();});return;}}
+idx++;if(typeof o.onProgress==='function')o.onProgress(idx,chars.length);sendKey(o.getPsion,ch==='\n'?'Enter':ch,false,KEY_GAP_MS,o.schedule,o.isActive,function(err){if(err){if(typeof o.onDone==='function')o.onDone(err,idx);return;}
+nextChar();});}
+nextChar();}
+function restoreCase(getPsion,caseState,scheduleFn,isActiveFn,onDone){if(!caseState||!caseState.assumedLower){if(typeof onDone==='function')onDone(null);return;}
+caseState.assumedLower=false;sendKey(getPsion,'ArrowUp',true,CASE_TOGGLE_GAP_MS,scheduleFn,isActiveFn,onDone);}
+function focusSimulatedDevice(doc){if(!doc)return;var active=doc.activeElement;if(active&&typeof active.blur==='function'){active.blur();}
+var deviceFrame=doc.getElementById('device-frame');if(deviceFrame&&typeof deviceFrame.focus==='function'){if(!deviceFrame.getAttribute('tabindex')){deviceFrame.setAttribute('tabindex','-1');}
+try{deviceFrame.focus({preventScroll:true});}catch(_){deviceFrame.focus();}}}
+global.SimorgKeyTyper={KEY_DOWN_MS:KEY_DOWN_MS,KEY_GAP_MS:KEY_GAP_MS,CASE_TOGGLE_GAP_MS:CASE_TOGGLE_GAP_MS,sendKey:sendKey,typeString:typeString,restoreCase:restoreCase,focusSimulatedDevice:focusSimulatedDevice};})(typeof window!=='undefined'?window:globalThis);

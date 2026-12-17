@@ -17,6 +17,47 @@
 <circle cx="12" cy="12" r="10"></circle>
 <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
 </symbol>
+<symbol id="icon-layout-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="7" height="7" x="3" y="3" rx="1"></rect>
+<rect width="7" height="7" x="14" y="3" rx="1"></rect>
+<rect width="7" height="7" x="14" y="14" rx="1"></rect>
+<rect width="7" height="7" x="3" y="14" rx="1"></rect>
+</symbol>
+<symbol id="icon-minimize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="4 14 10 14 10 20"></polyline>
+<polyline points="20 10 14 10 14 4"></polyline>
+<line x1="14" y1="10" x2="21" y2="3"></line>
+<line x1="3" y1="21" x2="10" y2="14"></line>
+</symbol>
+<symbol id="icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="15 3 21 3 21 9"></polyline>
+<polyline points="9 21 3 21 3 15"></polyline>
+<line x1="21" y1="3" x2="14" y2="10"></line>
+<line x1="3" y1="21" x2="10" y2="14"></line>
+</symbol>
+<symbol id="icon-clipboard-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+<path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+<path d="M16 4h2a2 2 0 0 1 2 2v4"></path>
+<path d="M21 14H11"></path>
+<path d="m15 10-4 4 4 4"></path>
+</symbol>
+<symbol id="icon-clipboard-paste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"></path>
+<path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10"></path>
+<path d="m17 10 4 4-4 4"></path>
+</symbol>
+<symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="6 3 20 12 6 21 6 3"></polygon>
+</symbol>
+<symbol id="icon-step-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<line x1="6" y1="4" x2="6" y2="20"></line>
+<polygon points="10 4 20 12 10 20 10 4"></polygon>
+</symbol>
+<symbol id="icon-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"></circle>
+<circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+</symbol>
 </svg><main id="viewport"><div class="device-stage"><div id="device-frame" class="device-frame" title="Organiser II (Double-tap sliding cover for controls)">
 <img src="images/XP.png" alt="Psion Organiser II" class="device-base-image" draggable="false"><div id="lcd-container" class="lcd-container">
 <canvas id="lcd-canvas" class="lcd-canvas" width="1012" height="260"></canvas></div>
@@ -157,7 +198,109 @@
 </button></div><div class="pack-dock-body"><div class="cgram-cursor-row">
 <span class="cgram-cursor-label">Cursor</span>
 <span id="cgram-cursor-mode" class="telemetry-badge">Off</span>
-<span id="cgram-cursor-pos" class="cgram-cursor-pos">--</span></div><div class="cgram-grid" aria-label="CGRAM Characters 0 to 7"><div class="cgram-cell" title="CGRAM 0"><canvas id="cgram-char-0" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">0</span></div><div class="cgram-cell" title="CGRAM 1"><canvas id="cgram-char-1" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">1</span></div><div class="cgram-cell" title="CGRAM 2"><canvas id="cgram-char-2" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">2</span></div><div class="cgram-cell" title="CGRAM 3"><canvas id="cgram-char-3" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">3</span></div><div class="cgram-cell" title="CGRAM 4"><canvas id="cgram-char-4" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">4</span></div><div class="cgram-cell" title="CGRAM 5"><canvas id="cgram-char-5" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">5</span></div><div class="cgram-cell" title="CGRAM 6"><canvas id="cgram-char-6" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">6</span></div><div class="cgram-cell" title="CGRAM 7"><canvas id="cgram-char-7" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">7</span></div></div></div></div>
+<span id="cgram-cursor-pos" class="cgram-cursor-pos">--</span></div><div class="cgram-grid" aria-label="CGRAM Characters 0 to 7"><div class="cgram-cell" title="CGRAM 0"><canvas id="cgram-char-0" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">0</span></div><div class="cgram-cell" title="CGRAM 1"><canvas id="cgram-char-1" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">1</span></div><div class="cgram-cell" title="CGRAM 2"><canvas id="cgram-char-2" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">2</span></div><div class="cgram-cell" title="CGRAM 3"><canvas id="cgram-char-3" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">3</span></div><div class="cgram-cell" title="CGRAM 4"><canvas id="cgram-char-4" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">4</span></div><div class="cgram-cell" title="CGRAM 5"><canvas id="cgram-char-5" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">5</span></div><div class="cgram-cell" title="CGRAM 6"><canvas id="cgram-char-6" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">6</span></div><div class="cgram-cell" title="CGRAM 7"><canvas id="cgram-char-7" class="cgram-canvas" width="20" height="32"></canvas><span class="cgram-idx">7</span></div></div></div></div><div id="head-copy-dock-window" class="pack-dock-window telemetry-dock-window head-copy-dock-window" role="region" aria-label="LCD Copy" style="display: none;"><div id="head-copy-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">LCD</span>
+<button id="btn-head-copy-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" aria-hidden="true"><use href="#icon-minimize"></use></svg>
+<svg class="icon-maximize" width="13" height="13" aria-hidden="true"><use href="#icon-maximize"></use></svg>
+</button></div><div class="pack-dock-body head-copy-body"><div class="head-copy-actions">
+<button id="btn-head-copy" class="btn btn-primary btn-sm head-copy-btn" type="button" title="Copy transparent Head image + live LCD to clipboard">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+</svg>
+<span class="head-copy-label-full">Copy LCD</span>
+<span class="head-copy-label-mini">Copy</span>
+</button>
+<button id="btn-head-download" class="btn btn-secondary btn-sm head-download-btn" type="button" title="Download LCD PNG">PNG</button></div><div id="head-copy-status" class="head-copy-status" aria-live="polite"></div></div></div><div id="text-paste-dock-window" class="pack-dock-window telemetry-dock-window text-paste-dock-window" role="region" aria-label="Text Copy and Paste" style="display: none;"><div id="text-paste-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Text Paste</span>
+<button id="btn-text-paste-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" aria-hidden="true"><use href="#icon-minimize"></use></svg>
+<svg class="icon-maximize" width="13" height="13" aria-hidden="true"><use href="#icon-maximize"></use></svg>
+</button></div><div class="pack-dock-body text-paste-body"><div class="text-paste-mini-bar">
+<button id="btn-text-mini-copy-screen" class="pack-dock-toggle text-paste-mini-btn" type="button" title="Copy text from LCD screen to buffer &amp; clipboard" aria-label="Copy from Screen">
+<svg width="14" height="14" aria-hidden="true"><use href="#icon-clipboard-copy"></use></svg>
+</button>
+<button id="btn-text-mini-type" class="pack-dock-toggle text-paste-mini-btn" type="button" title="Paste / Type buffer into Organiser" aria-label="Paste into Organiser">
+<svg width="14" height="14" aria-hidden="true"><use href="#icon-clipboard-paste"></use></svg>
+</button></div><div class="text-paste-full-view">
+<textarea id="text-paste-buffer" class="text-paste-textarea" rows="4" placeholder="Type or paste text here…" aria-label="Text Paste Buffer"></textarea>
+<div class="text-paste-actions">
+<button id="btn-text-copy-screen" class="wm-icon-btn" type="button" title="Copy text from LCD screen">Screen</button>
+<button id="btn-text-paste-clip" class="wm-icon-btn" type="button" title="Load text from OS clipboard">Paste</button>
+<button id="btn-text-type-organiser" class="wm-icon-btn is-primary" type="button" title="Type buffer text into Organiser keyboard">Type</button>
+<button id="btn-text-clear" class="wm-icon-btn" type="button" title="Clear buffer">Clr</button></div><div id="text-paste-status" class="head-copy-status" aria-live="polite"></div></div></div></div><div id="macro-dock-window" class="pack-dock-window telemetry-dock-window macro-dock-window" role="region" aria-label="Macro and Test Script" style="display: none;"><div id="macro-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Macro Script</span>
+<button id="btn-macro-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" aria-hidden="true"><use href="#icon-minimize"></use></svg>
+<svg class="icon-maximize" width="13" height="13" aria-hidden="true"><use href="#icon-maximize"></use></svg>
+</button></div><div class="pack-dock-body macro-body"><div class="macro-mini-bar"><select id="macro-mini-preset-select" class="wm-select wm-mini-select" aria-label="Select Macro" title="Select macro script"></select>
+<button id="btn-macro-mini-run" class="pack-dock-toggle" type="button" title="Run macro" aria-label="Run macro">
+<svg width="13" height="13" aria-hidden="true"><use href="#icon-play"></use></svg>
+</button>
+<button id="btn-macro-mini-step" class="pack-dock-toggle" type="button" title="Single step macro" aria-label="Single step macro">
+<svg width="13" height="13" aria-hidden="true"><use href="#icon-step-forward"></use></svg>
+</button>
+<button id="btn-macro-mini-record" class="pack-dock-toggle" type="button" title="Record live key presses" aria-label="Record keys">
+<svg width="13" height="13" aria-hidden="true"><use href="#icon-record"></use></svg>
+</button>
+<span id="macro-mini-badge" class="macro-mini-badge" aria-live="polite"></span></div><div class="macro-full-view"><div class="wm-preset-row"><select id="macro-preset-select" class="wm-select" aria-label="Saved Macros" title="Select a saved macro"></select>
+<button id="btn-macro-import" class="wm-icon-btn" type="button" title="Import .txt macro">Imp</button>
+<button id="btn-macro-export" class="wm-icon-btn" type="button" title="Export .txt macro">Exp</button>
+<button id="btn-macro-delete" class="wm-icon-btn" type="button" title="Delete selected macro" aria-label="Delete selected macro" disabled>✕</button>
+<input id="macro-file-input" type="file" accept=".txt,text/plain" style="display: none;"></div><div class="wm-save-row">
+<input id="macro-preset-name" class="wm-input" type="text" maxlength="32" placeholder="Macro name…" aria-label="Macro name">
+<button id="btn-macro-save" class="wm-icon-btn" type="button" title="Save macro">Save</button>
+<button id="btn-macro-record" class="wm-icon-btn" type="button" title="Record live key presses">Record</button>
+<button id="btn-macro-step" class="wm-icon-btn" type="button" title="Single step macro">Step</button>
+<button id="btn-macro-run" class="wm-icon-btn is-primary" type="button" title="Run / Stop macro">Run</button></div><div class="macro-editor-wrap"><div id="macro-line-highlights" class="macro-line-highlights" aria-hidden="true"></div>
+<textarea id="macro-script-input" class="text-paste-textarea macro-textarea" rows="6" spellcheck="false" placeholder="KEY ON&#10;WAIT_AT 1,1,&quot;FIND&quot; 3000&#10;KEY C&#10;WAIT_AT 1,1,&quot;CALC&quot; 2000&#10;KEY EXE&#10;TYPE &quot;12+30&quot;&#10;KEY EXE&#10;WAIT_AT 1,2,&quot;42&quot; 2000" aria-label="Macro Script Editor"></textarea>
+</div><div class="macro-footer-row"><div id="macro-log" class="macro-log" aria-live="polite"></div>
+<button id="btn-macro-help" class="wm-icon-btn macro-help-btn" type="button" title="Open Macro Scripting Help" aria-label="Open Macro Scripting Help" aria-expanded="false">?</button></div></div></div></div><div id="macro-help-dock-window" class="pack-dock-window telemetry-dock-window macro-help-dock-window" role="region" aria-label="Macro Scripting Help" style="display: none;"><div id="macro-help-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="pack-dock-title">Macro Help</span><div class="wm-header-actions">
+<button id="btn-macro-help-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" aria-hidden="true"><use href="#icon-minimize"></use></svg>
+<svg class="icon-maximize" width="13" height="13" aria-hidden="true"><use href="#icon-maximize"></use></svg>
+</button>
+<button id="btn-macro-help-dock-close" class="pack-dock-toggle" type="button" aria-label="Close Macro Help" title="Close Macro Help">×</button></div></div><div class="pack-dock-body macro-help-body"><div class="macro-help-section"><div class="macro-help-heading">Keys &amp; Typing</div><div class="macro-help-item"><code>KEY &lt;name&gt;</code> — <code>ON</code>, <code>MODE</code>, <code>EXE</code>, <code>DEL</code>, <code>UP</code>, <code>DOWN</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>SPACE</code>, <code>SHIFT+&lt;key&gt;</code>, or char</div><div class="macro-help-item"><code>TYPE "&lt;text&gt;"</code> — Paced typing with auto CAPS/lower (<code>Shift+↑</code>) &amp; restore</div></div><div class="macro-help-section"><div class="macro-help-heading">Waiting &amp; Timing</div><div class="macro-help-item"><code>WAIT "&lt;text&gt;" [ms]</code> — Poll screen until text appears (default 3000ms)</div><div class="macro-help-item"><code>WAIT_AT col,row,"&lt;text&gt;" [ms]</code> — Wait at 1-based OPL <code>(col, row)</code></div><div class="macro-help-item"><code>SLEEP &lt;ms&gt;</code> — Fixed pause (prefer <code>WAIT</code> / <code>WAIT_AT</code>)</div></div><div class="macro-help-section"><div class="macro-help-heading">Variables &amp; Assertions</div><div class="macro-help-item"><code>GET $var</code> — Capture full formatted screen into <code>$var</code></div><div class="macro-help-item"><code>GET_AT $var col,row[,len]</code> — Capture slice at 1-based <code>(col, row)</code></div><div class="macro-help-item"><code>SET $var &lt;val|a + b&gt;</code> — Assign variable or math (<code>+ - * /</code>)</div><div class="macro-help-item"><code>ASSERT &lt;$var|SCREEN&gt; &lt;op&gt; &lt;val&gt;</code> — Ops: <code>==</code>, <code>!=</code>, <code>CONTAINS</code>, <code>MATCHES</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></div><div class="macro-help-item"><code>SAVE_PNG ["file.png"]</code> — Non-blocking Head + LCD PNG save</div></div><div class="macro-help-section"><div class="macro-help-heading">Branching &amp; Loops</div><div class="macro-help-item"><code>IF &lt;$var|SCREEN&gt; &lt;op&gt; &lt;val&gt;</code> … [<code>ELSE</code> …] <code>END</code> — Conditional branch</div><div class="macro-help-item"><code>REPEAT &lt;n|$var&gt;</code> … <code>END</code> — Repeat block (sets 1-based <code>$i</code>, usable as <code>{$i}</code>)</div><div class="macro-help-item"><code>WHILE &lt;$var|SCREEN&gt; &lt;op&gt; &lt;val&gt;</code> … <code>END</code> — Loop while true (max 1000 iters)</div></div><div class="macro-help-section"><div class="macro-help-heading">Notes</div><div class="macro-help-item">Use <code>#</code> or <code>REM</code> for comments. <code>col</code> is <code>1..16/20</code>, <code>row</code> is <code>1..2/4</code>. <strong>Record</strong> captures both keyboard &amp; on-screen keys.</div></div></div></div><div id="widget-manager-window" class="pack-dock-window widget-manager-window" role="region" aria-label="Widget Manager" style="display: none;"><div id="widget-manager-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<span class="wm-title-wrap">
+<button id="btn-widget-manager-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
+<svg class="icon-minimize" width="13" height="13" aria-hidden="true"><use href="#icon-minimize"></use></svg>
+<svg class="icon-maximize" width="13" height="13" aria-hidden="true"><use href="#icon-maximize"></use></svg>
+</button>
+<span id="wm-mini-label" class="pack-dock-title">Widgets</span>
+</span><div class="wm-header-actions">
+<svg class="wm-title-icon" width="14" height="14" aria-hidden="true"><use href="#icon-layout-grid"></use></svg>
+<button id="btn-widget-manager-close" class="pack-dock-toggle" type="button" aria-label="Close Widget Manager" title="Close Widget Manager (re-enable in System> Desktop Telemetry Widgets)">×</button></div></div><div class="wm-mini-bar" aria-label="Quick Widget Controls">
+<button id="btn-wm-mini-toggle-all" class="wm-icon-btn wm-mini-toggle-all" type="button" title="Minimize all visible widgets">Min All</button><select id="wm-mini-preset-select" class="wm-select wm-mini-select" aria-label="Quick Recall Arrangement" title="Quick recall saved arrangement"></select></div><div class="pack-dock-body wm-body"><div class="wm-preset-row"><select id="wm-preset-select" class="wm-select" aria-label="Recall Saved Arrangement" title="Recall a saved widget arrangement"></select>
+<button id="btn-wm-preset-delete" class="wm-icon-btn" type="button" title="Delete selected preset" aria-label="Delete selected preset" disabled>✕</button></div><div class="wm-save-row">
+<input id="wm-preset-name" class="wm-input" type="text" maxlength="32" placeholder="Arrangement name…" aria-label="Arrangement name">
+<button id="btn-wm-preset-save" class="wm-icon-btn is-primary" type="button" title="Save current widget visibility & positions">Save</button>
+<button id="btn-wm-arrange-toggle" class="wm-icon-btn" type="button" title="Quick layout & snap tools">Layout</button></div><div id="wm-arrange-panel" class="wm-arrange-panel" style="display: none;"><div class="wm-arrange-group">
+<span class="wm-arrange-label">Screen</span><div class="wm-arrange-btns">
+<button type="button" class="wm-arr-btn" data-arrange="screen-left" title="Snap widgets to left screen edge">L</button>
+<button type="button" class="wm-arr-btn" data-arrange="screen-right" title="Snap widgets to right screen edge">R</button>
+<button type="button" class="wm-arr-btn" data-arrange="screen-top" title="Snap widgets to top screen edge">T</button>
+<button type="button" class="wm-arr-btn" data-arrange="screen-bottom" title="Snap widgets to bottom screen edge">B</button></div></div><div class="wm-arrange-group">
+<span class="wm-arrange-label">Device</span><div class="wm-arrange-btns">
+<button type="button" class="wm-arr-btn" data-arrange="device-left" title="Snap left of Organiser frame">L</button>
+<button type="button" class="wm-arr-btn" data-arrange="device-right" title="Snap right of Organiser frame">R</button>
+<button type="button" class="wm-arr-btn" data-arrange="device-top" title="Snap above Organiser frame">T</button>
+<button type="button" class="wm-arr-btn" data-arrange="device-bottom" title="Snap below Organiser frame">B</button>
+<button type="button" class="wm-arr-btn" data-arrange="flank-device" title="Split widgets evenly left & right of device">Flank</button></div></div><div class="wm-arrange-group">
+<span class="wm-arrange-label">Manager</span><div class="wm-arrange-btns">
+<button type="button" class="wm-arr-btn" data-arrange="manager-above" title="Stack above Widget Manager">↑</button>
+<button type="button" class="wm-arr-btn" data-arrange="manager-below" title="Stack below Widget Manager">↓</button>
+<button type="button" class="wm-arr-btn" data-arrange="manager-left" title="Stack left of Widget Manager">←</button>
+<button type="button" class="wm-arr-btn" data-arrange="manager-right" title="Stack right of Widget Manager">→</button></div></div><div class="wm-arrange-group">
+<span class="wm-arrange-label">Quick</span><div class="wm-arrange-btns">
+<button type="button" class="wm-arr-btn" data-arrange="four-corners" title="Distribute to 4 screen corners">4-C</button>
+<button type="button" class="wm-arr-btn" data-arrange="cascade" title="Cascade diagonally">Casc</button>
+<button type="button" class="wm-arr-btn" data-arrange="compact-all" title="Minimize all visible widgets">Mini</button>
+<button type="button" class="wm-arr-btn" data-arrange="expand-all" title="Expand all visible widgets">Full</button>
+<button type="button" class="wm-arr-btn" data-arrange="all-on" title="Show all widgets">All On</button>
+<button type="button" class="wm-arr-btn" data-arrange="solo-manager" title="Hide all other widgets">Solo</button>
+<button type="button" class="wm-arr-btn" data-arrange="reset-defaults" title="Reset all widgets to defaults">Reset</button></div></div></div><div id="wm-widget-list" class="wm-widget-list" aria-label="Managed Widgets"></div></div></div>
 <button id="btn-hamburger" class="btn-hamburger" aria-label="Open Device Controls" title="Open Controls (or Double-Tap Sliding Cover)">
 <span class="hamburger-line"></span>
 <span class="hamburger-line"></span>
@@ -238,10 +381,10 @@ Bridges the emulated HD6303X SCI serial port (<code>$0010–$0013</code>) to a p
 <pre id="serial-tx-log" class="serial-tx-log"></pre>
 </div></div></section><section id="tab-packs" class="tab-pane"><div class="control-card"><div class="card-heading">
 <span>Active Drive Slots</span>
-<span class="help-tooltip-trigger is-below" tabindex="0" role="button" aria-label="About Active Drive Slots" title="Manage Datapaks/Rampaks/Flashpaks in Slots B & C and read-only Top Slot D.">?
+<span class="help-tooltip-trigger is-below" tabindex="0" role="button" aria-label="About Active Drive Slots" title="Manage Data packs/RAM packs/FLASH packs in Slots B & C and read-only Top Slot D.">?
 <span class="help-tooltip-popover" role="tooltip">
 <strong>Active Drive Slots</strong><br>
-<strong>Slot B</strong> and <strong>Slot C</strong> accept Datapaks, Rampaks, and Flashpaks. <strong>Slot D (Top)</strong> holds bootable top-slot packs such as <code>comms42.opk</code> (read-only). Use <em>Download</em> to export modified packs as <code>.opk</code>.
+<strong>Slot B</strong> and <strong>Slot C</strong> accept Data packs, RAM packs, and FLASH packs. <strong>Slot D (Top)</strong> holds bootable top-slot packs such as <code>comms42.opk</code> (read-only). Use <em>Download</em> to export modified packs as <code>.opk</code>.
 </span>
 </span></div><div class="pack-bay-container"><div class="pack-slot-card"><div class="slot-info">
 <span class="slot-label">Slot B:</span>
@@ -276,14 +419,15 @@ Choose a pack from the library and insert it into Slot B, C, or D. When running 
 <button id="btn-insert-slot-c" class="btn btn-secondary" style="flex: 1;" title="Insert selected pack into Slot C">Insert in Slot C</button>
 <button id="btn-insert-slot-d" class="btn btn-secondary" style="flex: 1;" title="Insert selected pack into Top Slot D (read-only)">Insert in Slot D</button></div></div><div class="control-card"><div class="card-heading">
 <span>Format Blank Pack</span>
-<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Format Blank Pack" title="Create a new blank Datapak, Rampak, or Flashpak in Slot B or C.">?
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Format Blank Pack" title="Create a new blank Data pack, RAM pack, or FLASH pack in Slot B or C.">?
 <span class="help-tooltip-popover" role="tooltip">
 <strong>Format Blank Pack</strong><br>
-Creates a fresh blank pack in Slot B or C. Choose <strong>Datapak (EPROM)</strong> (8K–128K), <strong>Rampak</strong> (8K–1024K), or <strong>Flashpak</strong> (128K–1024K), and optionally enter a custom name.
+Creates a fresh blank pack in Slot B or C. Choose <strong>Data pack (EPROM)</strong> (8K–128K), <strong>RAM pack</strong> (8K–1024K), or <strong>FLASH pack</strong> (128K–1024K), and optionally enter a custom name.
 </span>
 </span></div><div class="form-row"><div class="form-group">
-<label class="form-label" for="select-blank-type">Type</label><select id="select-blank-type" class="select-control" title="Select pack memory technology: Datapak (EPROM), Rampak, or Flashpak"><option value="0">Datapak (EPROM)</option><option value="1">Rampak</option><option value="2">Flashpak</option></select></div><div class="form-group">
-<label class="form-label" for="select-blank-size">Size</label><select id="select-blank-size" class="select-control" title="Select blank pack capacity (EPROM 8K–128K; Rampak 8K–1024K; Flashpak 128K–1024K)"><option value="8">8K</option><option value="16">16K</option><option value="32" selected>32K</option><option value="64">64K</option><option value="128">128K</option><option value="256">256K</option><option value="512">512K</option><option value="1024">1024K</option></select></div><div class="form-group">
+<label class="form-label" for="select-blank-type">Type</label><select id="select-blank-type" class="select-control" title="Select pack memory technology: Data pack (EPROM), RAM pack, or FLASH pack"><option value="0">Data pack (EPROM)</option><option value="1">RAM pack</option><option value="2">FLASH pack</option></select></div><div class="form-group">
+<label class="form-label" for="select-blank-size">Size</label><select id="select-blank-size" class="select-control" title="Select blank pack capacity (EPROM 8K–128K; RAM pack 8K–1024K; FLASH pack 128K–1024K)"><option value="8">8K</option><option value="16">16K</option><option value="32" selected>32K</option><option value="64">64K</option><option value="128">128K</option><option value="256">256K</option><option value="512">512K</option><option value="1024">1024K</option></select></div></div><div class="form-row"><div class="form-group">
+<label class="form-label" for="select-blank-addressing">Addressing</label><select id="select-blank-addressing" class="select-control" title="Select pack addressing mode (Linear <= 64K; Paged 32K–64K; Segmented>= 128K)"><option value="auto" selected>Auto</option><option value="linear">Linear</option><option value="paged">Paged</option><option value="segmented">Segmented</option></select></div><div class="form-group">
 <label class="form-label" for="input-blank-name">Name</label>
 <input type="text" id="input-blank-name" placeholder="Pack Name" class="input-control" title="Optional label for the new blank pack"></div></div><div class="form-row">
 <button id="btn-create-blank-b" class="btn btn-secondary btn-sm" style="flex: 1;" title="Format a new blank pack in Slot B">Format in Slot B</button>
@@ -341,7 +485,17 @@ Vibration Duration (<span id="haptic-val">35ms</span>)
 </svg>
 <span id="theme-btn-label">Theme: Auto</span>
 </button>
-<button id="btn-toggle-fullscreen" class="btn btn-secondary btn-sm" type="button">Toggle Fullscreen</button></div></div><div class="control-card" id="card-telemetry-widgets"><div class="card-heading">Desktop Telemetry Widgets</div><div id="row-cpu-dock-switch" class="switch-row">
+<button id="btn-toggle-fullscreen" class="btn btn-secondary btn-sm" type="button">Toggle Fullscreen</button></div></div><div class="control-card" id="card-telemetry-widgets"><div class="card-heading">Desktop Telemetry Widgets</div><div id="row-widget-manager-switch" class="switch-row">
+<span class="switch-label">Widget Manager (Arrangements &amp; Layout)</span>
+<label class="switch">
+<input type="checkbox" id="switch-widget-manager" checked>
+<span class="switch-slider"></span>
+</label></div><div id="row-pack-dock-telemetry-switch" class="switch-row">
+<span class="switch-label">Pack Dock (Desktop)</span>
+<label class="switch">
+<input type="checkbox" id="switch-pack-dock-telemetry" checked>
+<span class="switch-slider"></span>
+</label></div><div id="row-cpu-dock-switch" class="switch-row">
 <span class="switch-label">CPU Load Widget (0–100%)</span>
 <label class="switch">
 <input type="checkbox" id="switch-cpu-dock">
@@ -366,6 +520,21 @@ Vibration Duration (<span id="haptic-val">35ms</span>)
 <label class="switch">
 <input type="checkbox" id="switch-cgram-dock">
 <span class="switch-slider"></span>
+</label></div><div id="row-head-copy-dock-switch" class="switch-row">
+<span class="switch-label">LCD Copy Widget</span>
+<label class="switch">
+<input type="checkbox" id="switch-head-copy-dock">
+<span class="switch-slider"></span>
+</label></div><div id="row-text-paste-dock-switch" class="switch-row">
+<span class="switch-label">Text Copy / Paste Widget</span>
+<label class="switch">
+<input type="checkbox" id="switch-text-paste-dock">
+<span class="switch-slider"></span>
+</label></div><div id="row-macro-dock-switch" class="switch-row">
+<span class="switch-label">Macro / Test Script Widget</span>
+<label class="switch">
+<input type="checkbox" id="switch-macro-dock">
+<span class="switch-slider"></span>
 </label></div></div><div class="control-card"><div class="card-heading">Offline Asset Cache (IndexedDB)</div>
 <p class="about-text" style="font-size: 11px; margin-bottom: 8px;">
 Store ROMs and OPK software packs directly in your browser's IndexedDB so they run offline without relying on large bundled code.
@@ -376,7 +545,7 @@ Cached items: Checking...
 <button id="btn-clear-asset-cache" class="btn btn-secondary btn-sm">Clear Cache</button></div></div></section><section id="tab-about" class="tab-pane"><div class="control-card"><div class="card-heading">About Simorg2</div>
 <p class="about-text">
 <strong>Simorg2</strong><br>
-Version 01.00.00
+Version 01.00.02
 </p>
 <p class="about-text" style="margin-top: 10px;">
 (c) Simorg2 NFfP. All rights reserved<br>
@@ -409,6 +578,12 @@ No external CDN • 100% self-contained • Touch-first UX • Double-tap slidin
 <script src="js/dock-widget.js"></script>
 <script src="js/pack-dock.js"></script>
 <script src="js/telemetry-docks.js"></script>
+<script src="js/head-copy-dock.js"></script>
+<script src="js/key-typer.js"></script>
+<script src="js/text-paste-dock.js"></script>
+<script src="js/macro-engine.js"></script>
+<script src="js/macro-dock.js"></script>
+<script src="js/widget-manager.js"></script>
 <script src="js/manifest.js"></script>
 <script src="js/app.js"></script>
 </body></html>
