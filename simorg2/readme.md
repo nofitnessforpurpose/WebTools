@@ -32,6 +32,7 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 - **Piezo Buzzer & Tactile Audio**: Web Audio API synthesiser for authentic Organiser II buzzer tones and key-click feedback.  
 - **Photorealistic Interactive Chassis**: 7-layer responsive device frame with a draggable sliding protective cover and floating bottom-right controls drawer.  
 - **Export Capabilities**: Download data packs.  
+- **Desktop Mode Widgets**: Powerful monitoring widgets to support accelerated development and testing.   
 
 <BR>
 
