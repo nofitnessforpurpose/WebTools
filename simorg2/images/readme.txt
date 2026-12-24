@@ -1,5 +1,10 @@
 All images (c) Copyright NoFitnessforPurpose 2026
 
+Typically the master folder being
+..\skins\classic\....
+
+Subfolders
+
 xp.png
 cover.png
 .\heads\head_2cm.png
