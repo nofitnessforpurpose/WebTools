@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Minimal, mobile-friendly Psion Organiser II simulator"><title>Organiser II - Simorg2</title><link rel="stylesheet" href="styles/style.css?v=5">
 <script src="js/theme.js"></script>
+<script src="js/skin.js"></script>
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
 <symbol id="icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -59,10 +60,10 @@
 <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
 </symbol>
 </svg><main id="viewport"><div class="device-stage"><div id="device-frame" class="device-frame" title="Organiser II (Double-tap sliding cover for controls)">
-<img src="images/XP.png" alt="Psion Organiser II" class="device-base-image" draggable="false"><div id="lcd-container" class="lcd-container">
-<canvas id="lcd-canvas" class="lcd-canvas" width="1012" height="260"></canvas></div>
-<img id="display-head-overlay" class="display-head-overlay" src="images/heads/head_2xp.png" alt="Display Head" draggable="false">
-<img id="keyboard-image-overlay" class="keyboard-image-overlay" src="images/keyboards/keyb_norm.png" alt="Keyboard Overlay" draggable="false"><div id="keyboard-overlay" class="keyboard-overlay"></div><div id="pack-drop-overlay" class="pack-drop-overlay" aria-hidden="true"><div id="drop-zone-d" class="drop-zone drop-zone-d" title="Slot D (Top Slot) Drop Target"><div class="drop-zone-header">
+<img id="device-base-image" src="images/skins/classic/XP.png" alt="Psion Organiser II" class="device-base-image" draggable="false"><div id="lcd-container" class="lcd-container">
+<canvas id="lcd-canvas" class="lcd-canvas" width="1012" height="285"></canvas></div>
+<img id="display-head-overlay" class="display-head-overlay" src="images/skins/classic/heads/head_2xp.png" alt="Display Head" draggable="false">
+<img id="keyboard-image-overlay" class="keyboard-image-overlay" src="images/skins/classic/keyboards/keyb_norm.png" alt="Keyboard Overlay" draggable="false"><div id="keyboard-overlay" class="keyboard-overlay"></div><div id="pack-drop-overlay" class="pack-drop-overlay" aria-hidden="true"><div id="drop-zone-d" class="drop-zone drop-zone-d" title="Slot D (Top Slot) Drop Target"><div class="drop-zone-header">
 <span class="drop-zone-tag">Top Slot D:</span>
 <span class="drop-zone-status" id="drop-status-d">Ready</span></div><div class="drop-zone-body">
 <svg class="drop-icon drop-icon-accept" width="24" height="24"><use href="#icon-drop-accept"></use></svg>
@@ -78,7 +79,7 @@
 <svg class="drop-icon drop-icon-accept" width="28" height="28"><use href="#icon-drop-accept"></use></svg>
 <svg class="drop-icon drop-icon-prohibited" width="30" height="30"><use href="#icon-drop-prohibited"></use></svg>
 <span class="drop-zone-hint" id="drop-hint-c">Drop .OPK to Insert</span></div></div></div><div id="device-cover" class="device-cover is-open" title="Tap or drag to slide cover">
-<img src="images/cover.png" alt="Sliding Protective Cover" class="cover-image" draggable="false"><div class="cover-grip-hint"></div></div></div></div></main><div id="pack-dock-window" class="pack-dock-window" role="region" aria-label="Data Packs Status" style="display: none;"><div id="pack-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
+<img id="cover-image" src="images/skins/classic/cover.png" alt="Sliding Protective Cover" class="cover-image" draggable="false"><div class="cover-grip-hint"></div></div></div></div></main><div id="pack-dock-window" class="pack-dock-window" role="region" aria-label="Data Packs Status" style="display: none;"><div id="pack-dock-header" class="pack-dock-header" title="Drag to move or dock to screen edge">
 <span class="pack-dock-title">Data Packs</span>
 <button id="btn-pack-dock-toggle" class="pack-dock-toggle" type="button" aria-label="Toggle Mini Mode" title="Toggle Mini Mode">
 <svg class="icon-minimize" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -441,7 +442,7 @@ Choose a local <code>.opk</code> file from your device <em>or</em> enter an <cod
 </span></div><div class="form-row"><div class="form-group" style="flex: 2;">
 <input type="file" id="input-opk-file" accept=".opk,application/octet-stream" class="input-control" style="font-size: 11px;" title="Choose a local .OPK file from your device"></div><div class="form-group" style="flex: 1;">
 <input type="text" id="input-opk-name" placeholder="Pack Title" class="input-control" title="Optional display title for the loaded pack"></div></div><div class="form-row"><div class="form-group" style="flex: 1;">
-<input type="url" id="input-opk-url" placeholder="Or OPK URL (https://... or packs/name.opk)" class="input-control" style="font-size: 12px;" title="Enter an HTTP/HTTPS URL or relative path to fetch an .OPK pack"></div></div><div class="form-row">
+<input type="url" id="input-opk-url" placeholder="Or OPK URL (https://... or packs/name.opk)" class="input-control" style="font-size: 12px;" title="Enter an HTTP/HTTPS URL or relative path to fetch an .OPK pack"></div><div class="form-group" style="flex: 0 0 auto;"><select id="select-opk-addressing" class="select-control" style="font-size: 12px;" title="Addressing mode for loaded OPK (use Paged for 128K D27011 EPROM)"><option value="auto" selected>Addr: Auto</option><option value="paged">Paged (D27011)</option><option value="segmented">Segmented</option></select></div></div><div class="form-row">
 <button id="btn-load-opk-b" class="btn btn-secondary btn-sm" style="flex: 1;" title="Load the selected file or URL into Slot B">Load to Slot B</button>
 <button id="btn-load-opk-c" class="btn btn-secondary btn-sm" style="flex: 1;" title="Load the selected file or URL into Slot C">Load to Slot C</button>
 <button id="btn-load-opk-d" class="btn btn-secondary btn-sm" style="flex: 1;" title="Load the selected file or URL into Top Slot D (read-only)">Load to Slot D</button></div></div></section><section id="tab-snapshots" class="tab-pane"><div class="control-card"><div class="card-heading">Built-in Snapshots</div><div class="form-group">
@@ -474,8 +475,17 @@ Vibration Duration (<span id="haptic-val">35ms</span>)
 <label class="switch">
 <input type="checkbox" id="switch-autocover" checked>
 <span class="switch-slider"></span>
-</label></div><div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
-<button id="btn-cycle-theme" class="btn btn-secondary btn-sm btn-icon-text" type="button" title="Cycle background theme (Auto / Light / Dark)">
+</label></div><div class="form-row" style="margin-top: 8px;"><div class="form-group"><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;">
+<label class="form-label" for="select-device-skin" style="margin-bottom: 0;">Device Skin</label>
+<span class="help-tooltip-trigger" tabindex="0" role="button" aria-label="About Custom Device Skins" title="Place custom PNG skin layers in images/skins/custom1/ or custom2/ to override Classic.">?
+<span class="help-tooltip-popover" role="tooltip">
+<strong>Custom Device Skins</strong><br>
+Select <code>Custom 1</code> or <code>Custom 2</code> to load skin layers from <code>images/skins/custom1/</code> or <code>images/skins/custom2/</code>.<br><br>
+Place PNG files using the same filenames and transparent layer method as <code>classic/</code> (<code>XP.png</code>, <code>cover.png</code>, <code>heads/</code>, <code>keyboards/</code>). See each folder's <code>readme.txt</code> for details.<br><br>
+Any missing file falls back to the <strong>Classic</strong> skin. No default images are included so updates never overwrite your files.
+</span>
+</span></div><select id="select-device-skin" class="select-control" title="Select Psion Organiser II hardware casing skin"><option value="classic">Classic</option><option value="black">Black</option><option value="transparent">Transparent</option><option value="custom1">Custom 1</option><option value="custom2">Custom 2</option></select></div></div><div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+<button id="btn-cycle-theme" class="btn btn-secondary btn-sm btn-icon-text" type="button" title="Cycle UI theme (Auto / Light / Dark)">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
 <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
@@ -545,7 +555,7 @@ Cached items: Checking...
 <button id="btn-clear-asset-cache" class="btn btn-secondary btn-sm">Clear Cache</button></div></div></section><section id="tab-about" class="tab-pane"><div class="control-card"><div class="card-heading">About Simorg2</div>
 <p class="about-text">
 <strong>Simorg2</strong><br>
-Version 01.00.02
+Version 01.00.03
 </p>
 <p class="about-text" style="margin-top: 10px;">
 (c) Simorg2 NFfP. All rights reserved<br>
@@ -585,5 +595,7 @@ No external CDN • 100% self-contained • Touch-first UX • Double-tap slidin
 <script src="js/macro-dock.js"></script>
 <script src="js/widget-manager.js"></script>
 <script src="js/manifest.js"></script>
+<script src="js/nmi-keepalive.js"></script>
+<script src="js/web-serial-bridge.js"></script>
 <script src="js/app.js"></script>
 </body></html>

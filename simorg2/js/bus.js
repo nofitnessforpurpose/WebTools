@@ -2,7 +2,7 @@
 return 9600;}
 var prescaler=(_timer2_csr&0x01)?128:16;var div=(_timer2_tconr&0xff)+1;var rawBaud=921600/(2*prescaler*div);var stdBauds=[50,75,110,134,150,300,600,1200,1800,2400,3600,4800,7200,9600,19200];var best=9600;var bestDiff=Infinity;for(var i=0;i<stdBauds.length;i++){var d=Math.abs(rawBaud-stdBauds[i]);if(d<bestDiff){bestDiff=d;best=stdBauds[i];}}
 return best;}
-function getSciByteTicks(){var prescaler=(_timer2_csr&0x01)?128:16;var div=(_timer2_tconr&0xff)+1;var ticksPerByte=2*prescaler*div*10;if(ticksPerByte<200)return 200;if(ticksPerByte>184320)return 960;return ticksPerByte;}
+function getSciByteTicks(){var prescaler=(_timer2_csr&0x01)?128:16;var div=(_timer2_tconr&0xff)+1;var ticksPerByte=2*prescaler*div*10;if(ticksPerByte<200)return 200;if(ticksPerByte>184320)return 184320;return ticksPerByte;}
 function computeExpectedParityBit7(b){if(_memory.read(0x2174)!==0x7e)return 0x80;var parity=_memory.read(0x2151)&0xff;if(parity===0||parity===3)return 0x80;if(parity===4)return 0x00;var bits=_memory.read(0x2152)&0xff;var val=(bits===0)?(b&0x7f):(b&0xff);var a=0;while(val!==0){a=(a+val)&0xff;val>>>=1;}
 a^=parity;return (a&1)?0x80:0x00;}
 function isPsionRtsReady(){if((_port2ddr&0x01)!==0&&(_port2actual&0x01)!==0){return false;}
@@ -21,10 +21,12 @@ if(write){_display.setData(data);return 0;}
 return _display.getData();}else{address&=0xffe0;switch(address){case 0x01c0:{this.switchOff();break;}
 case 0x0200:{_vpp21_charged=true;break;}
 case 0x0240:{break;}
-case 0x0280:{_sca_alarmhigh=true;if(_buzzerLatchState!==1){if(_this.audioStreamEnabled){_buzzerEvents.push(_totalBusTicks-_buzzerFrameStartTick,1);}
+case 0x0280:{if(!_sca_alarmhigh){_sca_alarmhigh=true;writePort2or6();}
+if(_buzzerLatchState!==1){if(_this.audioStreamEnabled){_buzzerEvents.push(_totalBusTicks-_buzzerFrameStartTick,1);}
 _buzzerLatchState=1;}
 break;}
-case 0x02c0:{_sca_alarmhigh=false;if(_buzzerLatchState!==0){if(_this.audioStreamEnabled){_buzzerEvents.push(_totalBusTicks-_buzzerFrameStartTick,0);}
+case 0x02c0:{if(_sca_alarmhigh){_sca_alarmhigh=false;writePort2or6();}
+if(_buzzerLatchState!==0){if(_this.audioStreamEnabled){_buzzerEvents.push(_totalBusTicks-_buzzerFrameStartTick,0);}
 _buzzerLatchState=0;}
 break;}
 case 0x0300:{_keyboard.resetCounter();break;}
@@ -51,10 +53,9 @@ this.switchOn=function(isNmiWakeup){_isNmiCounterWakeup=!!isNmiWakeup;_switched_
 this.onSwitchOnOff(true,_isNmiCounterWakeup);}
 this.wakeFromNmiToActive=function(){var wasNmi=_isNmiCounterWakeup;_isNmiCounterWakeup=false;if(_display&&!_display.isOn()){_display.turnOn(true);}
 if(wasNmi){this.onSwitchOnOff(true,false);}}
-function writePort2or6(){var control=_port6actual&0x0f;if((_port2ddr&0xff)!=0xff)control|=PackPin.P2DDR;if(_sca_alarmhigh)control|=PackPin.SVPP;if(_vpp21_charged)control|=PackPin.V21V;var write=false;if((_port6actual&0x80)!=0||(_port6ddr&0x80)==0){_packs[0].reset();_packs[1].reset();_packs[2].reset();}else{var selB=(_port6actual&0x10)==0&&(_port6ddr&0x10)!=0;var selC=(_port6actual&0x20)==0&&(_port6ddr&0x20)!=0;var selD=(_port6actual&0x40)==0&&(_port6ddr&0x40)!=0;if((control&PackPin.SMR)!==0){if(!selB&&typeof _packs[0].masterReset==="function")_packs[0].masterReset();if(!selC&&typeof _packs[1].masterReset==="function")_packs[1].masterReset();if(!selD&&typeof _packs[2].masterReset==="function")_packs[2].masterReset();}
-if(selB){var w0=_packs[0].writeControlPort(control,_port2actual);write|=w0;_slotActivityMask|=w0?0x10:0x01;}
-if(selC){var w1=_packs[1].writeControlPort(control,_port2actual);write|=w1;_slotActivityMask|=w1?0x20:0x02;}
-if(selD){var w2=_packs[2].writeControlPort((control&~PackPin.SVPP)|PackPin.SPGM_B,_port2actual);write|=w2;_slotActivityMask|=w2?0x40:0x04;}}
+function writePort2or6(){var control=_port6actual&0x0f;if((_port2ddr&0xff)!=0xff)control|=PackPin.P2DDR;if(_sca_alarmhigh)control|=PackPin.SVPP;if(_vpp21_charged)control|=PackPin.V21V;var write=false;if((_port6actual&0x80)!=0||(_port6ddr&0x80)==0){_packs[0].reset();_packs[1].reset();_packs[2].reset();}else{var selB=(_port6actual&0x10)==0&&(_port6ddr&0x10)!=0;var selC=(_port6actual&0x20)==0&&(_port6ddr&0x20)!=0;var selD=(_port6actual&0x40)==0&&(_port6ddr&0x40)!=0;var w0=_packs[0].writeControlPort(selB?(control|PackPin.CS):control,_port2actual);if(selB){write|=w0;_slotActivityMask|=w0?0x10:0x01;}
+var w1=_packs[1].writeControlPort(selC?(control|PackPin.CS):control,_port2actual);if(selC){write|=w1;_slotActivityMask|=w1?0x20:0x02;}
+var topControl=(control&~PackPin.SVPP)|PackPin.SPGM_B;var w2=_packs[2].writeControlPort(selD?(topControl|PackPin.CS):topControl,_port2actual);if(selD){write|=w2;_slotActivityMask|=w2?0x40:0x04;}}
 var diff2=_port2actual^_lastPinPort2;if(diff2!==0){_pinChangedPort2[0]|=diff2;_pinChangedPort2[1]|=diff2;_pinChangedPort2[2]|=diff2;_lastPinPort2=_port2actual;}
 var diff6=_port6actual^_lastPinPort6;if(diff6!==0){_pinChangedPort6[0]|=diff6;_pinChangedPort6[1]|=diff6;_pinChangedPort6[2]|=diff6;_lastPinPort6=_port6actual;}
 var packsPoweredNow=(_port6actual&0x80)===0&&(_port6ddr&0x80)!==0;if(packsPoweredNow!==_lastPacksPowered){_pinChangedSvcc[0]=_pinChangedSvcc[1]=_pinChangedSvcc[2]=true;_lastPacksPowered=packsPoweredNow;}
@@ -93,6 +94,8 @@ var data=[currentdate.getFullYear()-1900,currentdate.getMonth(),currentdate.getD
 var _nonDST;function prepareDaylightSaving(){var arr=[];var d=new Date();for(var i=0;i<365;i+=4){d.setDate(i);arr.push(d.getTimezoneOffset());}
 _nonDST=Math.max.apply(null,arr);}
 function getKeyStat(){return _memory.read(0x7B)&0xFF;}
-this.getSnapshotData=function(arr){var arr2=[_switched_off?1:0,0,_OCIdue?1:0,_NMItoCtr?1:0,_sca_alarmhigh?1:0,_vpp21_charged?1:0,_port2proc,_port2actual,_port2ddr,_port6proc,_port6actual,_port6ddr,_port5rcr,_timer1_ocr>>8,_timer1_ocr&0xff,_timer1_frc>>8,_timer1_frc&0xff,_timer1_csr,_ticksSinceNMI>>16,(_ticksSinceNMI>>8)&0xff,_ticksSinceNMI&0xff];var ln=arr.length;for(var i=0;i<arr2.length;i++)arr[ln++]=arr2[i];}
-this.applySnapshotData=function(snapshot){_switched_off=snapshot.readByte()!=0;snapshot.readByte();_OCIdue=snapshot.readByte()!=0;_NMItoCtr=snapshot.readByte()!=0;_sca_alarmhigh=snapshot.readByte()!=0;_buzzerLatchState=_sca_alarmhigh?1:0;_buzzerEvents.length=0;_vpp21_charged=snapshot.readByte()!=0;_port2proc=snapshot.readByte();_port2actual=snapshot.readByte();_port2ddr=snapshot.readByte();_port6proc=snapshot.readByte();_port6actual=snapshot.readByte();_port6ddr=snapshot.readByte();_port5rcr=snapshot.readByte();_timer1_ocr=snapshot.readWord();_timer1_frc=snapshot.readWord();_timer1_csr=snapshot.readByte();_ticksSinceNMI=snapshot.readByte();_ticksSinceNMI=(_ticksSinceNMI<<8)+snapshot.readByte();_ticksSinceNMI=(_ticksSinceNMI<<8)+snapshot.readByte();}
-_display.switchOff();_memory.resetBank();_keyboard.getKeyStat=getKeyStat;}
+function setKeyStat(val){_memory.write(0x7B,val&0xFF);}
+function injectChar(charCode){if(_switched_off)return false;var nbuf=_memory.read(0x74)&0xFF;if(nbuf>=16)return false;var head=_memory.read(0x73)&0xFF;var idx=(head+nbuf)&0x0F;_memory.write(0x20B0+idx,charCode&0xFF);_memory.write(0x74,nbuf+1);return true;}
+this.getSnapshotData=function(arr){var arr2=[_switched_off?1:0,0,_OCIdue?1:0,_NMItoCtr?1:0,_sca_alarmhigh?1:0,_vpp21_charged?1:0,_port2proc,_port2actual,_port2ddr,_port6proc,_port6actual,_port6ddr,_port5rcr,_timer1_ocr>>8,_timer1_ocr&0xff,_timer1_frc>>8,_timer1_frc&0xff,_timer1_csr,_ticksSinceNMI>>16,(_ticksSinceNMI>>8)&0xff,_ticksSinceNMI&0xff,_sci_rmcr,_sci_trcsr,_timer2_csr,_timer2_tconr];var ln=arr.length;for(var i=0;i<arr2.length;i++)arr[ln++]=arr2[i];}
+this.applySnapshotData=function(snapshot,version){_switched_off=snapshot.readByte()!=0;snapshot.readByte();_OCIdue=snapshot.readByte()!=0;_NMItoCtr=snapshot.readByte()!=0;_sca_alarmhigh=snapshot.readByte()!=0;_buzzerLatchState=_sca_alarmhigh?1:0;_buzzerEvents.length=0;_vpp21_charged=snapshot.readByte()!=0;_port2proc=snapshot.readByte();_port2actual=snapshot.readByte();_port2ddr=snapshot.readByte();_port6proc=snapshot.readByte();_port6actual=snapshot.readByte();_port6ddr=snapshot.readByte();_port5rcr=snapshot.readByte();_timer1_ocr=snapshot.readWord();_timer1_frc=snapshot.readWord();_timer1_csr=snapshot.readByte();_ticksSinceNMI=snapshot.readByte();_ticksSinceNMI=(_ticksSinceNMI<<8)+snapshot.readByte();_ticksSinceNMI=(_ticksSinceNMI<<8)+snapshot.readByte();if(version>=2){_sci_rmcr=snapshot.readByte();_sci_trcsr=snapshot.readByte();_timer2_csr=snapshot.readByte();_timer2_tconr=snapshot.readByte();_sci_rdrf_read=false;_sci_rx_cooldown=0;_sci_rx_queue.length=0;}}
+_display.switchOff();_memory.resetBank();_keyboard.getKeyStat=getKeyStat;_keyboard.setKeyStat=setKeyStat;_keyboard.injectChar=injectChar;}
