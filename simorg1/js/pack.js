@@ -79,12 +79,16 @@ return CommandType.Write;
 return CommandType.Other;
 };
 }
-function PackControllerRam(){
+function PackControllerRam(hasHardwareId){
 this.isRam=true;
+this.hasHardwareId=hasHardwareId!==false;
 this.controlPort=function (pins){
 if((pins&PackPin.SMR)!==0){
-if((pins&PackPin.SOE_B)===0&&(pins&PackPin.SPGM_B)!==0){
+if(this.hasHardwareId&&(pins&PackPin.SOE_B)===0&&(pins&PackPin.SPGM_B)!==0){
 return CommandType.ReadId;
+}
+if(!this.hasHardwareId&&(pins&PackPin.SOE_B)===0){
+return CommandType.Read;
 }
 return CommandType.Other;
 }
@@ -241,8 +245,9 @@ _data[1]=(sizeMinusOne>>8)&0xff;
 _data[2]=sizeMinusOne&0xff;
 for(var j=3;j<10;j++)_data[j]=0xff;
 }
+var hasHardwareId=opts.hasHardwareId!==undefined?!!opts.hasHardwareId:true;
 _counter=(isPaged&&totalBytes>=32768)?new PackCounterPaged(totalBytes):new PackCounterLinear(totalBytes);
-_controller=isRam?new PackControllerRam():new PackControllerEprom();
+_controller=isRam?new PackControllerRam(hasHardwareId):new PackControllerEprom();
 _changed=false;
 _isReady=true;
 }
@@ -260,7 +265,7 @@ payload=raw.subarray(6);
 }
 var totalSize=opts.capacity||payload.length;
 var physicalCap=8192;
-while(physicalCap<totalSize&&physicalCap<65536){
+while(physicalCap<totalSize&&physicalCap<131072){
 physicalCap*=2;
 }
 totalSize=Math.max(totalSize,physicalCap);
@@ -299,7 +304,8 @@ _counter=new PackCounterPaged(totalSize);
 }else {
 _counter=new PackCounterLinear(totalSize);
 }
-_controller=isRam?new PackControllerRam():new PackControllerEprom();
+var hasHardwareId=opts.hasHardwareId!==undefined?!!opts.hasHardwareId:!(/org1|organiser\s*1|no[\s_-]*id/i.test(lowerName));
+_controller=isRam?new PackControllerRam(hasHardwareId):new PackControllerEprom();
 _changed=false;
 _isReady=true;
 }
@@ -320,11 +326,14 @@ return out;
 };
 this.getName=function (){return _name;};
 this.getInfo=function (){
+var isPaged=(typeof PackCounterPaged!=='undefined')&&(_counter instanceof PackCounterPaged);
 return {
 name:_name,
 size:_data?_data.length:0,
 isEprom:_controller?!_controller.isRam:true,
 isRam:_controller?!!_controller.isRam:false,
+hasHardwareId:(_controller&&_controller.isRam)?!!_controller.hasHardwareId:false,
+isPaged:isPaged,
 isFormatted:this.isFormatted()
 };
 };
@@ -346,10 +355,16 @@ this.isReady();
 Pack.createBlank=function (sizeBytes,name,opts){
 var sizeInKb=Math.round((sizeBytes||16384)/1024);
 var o=Object.assign({name:name||(sizeInKb+"K BLANK"),size:sizeInKb},opts||{});
+if(sizeInKb<=16){
+o.isPaged=false;
+}
 return new Pack(o);
 };
 Pack.createBlankRam=function (sizeBytes,name,opts){
-var sizeInKb=Math.round((sizeBytes||32768)/1024);
-var o=Object.assign({name:name||(sizeInKb+"K RAM"),size:sizeInKb,isRam:true,isPaged:sizeInKb>=32},opts||{});
+var sizeInKb=32;
+var o=Object.assign({name:name||"32K RAM PACK",size:sizeInKb,isRam:true,isPaged:true},opts||{});
+o.size=32;
+o.isRam=true;
+o.isPaged=true;
 return new Pack(o);
 };

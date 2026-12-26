@@ -387,9 +387,11 @@ showToast("Clock synced to host local time");
 });
 }
 var keyCells=[];
+var lastShiftUiState=null;
 function buildVirtualKeyboard(){
 keyboardOverlay.innerHTML="";
 keyCells=[];
+lastShiftUiState=null;
 for(var r=0;r<6;r++){
 keyCells[r]=[];
 for(var c=0;c<6;c++){
@@ -397,6 +399,11 @@ var cell=document.createElement("div");
 cell.className="key-cell";
 cell.setAttribute("data-row",r);
 cell.setAttribute("data-col",c);
+if(r===5&&c===0){
+cell.setAttribute("role","button");
+cell.setAttribute("aria-label","SHIFT");
+cell.setAttribute("aria-pressed","false");
+}
 (function (row,col,el){
 function press(e){
 e.preventDefault();
@@ -421,6 +428,30 @@ keyCells[r][c]=cell;
 }
 }
 buildVirtualKeyboard();
+function syncShiftIndicator(){
+var kb=psion.getKeyboard();
+var shifted=!psion.isSwitchedOff()&&kb&&typeof kb.isShifted==="function"?kb.isShifted():false;
+if(shifted!==lastShiftUiState){
+lastShiftUiState=shifted;
+if(keyCells[5]&&keyCells[5][0]){
+keyCells[5][0].classList.toggle("key-shift-active",shifted);
+keyCells[5][0].setAttribute("aria-pressed",shifted?"true":"false");
+}
+if(keyboardOverlay){
+keyboardOverlay.classList.toggle("shift-mode",shifted);
+}
+}
+if(typeof requestAnimationFrame==="function"){
+requestAnimationFrame(syncShiftIndicator);
+}else {
+setTimeout(syncShiftIndicator,32);
+}
+}
+if(typeof requestAnimationFrame==="function"){
+requestAnimationFrame(syncShiftIndicator);
+}else {
+setTimeout(syncShiftIndicator,32);
+}
 window.addEventListener("pointerdown",initAudioContext,{passive:true});
 window.addEventListener("keydown",function (e){
 initAudioContext();
@@ -524,8 +555,12 @@ var p=packs[slot];
 var nameEl=document.getElementById("slot-name-"+num);
 var metaEl=document.getElementById("slot-meta-"+num);
 var dropStatusEl=document.getElementById("drop-status-"+num);
+var ejectBtn=document.getElementById("btn-eject-"+num);
+var downloadBtn=document.getElementById("btn-download-"+num);
 var raw=p?p.getRawData():null;
 var isFitted=p&&p.isFormatted()&&raw&&raw.length>0;
+if(ejectBtn)ejectBtn.disabled=!isFitted;
+if(downloadBtn)downloadBtn.disabled=!isFitted;
 if(isFitted){
 count++;
 var info=p.getInfo();
@@ -534,13 +569,17 @@ nameEl.textContent="Link-Up Hardware Adapter";
 metaEl.textContent="RS-232 Interface (ID $02)";
 dropStatusEl.textContent="Link Active";
 }else {
-nameEl.textContent=info.name||("Datapak Slot "+(slot===0?"A":"B"));
-metaEl.textContent=(info.size/1024)+"K Linear Datapak ("+(info.isEprom?"EPROM":"RAM")+")";
+var modeLabel=info.isPaged?"Paged":"Linear";
+var typeLabel=info.isRam
+?(info.hasHardwareId?"Classic RAM Pack":"Organiser I RAM Pack")
+:"Datapak (EPROM)";
+nameEl.textContent=info.name||("Datapak Slot "+num);
+metaEl.textContent=(info.size/1024)+"K "+modeLabel+" "+typeLabel;
 dropStatusEl.textContent=(info.size/1024)+"K Inserted";
 }
 }else {
 nameEl.textContent="Empty (No Pack)";
-metaEl.textContent="Linear Datapak Slot "+(slot===0?"A":"B");
+metaEl.textContent="Datapak Slot "+num;
 dropStatusEl.textContent="Empty";
 }
 }
@@ -570,8 +609,6 @@ var file=new BinaryFile(packPath,false,function (err){
 if(err){
 failed=true;
 psion.setPack(null,slot);
-var sel=document.getElementById("select-pack-"+(slot+1));
-if(sel)sel.value="";
 updatePackUI();
 showToast("Pack not available: "+packPath);
 return;
@@ -650,20 +687,13 @@ return probePackOverHttp(packPath);
 return probePackOverHttp(packPath);
 }
 function filterAvailableBundledPacks(){
-var selects=[
-document.getElementById("select-pack-1"),
-document.getElementById("select-pack-2")
-];
+var sel=document.getElementById("select-bundled-pack");
+if(!sel)return Promise.resolve();
 var uniquePaths={};
-var i,j,sel,opts;
-for(i=0;i<selects.length;i++){
-sel=selects[i];
-if(!sel)continue;
-opts=sel.options;
-for(j=0;j<opts.length;j++){
-if(opts[j].value){
-uniquePaths[opts[j].value]=true;
-}
+var j;
+for(j=0;j<sel.options.length;j++){
+if(sel.options[j].value){
+uniquePaths[sel.options[j].value]=true;
 }
 }
 var paths=Object.keys(uniquePaths);
@@ -675,12 +705,9 @@ return {path:p,available:available};
 });
 return Promise.all(checks).then(function (results){
 var availableMap={};
-for(i=0;i<results.length;i++){
+for(var i=0;i<results.length;i++){
 availableMap[results[i].path]=results[i].available;
 }
-for(i=0;i<selects.length;i++){
-sel=selects[i];
-if(!sel)continue;
 var toRemove=[];
 var remainingCount=0;
 var placeholder=null;
@@ -704,16 +731,96 @@ if(placeholder){
 placeholder.textContent="-- No Bundled Packs --";
 }
 sel.disabled=true;
-}
+var btn1=document.getElementById("btn-insert-bundled-1");
+var btn2=document.getElementById("btn-insert-bundled-2");
+if(btn1)btn1.disabled=true;
+if(btn2)btn2.disabled=true;
 }
 });
 }
-function formatBlank(slot,sizeBytes){
-var name=(sizeBytes/1024)+"K BLANK";
-var pack=Pack.createBlank(sizeBytes,name);
+function getDefaultPackName(type,sizeKb,isPaged){
+if(type==="ram-classic")return "32K CLASSIC RAM";
+if(type==="ram-org1")return "32K ORG1 RAM";
+if(sizeKb<=16)return sizeKb+"K BLANK";
+return sizeKb+"K "+(isPaged?"PAGED":"LINEAR")+" BLANK";
+}
+function syncPackCreatorControls(){
+var typeEl=document.getElementById("select-pack-type");
+var sizeEl=document.getElementById("select-pack-size");
+var addrEl=document.getElementById("select-pack-addressing");
+var nameEl=document.getElementById("input-pack-name");
+var hintEl=document.getElementById("pack-create-hint");
+if(!typeEl||!sizeEl||!addrEl)return;
+var type=typeEl.value;
+var isRamType=(type==="ram-classic"||type==="ram-org1");
+var i,opt;
+if(isRamType){
+sizeEl.value="32";
+for(i=0;i<sizeEl.options.length;i++){
+opt=sizeEl.options[i];
+opt.disabled=(opt.value!=="32");
+}
+addrEl.value="paged";
+for(i=0;i<addrEl.options.length;i++){
+opt=addrEl.options[i];
+opt.disabled=(opt.value!=="paged");
+}
+if(type==="ram-org1"){
+if(nameEl)nameEl.placeholder="Auto (32K ORG1 RAM)";
+if(hintEl)hintEl.textContent="32K Paged Organiser I RAM Pack (No ID) — 32K paged only at this time.";
+}else {
+if(nameEl)nameEl.placeholder="Auto (32K CLASSIC RAM)";
+if(hintEl)hintEl.textContent="32K Paged Classic RAM Pack (Hardware ID $01) — 32K paged only at this time.";
+}
+return;
+}
+for(i=0;i<sizeEl.options.length;i++){
+sizeEl.options[i].disabled=false;
+}
+var sizeKb=parseInt(sizeEl.value,10)||32;
+if(sizeKb<=16){
+addrEl.value="linear";
+for(i=0;i<addrEl.options.length;i++){
+opt=addrEl.options[i];
+opt.disabled=(opt.value!=="linear");
+}
+if(nameEl)nameEl.placeholder="Auto ("+getDefaultPackName("eprom",sizeKb,false)+")";
+if(hintEl)hintEl.textContent=sizeKb+"K Linear Datapak (EPROM) — 8K/16K packs use linear addressing.";
+}else {
+for(i=0;i<addrEl.options.length;i++){
+addrEl.options[i].disabled=false;
+}
+var isPaged=(addrEl.value==="paged");
+if(nameEl)nameEl.placeholder="Auto ("+getDefaultPackName("eprom",sizeKb,isPaged)+")";
+if(hintEl)hintEl.textContent=sizeKb+"K "+(isPaged?"Paged":"Linear")+" Datapak (EPROM) — Linear or Paged supported.";
+}
+}
+function createConfiguredPack(slot){
+var typeEl=document.getElementById("select-pack-type");
+var sizeEl=document.getElementById("select-pack-size");
+var addrEl=document.getElementById("select-pack-addressing");
+var nameEl=document.getElementById("input-pack-name");
+if(!typeEl||!sizeEl||!addrEl)return;
+syncPackCreatorControls();
+var type=typeEl.value;
+var sizeKb=parseInt(sizeEl.value,10)||32;
+var isPaged=(sizeKb>16)&&(addrEl.value==="paged");
+var customName=nameEl?nameEl.value.trim():"";
+var pack;
+if(type==="ram-classic"||type==="ram-org1"){
+var hasHardwareId=(type==="ram-classic");
+var ramLabel=hasHardwareId?"Classic RAM Pack":"Organiser I RAM Pack";
+pack=Pack.createBlankRam(32768,customName||getDefaultPackName(type,32,true),{hasHardwareId:hasHardwareId});
 psion.setPack(pack,slot);
 updatePackUI();
-showToast("Formatted blank "+(sizeBytes/1024)+"K pack in Slot "+(slot+1));
+showToast("Created 32K Paged "+ramLabel+" in Slot "+(slot+1));
+}else {
+var name=customName||getDefaultPackName("eprom",sizeKb,isPaged);
+pack=Pack.createBlank(sizeKb*1024,name,{isPaged:isPaged});
+psion.setPack(pack,slot);
+updatePackUI();
+showToast("Created "+sizeKb+"K "+(isPaged?"Paged":"Linear")+" Datapak in Slot "+(slot+1));
+}
 }
 function ejectPack(slot){
 psion.setPack(null,slot);
@@ -809,12 +916,6 @@ showToast("Could not read file");
 };
 reader.readAsArrayBuffer(file);
 }
-document.getElementById("select-pack-1").addEventListener("change",function (e){
-loadBundledPack(0,e.target.value);
-});
-document.getElementById("btn-format-8k-1").addEventListener("click",function (){formatBlank(0,8192);});
-document.getElementById("btn-format-16k-1").addEventListener("click",function (){formatBlank(0,16384);});
-document.getElementById("btn-format-32k-1").addEventListener("click",function (){formatBlank(0,32768);});
 document.getElementById("btn-eject-1").addEventListener("click",function (){ejectPack(0);});
 document.getElementById("btn-download-1").addEventListener("click",function (){downloadPack(0);});
 document.getElementById("file-upload-1").addEventListener("change",function (e){
@@ -823,12 +924,6 @@ handleFileUpload(0,e.target.files[0]);
 }
 e.target.value='';
 });
-document.getElementById("select-pack-2").addEventListener("change",function (e){
-loadBundledPack(1,e.target.value);
-});
-document.getElementById("btn-format-8k-2").addEventListener("click",function (){formatBlank(1,8192);});
-document.getElementById("btn-format-16k-2").addEventListener("click",function (){formatBlank(1,16384);});
-document.getElementById("btn-format-32k-2").addEventListener("click",function (){formatBlank(1,32768);});
 document.getElementById("btn-eject-2").addEventListener("click",function (){ejectPack(1);});
 document.getElementById("btn-download-2").addEventListener("click",function (){downloadPack(1);});
 document.getElementById("file-upload-2").addEventListener("change",function (e){
@@ -837,6 +932,23 @@ handleFileUpload(1,e.target.files[0]);
 }
 e.target.value='';
 });
+function insertSelectedBundledPack(slot){
+var sel=document.getElementById("select-bundled-pack");
+var packPath=sel?sel.value:"";
+if(!packPath){
+showToast("Choose a bundled software pack first");
+return;
+}
+loadBundledPack(slot,packPath);
+}
+document.getElementById("btn-insert-bundled-1").addEventListener("click",function (){insertSelectedBundledPack(0);});
+document.getElementById("btn-insert-bundled-2").addEventListener("click",function (){insertSelectedBundledPack(1);});
+document.getElementById("select-pack-type").addEventListener("change",syncPackCreatorControls);
+document.getElementById("select-pack-size").addEventListener("change",syncPackCreatorControls);
+document.getElementById("select-pack-addressing").addEventListener("change",syncPackCreatorControls);
+document.getElementById("btn-create-pack-1").addEventListener("click",function (){createConfiguredPack(0);});
+document.getElementById("btn-create-pack-2").addEventListener("click",function (){createConfiguredPack(1);});
+syncPackCreatorControls();
 filterAvailableBundledPacks();
 var windowDragCounter=0;
 function isFilesDrag(e){
@@ -1370,10 +1482,15 @@ var raw=p?p.getRawData():null;
 if(p&&p.isFormatted()&&raw&&raw.length>0){
 try{
 var op1Bytes=p.exportBytes();
+var info=p.getInfo();
 if(op1Bytes&&op1Bytes.length>0){
 var meta={
 name:p.getName()||("Slot "+(slot+1)),
 size:op1Bytes.length,
+capacity:info.size,
+isPaged:info.isPaged,
+isRam:info.isRam,
+hasHardwareId:info.hasHardwareId,
 savedAt:Date.now()
 };
 localStorage.setItem("simorg1_slot_meta_"+slot,JSON.stringify(meta));
@@ -1447,7 +1564,14 @@ try{
 var meta=JSON.parse(metaRaw);
 var bytes=base64ToUint8(b64);
 if(bytes&&bytes.length>0){
-var pack=new Pack({bytes:bytes,name:meta.name||("Slot "+(slot+1))});
+var pack=new Pack({
+bytes:bytes,
+name:meta.name||("Slot "+(slot+1)),
+capacity:meta.capacity,
+isPaged:meta.isPaged,
+isRam:meta.isRam,
+hasHardwareId:meta.hasHardwareId
+});
 psion.setPack(pack,slot);
 continue;
 }
@@ -1462,7 +1586,14 @@ var m=JSON.parse(mRaw);
 AssetStore.get ("simorg1/auto_pack_"+s + ".op1").then(function (cachedBytes){
 if(cachedBytes&&cachedBytes.length>0){
 isRestoringSession=true;
-var pk=new Pack({bytes:cachedBytes,name:m.name||("Slot "+(s+1))});
+var pk=new Pack({
+bytes:cachedBytes,
+name:m.name||("Slot "+(s+1)),
+capacity:m.capacity,
+isPaged:m.isPaged,
+isRam:m.isRam,
+hasHardwareId:m.hasHardwareId
+});
 psion.setPack(pk,s);
 lastConnectorFitted=psion.isConnectorPackFitted();
 updatePackUI();
