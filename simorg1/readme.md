@@ -23,7 +23,7 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 <BR>
 
 ## Features  
-- **Cycle-Accurate Hitachi HD6301 Emulation**: Mode 6 multiplexed bus clocked at 921.6 kHz, 192-byte internal zero-page RAM (`$0040–$00FF`), 2K external static RAM (`$4000–$47FF`), and simulated 'On Chip' ROM (`$F000–$FFFF`).  
+- **Cycle-Accurate Hitachi HD6301 Emulation**: Mode 6 multiplexed bus clocked at 0.9216 MHz, 192-byte internal zero-page RAM (`$0040–$00FF`), 2K external static RAM (`$4000–$47FF`), and simulated 'On Chip' ROM (`$F000–$FFFF`).  
 - **1×16 Dot-Matrix STN LCD**: Authentic 5×8 character generator font, 2-line split DDRAM addressing (`$00–$07` and `$40–$47`), full 64-byte CGRAM User Defined Graphics (UDG), adjustable contrast (`0–10`), pixel spacing, and optional smooth scaling.  
 - **Dual Linear Data pack Bays (Slot 1 & Slot 2)**:  
   - Format blank **8K**, **16K**, or **32K** EPROM Data packs in-browser.  
@@ -67,14 +67,17 @@ To load software or data packs:
 ### Hints 
   - Create new packs using the menu feature
   - If using serial port features ensure your web browser supports WEB Serial (Firefox 151 does now!!!!)
+  - <a href="https://github.com/nofitnessforpurpose/WebTools/tree/main/org-forth">OrgForth</a> provides a <a href="https://nofitnessforpurpose.github.io/WebTools/org-forth/#">complete development eco-system</a> focussed on low memory footprint systems  
     
   <BR>
 
 ## Background  
 
-Downloading developed packs to the classic device was not supported. This tool allows testing prior to committing to a data pack
+Downloading developed packs to the classic device was not supported. This tool allows testing prior to committing to a data pack.  
 
 As the project uses Web Serial, you can connect a huge range of devices such as RP2040, RP2350's, Raspbery PI's, Arduino, PC, ESP32 etc. as these all have serial support. Where your hardware does not, it's trivial to implement bit banged support.  
+
+Using COM port bridges you can test against your own or third party simulations or software prior to commit.
 
 <BR>
 
@@ -85,7 +88,8 @@ As the project uses Web Serial, you can connect a huge range of devices such as 
 <BR>
 
 ## NOTE - BETA Software 
-
+*   Inspired by JAAP's Organiser II emulator
+*   Built on Aspiration, coffee & lack of sleep
 *   Implemented by **Antigravity**
 *   Imagined by NFfP
 
