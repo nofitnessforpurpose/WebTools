@@ -23,16 +23,17 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 <BR>
 
 ## Features  
-- **Cycle-Accurate Hitachi HD6303 Emulation**: Mode 6 multiplexed bus clocked at 921.6 kHz.  
+- **Cycle-Accurate Hitachi HD6303 Emulation**: Mode 6 multiplexed bus clocked at 0.9216 MHz.  
 - **Dot-Matrix STN LCD**: Authentic character generator fonts.  
-- **Dual Linear and paged data pack Bays (Slot A: & Slot B )**: Supports Top Slot read only packs  
-- Drag-and-drop or upload `.opk` Data pack images, and download modified packs back to disk.  
+- **Multi Slot Support**: Supports B:, C: linear & paged packs and Top Slot linear read only packs.  
+- **Drag-and-drop or upload**:  `.opk` Data pack images, and download modified packs back to disk.  
 - **RS-232 Comms Link (Web Serial)**: Connect a physical serial port via the browser Web Serial API.  
 - **Machine State Snapshots**: Save and restore full state.  
 - **Piezo Buzzer & Tactile Audio**: Web Audio API synthesiser for authentic Organiser II buzzer tones and key-click feedback.  
-- **Photorealistic Interactive Chassis**: 7-layer responsive device frame with a draggable sliding protective cover and floating bottom-right controls drawer.  
+- **Photorealistic Interactive Chassis**: Multi-layer responsive device frame with a draggable sliding protective cover and floating bottom-right controls drawer.  
+- **Customs Skins Support**: Local installations support for custom skins.  
 - **Export Capabilities**: Download data packs.  
-- **Desktop Mode Widgets**: Powerful monitoring widgets to support accelerated development and testing.   
+- **Desktop Mode Widgets**: Powerful monitoring widgets to support accelerated development and testing.  
 
 <BR>
 
