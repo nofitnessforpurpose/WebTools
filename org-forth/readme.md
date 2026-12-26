@@ -9,7 +9,7 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 <BR>
 <div align="center">
   <div style="display: flex; align-items: flex-start;">
-  <a href="https://nofitnessforpurpose.github.io/WebTools/org-forth/"><img src="https://github.com/nofitnessforpurpose/WebTools/blob/main/simorg1/images/org1_device.png" width="200px" alt="PSION Organiser I. Image copyright (c) 26 November 2026 nofitnessforpurpose All Rights Reserved"> <img src="https://github.com/nofitnessforpurpose/WebTools/raw/main/simorg2/images/XP.png" width="200px" alt="PSION Organiser II. Image copyright (c) 26 November 2026 nofitnessforpurpose All Rights Reserved"></a>
+  <a href="https://nofitnessforpurpose.github.io/WebTools/org-forth/"><img src="https://github.com/nofitnessforpurpose/WebTools/blob/main/simorg1/images/org1_device.png" width="200px" alt="PSION Organiser I and II. Image copyright (c) 26 November 2026 nofitnessforpurpose All Rights Reserved"> <img src="https://github.com/nofitnessforpurpose/WebTools/raw/main/simorg2/images/XP.png" width="200px" alt="PSION Organiser II. Image copyright (c) 26 November 2026 nofitnessforpurpose All Rights Reserved"></a>
  
   </div>
 </div>
@@ -73,7 +73,7 @@ This repository is intended to be accessed at https://nofitnessforpurpose.github
 
 - **Selective Dictionary Export (`DICT:` / `EXPORT:`)**:
   - FIG-FORTH (1979) style  NFA, LFA, CFA dictionary headers linked to `LATEST`.  
-  - Selective exposure allows public API words to be managed via `WORDS` while keeping unexported helper routines in compact anonymous ITC, saving $10\text{--}15$ bytes per private word.  
+  - Selective exposure allows public API words to be managed via `WORDS` while keeping un-exported helper routines in compact ITC, saving $10\text{--}15$ bytes per private word.  
   - Transparent paged Data pack reads via `@` and `C@` routing through the 32-byte rolling cache window.  
     
 - **Production Standard Pack Libraries**:
@@ -96,7 +96,7 @@ Exported .OP1's for Organiser 1 follow the classic format.
 <BR><BR>
 - Organiser II physical pack creation uses classic COMMS Link and your preferred pack transfer tool.  
 <BR>
-- CM Devices may not support all data pack types.  
+- CM Devices may not support all data pack types (128K EPROM validated using hybrid custom approach).  
 <BR>
 <BR>
 
