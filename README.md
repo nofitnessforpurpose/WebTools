@@ -47,8 +47,7 @@ Serial Tools
   
 Check Attribution [source www](https://www.jaapsch.net/psion/) for elements covered under a Non Commercial basis use.  
 
-<BR>
-The first in the series was OPK EDITOR 2.0 intended to be accessed at <a href =  "https://nofitnessforpurpose.github.io/WebTools/">https://nofitnessforpurpose.github.io/WebTools/</a>
+
 <BR>
 
 (c) 2026 NoFitnessForPurpose
